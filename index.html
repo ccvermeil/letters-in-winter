@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.12.0">
+<meta name="version" content="0.12.1">
 <title>冬夜来信 · Letters in Winter</title>
 <script>
 'use strict';
@@ -13,7 +13,7 @@ const CONFIG = {
   recipient: '你', sender: 'cc',
   portrait:{mode:1,face:[32,18,25,15,12,15,5,3,20],hair:[25,15,20,18,15,5,12],amount:65},
   openingMs:3600, repeatMs:1200,
-  music:{mobileSrc:'./assets/winter-mobile.mp3',mobileVolume:.72,mobileReading:.44,mobileGather:.62,src:'./assets/Cristales.mp3',firstInteraction:true,volume:.35,reading:.20,gather:.26,fadeIn:3000,fadeOut:1200},
+  music:{mobileSrc:'./assets/winter-mobile.mp3',mobileVolume:.72,mobileReading:.44,mobileGather:.62,src:'./assets/Cristales.mp3',autoplay:true,firstInteraction:true,volume:.35,reading:.20,gather:.26,fadeIn:3000,fadeOut:1200},
   gestures: {
     interval:80, maxInterval:160, poseSamples:4, cooldown:1000, pose:420, dpr:.95, minDpr:.80,
     local:'./assets/mediapipe/', mirrors:['https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/','https://unpkg.com/@mediapipe/hands@0.4.1675469240/']},
@@ -3383,12 +3383,17 @@ function setupMusic(){
    wanted=true;automatic=false;failed=false;
    const id=++attempt;
    if(!player.getAttribute('src')||player.error)player.src=mobileTrack?cfg.mobileSrc:cfg.src;
-   if(player.paused)setVolume(0);
+   if(player.paused)setVolume(.01);
    render();
    player.play().then(()=>{
      if(id!==attempt||!wanted)return;
      playing=true;fade(volumeGoal(),cfg.fadeIn);render()
-   }).catch(()=>unavailable(id))
+   }).catch(err=>{
+     if(id!==attempt)return;
+     if(err.name!=='NotAllowedError')return unavailable(id);
+     playing=wanted=failed=false;automatic=cfg.firstInteraction;
+     hint.hidden=!automatic;render()
+   })
  }
  function toggle(){
    muted=wanted;automatic=false;
@@ -3410,6 +3415,10 @@ function setupMusic(){
  }
  document.addEventListener('click',first,true);
  canvas.addEventListener('pointerup',first);
+ document.addEventListener('keydown',e=>{
+   if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,dialog,button,[contenteditable]'))return;
+   if(e.key.length===1||['Enter','ArrowLeft','ArrowRight'].includes(e.key))first(e)
+ },true);
  function suspend(){hidden=true;halt()}
  function resume(){if(!hidden||document.hidden)return;hidden=false;if(wanted)start()}
  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
@@ -3450,6 +3459,10 @@ function setupMusic(){
    }else if(act!==1)speed=0
  }
  render();
+ if(cfg.autoplay&&!muted){
+   if(document.hidden){hidden=true;wanted=true}
+   else start()
+ }
  return {tick,first,energy:()=>reduced.matches?0:level}
 }
 const music=setupMusic();
