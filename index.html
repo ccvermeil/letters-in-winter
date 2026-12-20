@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.14.0">
+<meta name="version" content="0.15.0">
 <meta name="description" content="一封会下雪的圣诞来信。翻开照片，听一首暖歌，在树顶许个愿。">
 <meta property="og:title" content="冬夜来信 · Letters in Winter">
 <meta property="og:description" content="雪落无声，思念有形。送你一封会下雪的圣诞来信。">
@@ -47,6 +47,7 @@ const CONFIG = {
   theme: 'dark', // light 冰雕，dark 夜光
   morphMs: 1050,
   framing: { gap: .035, normal: .85, minimum: .53, close: .99 }, // 边距 .025–.06；默认 .76–.90，最小 .42–.65，最大 .95–1
+  tablet:{maxDpr:1.5,ratios:[1.5,1.25,1,.85],counts:[18000,15000,11500,9000],portraitFill:.92,pixelBudget:2350000},
   mobile: {dragPx:9, swipePx:36, maxDpr:1.5, ratios:[1.5,1.2,.95,.8],counts:[18000,13500,9000,6500]},
   tapMs: 325, dragPx: 5, // 260–380 ms，4–9 CSS px
   glideSeconds: 4, // 3–5 秒
@@ -1475,6 +1476,67 @@ for (const [key, path] of [['--art','./assets/winter.webp'], ['--postcards','./a
 #stage #dedication .personal.extended{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(17px,min(4.7vw,3.6vh),31px);line-height:1.32;max-width:min(86vw,24em)}
 #stage #dedication small.named{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;max-width:86vw;margin:auto}
 @media(max-height:500px){#stage #dedication small.named{font-size:12px;line-height:1.2}}
+</style><style>/* 平板与可缩放触屏窗口。窄分屏沿用手机布局。 */
+@media (any-pointer:coarse) and (min-width:601px) and (min-height:601px){
+ :root{--tabRail:max(10px,env(safe-area-inset-bottom),2.25dvh);--tabGap:clamp(10px,1.2vw,20px)}
+ #stage header,#stage .tools{top:max(calc(env(safe-area-inset-top) + 9px),4dvh)}
+ #stage .tools{gap:var(--tabGap);right:max(var(--pad),env(safe-area-inset-right))}
+ #stage .tools :is(#music,#help,#theme,#continueShow){min-height:46px;min-width:46px;justify-content:center}
+ #stage .tools #music span,#stage .tools #listenHint{display:none}
+ #stage #dots{bottom:var(--tabRail);gap:2px;touch-action:none}
+ #stage #dots button{width:48px;height:48px;touch-action:none}
+ #stage #dots button:before{width:7px;height:7px}
+ #stage .controls{bottom:calc(var(--tabRail) + 51px)}
+ #stage .hint{font:clamp(12px,1.15vw,14px)/1.55 var(--song);letter-spacing:.05em;margin:0}
+ #stage #cue14{font-size:13px}
+ #stage #instructions{max-width:84vw;white-space:normal}
+ #stage .pair i{width:clamp(46px,5.1vmin,66px);pointer-events:none}
+ #stage .pair .heartTap{display:block;position:absolute;top:50%;transform:translateY(-50%);width:clamp(48px,5.4vmin,68px);height:clamp(48px,5.4vmin,68px);touch-action:manipulation;pointer-events:auto}
+ #stage .pair [data-heart=left]{left:0}
+ #stage .pair [data-heart=right]{right:0}
+ #stage #connect:before{inset:-11px}
+ #stage #lightTree:after{content:'';position:absolute;inset:50% -10px auto;transform:translateY(-50%);height:44px}
+ #stage #turnPrint,#stage .gallery,#stage #lightTree,#stage #connect{touch-action:manipulation}
+ #stage .gallery .mat{position:relative}
+ #stage .gallery .invitation{display:block;position:absolute;bottom:0;right:-2%;color:#385874;background:#fffbefed;transform:rotate(-5deg);font:21px/1.1 'Mrs Saint Delafield',cursive;padding:2px 6px}
+ #letter{width:min(78vw,570px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 42px);overflow:auto;overscroll-behavior:contain}
+ #letter #paper{padding:7% 9%}
+ #letter #paper p:not(.sign){font-size:clamp(15px,1.85vmin,17px);line-height:2.05}
+ [data-egg=letter] #particles{opacity:.18}
+ #letter[open]:not(.closing)::backdrop{background:#08192ec2}
+ #stage .touch{display:inline}#stage .mouse{display:none}
+ #level14{top:calc(4dvh + 52px)}
+}
+@media (any-pointer:coarse) and (min-width:601px) and (min-height:601px) and (max-aspect-ratio:6/5){
+ #stage .tools #theme span,#stage .tools #help span,#stage .tools:before{display:none}
+ #stage .tools{gap:4px}
+ #stage .winter .clipping{width:min(18.5vw,12.2dvh)}
+ #stage .mount .gallery{width:min(22vw,15.5dvh)}
+ #stage .inlet{left:36vw;width:min(24vw,18dvh)}
+ #stage .snowCopy p,#stage #lines p,#stage .titles .cinema p{font-size:clamp(13px,1.64dvh,17px);line-height:1.68;letter-spacing:.055em}
+ #stage .album{width:min(23vw,17.5dvh)}
+ #stage .pair{--run:min(14vw,135px)}
+ #stage footer,#stage .mark{display:none}
+}
+@media (any-pointer:coarse) and (min-width:601px) and (max-aspect-ratio:799/1000) and (min-height:800px){
+ #stage .winter .clipping,#stage .winter .chapter,#stage .mount .gallery,#stage .poem,#stage .album,#stage .titles .cinema{top:var(--tabletShelf,18dvh)}
+ #stage .inlet{top:calc(var(--tabletShelf,18dvh) + 3dvh)}
+ #stage .glacier .chapter{top:calc(var(--tabletShelf,18dvh) + 4dvh)}
+ #stage .winter .chapter{width:46vw;max-width:46vw}
+ #stage .titles .cinema{width:82vw;max-width:82vw}
+}
+@media (any-pointer:coarse) and (min-width:601px) and (min-height:601px) and (min-aspect-ratio:1201/1000){
+ #stage .snowCopy p,#stage #lines p,#stage .titles .cinema p{font-size:clamp(14px,1.42vw,18px);line-height:1.85;letter-spacing:.055em}
+ #stage .hint{font-size:clamp(12px,1.16vw,15px)}
+ #stage .poem .scroll{height:min(31dvh,255px)}
+ #stage .winter .chapter,#stage .titles .cinema{width:24vw;max-width:24vw}
+ #stage .album{width:min(23vw,36dvh)}
+ #stage .tools #theme span,#stage .tools #help span{display:none}
+}
+@media (any-pointer:coarse) and (max-width:600px) and (min-height:900px){
+ #stage .snowCopy p,#stage #lines p,#stage .cinema p{font-size:clamp(13px,3.1vw,15px)}
+ #stage .hint{font-size:12px}
+}
 </style></head>
 <body>
 <main id="stage">
@@ -1685,6 +1747,7 @@ for (const [key, path] of [['--art','./assets/winter.webp'], ['--postcards','./a
 const root=document.documentElement, canvas=document.querySelector('#particles');
 const theme=document.querySelector('#theme'), menu=document.querySelector('#styles'), error=document.querySelector('#error');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const tablet=matchMedia('(any-pointer:coarse) and (min-width:601px) and (min-height:601px)');
 const pocket=matchMedia('(max-width:600px), (pointer:coarse) and (max-width:1023px) and (max-height:600px)');
 const stageEl=document.getElementById('stage');
 const preset=CONFIG.particlePresets[pocket.matches&&CONFIG.particleQuality==='high'?'medium':CONFIG.particleQuality] || CONFIG.particlePresets.medium;
@@ -2551,7 +2614,8 @@ function fitView(cy,sy,cp,sp,ribbon,tilt){
   const cfg=CONFIG.framing;
   // 相机控制可用包围盒的覆盖率。近侧始终取安全值，避免因缓动滞后裁边。
   const full=min(available,1.56*radius);
-  const base=min(full*cfg.normal,radius*(1+.10*ribbon));
+  const portraitFill=tablet.matches&&H>W?CONFIG.tablet.portraitFill:cfg.normal;
+  const base=min(full*min(cfg.close,portraitFill),radius*(1+.10*ribbon));
   const t=(5.5/camera-1);
   fitted=t>0?base+(full*cfg.close-base)*t/.32:base*(1+t);
   fitted=min(full,fitted);viewZ=lens;
@@ -2590,8 +2654,9 @@ let compactDraw=false;
 function resolution(){
   compactDraw=desired14()<N;
   if(lightMesh&&lightMesh.count!==desired14()){gl.deleteBuffer(lightMesh.handle);lightMesh=null}
-  const cap=min(airMode?airDpr:Infinity,pocket.matches?CONFIG.mobile.maxDpr:Infinity,devicePixelRatio||1,preset.pixelRatio,sqrt(4300000/(W*H)));
-  dpr=airMode?cap:pocket.matches?min(cap,CONFIG.mobile.ratios[qualityStep]):min(cap,max(CONFIG.adaptive.floor,cap*ratios[qualityStep]));
+  const profile=tablet.matches?CONFIG.tablet:pocket.matches?CONFIG.mobile:null;
+  const cap=min(airMode?airDpr:Infinity,profile?profile.maxDpr:Infinity,devicePixelRatio||1,preset.pixelRatio,sqrt((profile?.pixelBudget||4300000)/(W*H)));
+  dpr=airMode?cap:profile?min(cap,profile.ratios[qualityStep]):min(cap,max(CONFIG.adaptive.floor,cap*ratios[qualityStep]));
   const w=max(1,Math.round(W*dpr)),h=max(1,Math.round(H*dpr));
   if(canvas.width!==w)canvas.width=w;
   if(canvas.height!==h)canvas.height=h;
@@ -2614,7 +2679,7 @@ function adapt(dt){
     return
   }
   let step=qualityStep;
-  if(slowFor>=c.downSec&&(pocket.matches||dpr>c.floor+.001))step=min(step+1,ratios.length-1);
+  if(slowFor>=c.downSec&&(tablet.matches||pocket.matches||dpr>c.floor+.001))step=min(step+1,ratios.length-1);
   if(fastFor>=c.upSec)step=max(step-1,0);
   if(step!==qualityStep){
     qualityStep=step;slowFor=fastFor=0;average=16.67;cooldown=c.cooldown;resolution();
@@ -2634,7 +2699,10 @@ function resize(){
   resolution();
   const headerBoxEl=document.querySelector('header');
   headerBox=headerBoxEl.getBoundingClientRect();
-  if(pocket.matches){
+  if(tablet.matches){
+    stageEl.style.setProperty('--tabletShelf',Math.ceil(headerBox.bottom+clamp(H*.026,18,40))+'px');
+    if(act===1)pair.style.bottom=(H-document.querySelector('.controls').getBoundingClientRect().top+18)+'px'
+  }else if(pocket.matches){
     stageEl.style.setProperty('--headerClear',Math.ceil(headerBox.bottom+clamp(H*.024,13,27))+'px');
     if(act===1){
       const row=document.querySelector('.pair'),panel=document.querySelector('.controls');
@@ -2668,7 +2736,7 @@ function resize(){
   const gutter=clamp(W*.014,9,26);
   if(act===1){
     // 包含伪元素外扩的 6px、主棱光晕和两颗心。
-    lowerEdge=min(lowerEdge,connect.getBoundingClientRect().top-(pocket.matches?9:6)-10,pair.getBoundingClientRect().top-5)
+    lowerEdge=min(lowerEdge,connect.getBoundingClientRect().top-(tablet.matches?11:pocket.matches?9:6)-10,pair.getBoundingClientRect().top-5)
   }
   for(const el of scenery[act]){
     const r=el.getBoundingClientRect();
@@ -2882,6 +2950,8 @@ function updateLayout(){
   })
 }
 window.addEventListener('resize',updateLayout);
+tablet.addEventListener('change',updateLayout);
+window.visualViewport?.addEventListener('resize',updateLayout);
 if(typeof ResizeObserver!=='undefined'){
   new ResizeObserver(()=>{if(W!==canvas.clientWidth||H!==canvas.clientHeight)updateLayout()}).observe(stageEl)
 }
@@ -3786,7 +3856,7 @@ wishStar.onclick=()=>{
 measurePoem();go(0);storyFrame=requestAnimationFrame(story);
 
 // 低档索引只在开启时创建，保留原顶点、弹簧与形态进度。
-function desired14(){return min(N,airMode?CONFIG.particlePresets.low.count:pocket.matches?CONFIG.mobile.counts[qualityStep]:N)}
+function desired14(){return min(N,airMode?CONFIG.particlePresets.low.count:tablet.matches?CONFIG.tablet.counts[qualityStep]:pocket.matches?CONFIG.mobile.counts[qualityStep]:N)}
 function thinScene(){
   const low=CONFIG.particlePresets.low,ids=new Uint16Array(holidayCount);
   let n=0,seed=2512;
