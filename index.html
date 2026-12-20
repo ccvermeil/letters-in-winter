@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.11.0">
+<meta name="version" content="0.12.0">
 <title>冬夜来信 · Letters in Winter</title>
 <script>
 'use strict';
@@ -13,7 +13,7 @@ const CONFIG = {
   recipient: '你', sender: 'cc',
   portrait:{mode:1,face:[32,18,25,15,12,15,5,3,20],hair:[25,15,20,18,15,5,12],amount:65},
   openingMs:3600, repeatMs:1200,
-  music:{src:'./assets/Cristales.mp3',firstInteraction:true,volume:.35,reading:.20,gather:.26,fadeIn:3000,fadeOut:1200},
+  music:{mobileSrc:'./assets/winter-mobile.mp3',mobileVolume:.72,mobileReading:.44,mobileGather:.62,src:'./assets/Cristales.mp3',firstInteraction:true,volume:.35,reading:.20,gather:.26,fadeIn:3000,fadeOut:1200},
   gestures: {
     interval:80, maxInterval:160, poseSamples:4, cooldown:1000, pose:420, dpr:.95, minDpr:.80,
     local:'./assets/mediapipe/', mirrors:['https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/','https://unpkg.com/@mediapipe/hands@0.4.1675469240/']},
@@ -1385,7 +1385,7 @@ for (const [key, path] of [['--art','./assets/winter.webp'], ['--postcards','./a
  [data-egg=frost] #stage .tools :is(#music,#theme,#help){min-width:35px;width:35px}
 }
 @media(prefers-reduced-motion:reduce){.print .back{transition:none}}
-</style></head>
+</style><style>.film .imprint{transition:opacity 1.4s ease}.fir .film .imprint{opacity:0!important}</style></head>
 <body>
 <main id="stage">
   <div id="pages">
@@ -1767,7 +1767,7 @@ const vs=`
            +arc*vec2(.74*sin(p*13.+land*3.),.25*cos(p*11.)+.73));
         float front=smoothstep(-.48,.48,z);
         float gain=scale*uTurn.z;
-        vec3 tint=mix(vec3(29,116,140),vec3(169,235,252),f*f);
+        vec3 tint=mix(vec3(13,91,84),vec3(149,234,219),f*f);
         float size=gain*(2.28+s*2.67);
         float opacity=(82.+f*158.)*(.36+.80*front);
         if(f>.56&&s>.71){tint=vec3(204,242,255);size*=1.16;opacity*=1.29;}
@@ -1776,7 +1776,10 @@ const vs=`
         if(category==1.){
           tint=vec3(255,171.+53.*f,66.+71.*f);
           size=gain*(7.+6.*twinkle+2.5*uMusic);opacity=150.+90.*twinkle;
-          if(f>.86)size=-gain*(20.+13.*twinkle);
+          if(f>.89)size=-gain*(22.+15.*twinkle);
+          float candle=smoothstep(order*.78,order*.78+.19,uFir.y);
+          opacity*=.26+.74*candle;
+          size*=.68+.51*candle;
         }
         float change=smoothstep(0.,.86,land+drift*.38);
         color=mix(color,tint,change);
@@ -1790,23 +1793,38 @@ const vs=`
         float glow=1.-smoothstep(0.,.034,abs(lead));
         float wave=.5+.5*cos(f*33.-uClock*1.82);
         float moving=smoothstep(.72,1.,cos(f*19.-uClock*1.61+category*2.3));
-        glow=max(glow,moving*(.67+.21*uMusic));
+        glow=max(glow,moving*(.64+.24*uMusic));
         color=gold?vec3(255,174.,76.):vec3(114,208,255);
         if(aInfo.w==1.)color=gold?vec3(255,209,119):vec3(151,226,255);
         color=mix(color,vec3(255),glow*.66);
         diam=scale*(gold?3.9:3.2)*(1.-.45*f)*(1.+glow*1.4);
         alpha=show*(.083+.917*front)*(139.+52.*wave+87.*glow);
         if(aInfo.w<.5){diam*=1.64;alpha*=.62;}
-        if(aInfo.w>1.5){diam=scale*(19.+16.*glow);alpha*=.19;}
+        if(aInfo.w>1.5){diam=scale*(19.+24.*glow);alpha*=.16;}
+        if(aInfo.w==1.&&s>.945){diam=-scale*(8.+25.*glow);alpha*=.91;}
         xy=goal;
+      }else if(category>=8.){
+        // 同一落点的柔光、玻璃球和反光随树同步转动
+        float face=smoothstep(-.05,.12,z);
+        float lit=smoothstep(f*.78,f*.78+.15,uFir.y);
+        float bulb=scale*(.93-.28*f);
+        bool ruby=category==8.;
+        xy=goal;
+        color=ruby?vec3(255,39,21):vec3(255,174,47);
+        diam=bulb*16.;
+        alpha=lit*face*252.;
+        if(aInfo.w==0.){diam*=2.6;alpha*=.28+.14*twinkle;}
+        if(aInfo.w==2.){xy-=vec2(1.6,2.1)*bulb;diam=bulb*5.;color=vec3(255,246,189);}
+        if(aInfo.w==3.){xy.y-=bulb*5.;diam=bulb*5.;color=vec3(255,186,88);}
+        if(aInfo.w==4.){diam=-bulb*29.;alpha*=smoothstep(.65,1.,twinkle)*.77;color=vec3(255,220,149);}
       }else if(category>=7.){
         float warm=step(.5,aInfo.w);
         xy=dest.xy*uSize;
         xy.x+=sin(.24*uClock+p)*18.;
         xy.y=mod(xy.y+uClock*(5.+7.*s),uSize.y);
         color=mix(vec3(188,226,255),vec3(255,198,111),warm);
-        diam=scale*(2.1+s*3.5+warm*6.);
-        alpha=smoothstep(.28,1.,uFir.z)*(.38+.62*twinkle)*(118.+warm*85.);
+        diam=scale*(2.4+s*4.6+warm*6.);
+        alpha=smoothstep(.08,.95,uFir.z)*(.46+.54*twinkle)*(146.+warm*70.);
       }else{
         xy=uFirCenter+unit*vec2(dest.x,-dest.y);
         float shine=uFir.z,flash=smoothstep(.08,.58,shine)*(1.-smoothstep(.60,1.,shine));
@@ -1817,7 +1835,7 @@ const vs=`
         diam=scale*(4.45-2.95*f);
         alpha=(shine+.48*flash)*(222.-65.*f);
         if(category>5.5){
-          diam=scale*(aInfo.w==0.?120.:aInfo.w==1.?56.:-89.)*(1.+.39*flash);
+          diam=scale*(aInfo.w==0.?177.:aInfo.w==1.?69.:-102.)*(1.+.64*flash+.034*sin(uClock*2.));
           color=vec3(255,186,73);alpha=(shine+.72*flash)*(aInfo.w==0.?48.:aInfo.w==1.?99.:225.);
         }
       }
@@ -1840,7 +1858,7 @@ const fs=`
 let buffer,kickBuffer,program,tex,uScale,uDpr,uClock;
 const uniforms={},first=new Uint32Array(total),copies=new Uint8Array(total);
 let vertexCount=0;
-const capacity=N+F*70+D*2+Math.ceil(N*.08)+16+9200;
+const capacity=N+F*70+D*2+Math.ceil(N*.08)+16+9800;
 const staticData=floats(capacity*20),kicks=floats(capacity*2);
 // 固定槽位：远景、星尘、主体，共用一组属性与一次 drawArrays。
 function bakeVertices(){
@@ -1911,7 +1929,7 @@ function bakeFir(){
         const ca=cos(a),sa=sin(a),reach=radius*[1,.588,.31][row]*(.962+.068*signed());
         const rootY=top-(top-base)*[.28,.16,0][row];
         const tip=base+(top-base)*[.083,.37,.62][row]+signed()*.028;
-        const curl=.032+rand()*.045;
+        const curl=.049+rand()*.051;
         const to=before+Math.round((cutoff-before)*(b+1)/count);
         const joints=12-row*2;
         while(n<to){
@@ -1923,9 +1941,9 @@ function bakeFir(){
           const r=reach*(u+.29*spread+.035*l*fork)+signed()*.006;
           const cross=reach*(side*spread*(.26+.055*fork)+.05*sin(u*3.14+b)*u)+signed()*.009;
           const y=rootY+(tip-rootY)*u-curl*sin(u*Math.PI)+spread*(.023+.051*sin(twig*2.3+side))+.029*l-.062*l*l*u+.013*l*fork+signed()*.009;
-          const snow=!mid&&l>.52&&u>.45&&fork>.06&&rand()<.34;
+          const snow=!mid&&l>.52&&u>.45&&fork>.06&&rand()<.54;
           const light=.075+.29*u+.26*l+.15*rand()+.17*(mid?1:0);
-          needle(ca*r-sa*cross,y,sa*r+ca*cross,rand()<.013&&u>.39?1+rand()*.95:snow?.94+.05*rand():light)
+          needle(ca*r-sa*cross,y,sa*r+ca*cross,rand()<.019&&u>.39?1+rand()*.95:snow?.94+.05*rand():light)
         }
       }
     }
@@ -1950,7 +1968,7 @@ function bakeFir(){
       const t=(1-Math.sqrt(1-.985*i/(count-1)))/(1-Math.sqrt(.015));
       const a=TAU*(4.24*t+.018*sin(10*t))+.55+k*2.29;
       const r=.715-.619*t-.087*t**8;
-      const y=-.857+1.657*t;
+      const y=-.857+1.657*t+.024*sin(2.*a+.7)*sin(t*Math.PI);
       extra(r*cos(a),y,r*sin(a),3+k+t*.999,1);
       if(!k){
         const f=.62+signed()*.48,dr=f*.026*cos(a*.72)*(1-t*.7);
@@ -1960,6 +1978,15 @@ function bakeFir(){
       if(i%7===0)extra(r*cos(a),y,r*sin(a),3+k+t*.999,2)
     }
   }
+  // 枝梢挂饰，各层错开，保留树的负空间
+  levels.forEach(([base,top,radius,arms],layer)=>{
+    const count=arms-3;
+    for(let j=0;j<count;j++){
+      const a=TAU*(j+.18* signed())/count+layer*1.83;
+      const r=radius*(.88+.065*signed()),y=base+.043+.042*signed();
+      for(let k=0;k<5;k++)extra(r*cos(a),y,r*sin(a),(j%3===0?8:9)+(y+.98)/1.8,k)
+    }
+  });
   // 八个尖角由实心收束至细尖，始终正对镜头。
   for(let ray=0;ray<8;ray++){
     const a=ray*Math.PI/4,len=ray%2 ? .060 : ray%4 ? .087 : .113;
@@ -1970,7 +1997,7 @@ function bakeFir(){
   }
   for(let j=0;j<3;j++)extra(0,.872,0,6,j);
   // 结尾远景与树同一批绘制，不改原有三层粒子的落点。
-  for(let i=0;i<148;i++)extra(rand(),rand(),rand(),7,i%9===0?1:0);
+  for(let i=0;i<224;i++)extra(rand(),rand(),rand(),7,i%9===0?1:0);
 }
 
 function setup(){
@@ -3320,6 +3347,8 @@ document.addEventListener('visibilitychange',()=>{
 // Cristales 的离线响度包络。按播放时间取样，不创建跨域媒体节点。
 function setupMusic(){
  const cfg=CONFIG.music,player=document.getElementById('score'),button=document.getElementById('music'),vinyl=document.getElementById('vinyl');
+ const mobileAudio=matchMedia('(pointer:coarse), (max-width:760px)').matches;
+ let mobileTrack=mobileAudio&&cfg.src==='./assets/Cristales.mp3'&&!!cfg.mobileSrc;
  const album=document.querySelector('.album'),disc=album.querySelector('.disc'),track=album.querySelector('.track');
  const groove=album.querySelector('.grooves circle');let grooveStep=-1;
  const bars=button.querySelectorAll('i'),hint=document.getElementById('listenHint');
@@ -3346,13 +3375,14 @@ function setupMusic(){
  }
  function unavailable(id){
    if(id!==attempt)return;
+   if(mobileTrack&&player.error&&wanted){mobileTrack=false;start();return}
    failed=true;wanted=false;automatic=false;halt()
  }
  function start(){
    if(hidden||document.hidden)return;
    wanted=true;automatic=false;failed=false;
    const id=++attempt;
-   if(!player.getAttribute('src')||player.error)player.src=cfg.src;
+   if(!player.getAttribute('src')||player.error)player.src=mobileTrack?cfg.mobileSrc:cfg.src;
    if(player.paused)setVolume(0);
    render();
    player.play().then(()=>{
@@ -3385,6 +3415,7 @@ function setupMusic(){
  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
  window.addEventListener('pagehide',suspend);window.addEventListener('pageshow',resume);
  function volumeGoal(){
+   if(mobileAudio)return egg==='letter'?cfg.mobileReading:tree&&!tree.ready?cfg.mobileGather:cfg.mobileVolume;
    if(egg==='letter')return cfg.reading;
    if(tree&&!tree.ready)return cfg.gather;
    return cfg.volume
@@ -3409,7 +3440,7 @@ function setupMusic(){
      lastSample=t;
      const i=Math.floor(player.currentTime*12);
      const power=cfg.src==='./assets/Cristales.mp3'?(envelope[i]||0)/255:.35;
-     level+=(power*gain/max(.01,cfg.volume)-level)*.32;
+     level+=(power*gain/max(.01,mobileAudio?cfg.mobileVolume:cfg.volume)-level)*.32;
      for(let j=0;j<5;j++)bars[j].style.transform='scaleY('+(.19+(.3+level*.62)*(.5+.5*Math.sin(i*.57+j*2.38)))+')';
      if(act===1)album.style.setProperty('--sound',level.toFixed(2))
    }
