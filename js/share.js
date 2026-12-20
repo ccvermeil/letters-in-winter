@@ -1,0 +1,78 @@
+'use strict';
+function setupLetter({root,dedication,signatureName,paper,onClose}){
+  const post=document.querySelector('#post'),fields=post.querySelector('form'),notice=document.querySelector('#notice'),result=document.querySelector('#result');
+  const host=location.hostname.toLowerCase().replace(/\.$/,'');
+  const localPage=location.protocol==='file:'||
+    /(^|\.)localhost$|^127\.|^0\.0\.0\.0$|^\[::1\]$/.test(host);
+  const privatePage=/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|\.local$/.test(host);
+  if(localPage)fields.querySelector('.copy').textContent='复制本机链接';
+  const makeLink=()=>{
+    const u=new URL(location.href);u.search='';u.hash='';
+    for(const [k,v] of new FormData(fields))if(v.trim())u.searchParams.set(k,v.trim());
+    return u.href
+  };
+  function freshLink(){
+    qr.hidden=true;
+    result.hidden=true;
+    notice.textContent=localPage?'本地地址仅供本机预览。上传网站后再复制分享链接。':privatePage?'仅限可访问此局域网的设备。姓名和祝福会显示在链接中。':'收件人、落款和祝福会显示在链接中。'
+  }
+  document.getElementById('compose').onclick=()=>{
+    const input=fields.elements;
+    input.namedItem('to').value=CONFIG.recipient==='你'?'':CONFIG.recipient;
+    input.namedItem('from').value=CONFIG.sender==='cc'?'':CONFIG.sender;
+    dateInput.value=date14;soundInput.value=params.get('music')==='off'?'off':'';
+    input.namedItem('wish').value=params.get('wish')||'';
+    input.namedItem('theme').value=root.dataset.theme;
+    freshLink();post.showModal()
+  };
+  fields.oninput=freshLink;
+  post.addEventListener('keydown',e=>e.stopPropagation());
+  post.onclose=onClose;
+  document.getElementById('tryLetter').onclick=()=>window.open(makeLink(),'_blank','noopener,noreferrer');
+  fields.querySelector('.copy').onclick=async()=>{
+    const link=makeLink();
+    try{await navigator.clipboard.writeText(link);notice.textContent=localPage?'已复制本机地址。上传后才能分享给朋友。':privatePage?'已复制局域网链接，仅限同一网络。':'来信链接已复制。'}
+    catch{result.hidden=false;result.value=link;result.select();notice.textContent=localPage?'请手动复制本机预览地址。':'请手动复制下方链接。'}
+  };
+  const recipient=CONFIG.recipient==='你'?'':CONFIG.recipient;
+  if(recipient){
+   dedication.querySelector('em').textContent='愿你所盼的，都在前方等你。';
+   document.getElementById('address').textContent='致 '+recipient;
+   const line=dedication.querySelector('span');line.className=recipient.length>10||/[^\x00-\x7F]/.test(recipient)&&recipient.length>6?'personal extended':'personal';line.textContent='For you, '+recipient+'.'
+  }
+  const autograph=dedication.querySelector('small');
+  autograph.textContent=CONFIG.sender;autograph.classList.toggle('named',signatureName.classList.contains('longName'));
+  dedication.setAttribute('aria-label',dedication.querySelector('span').textContent+' · 返回雪夜');
+  const greeting=params.get('wish')?.trim();
+  if(greeting)document.querySelector('#wish').textContent=Array.from(greeting).slice(0,60).join('');
+  const dateInput=fields.elements.namedItem('date'),soundInput=fields.elements.namedItem('music');
+  dateInput.value=params.get('date')||'';
+  const date14=dateInput.value;
+  if(date14){
+   const stamp=new Date(date14+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'2-digit',year:'numeric'}).toUpperCase();
+   document.querySelector('header .small').textContent=stamp;
+   const [month,day]=stamp.replace(',','').split(' ');
+   document.querySelector('textPath[href="#seal"]').textContent='WINTER POST  ·  '+day+' '+month+'  ·  ';
+   document.querySelector('#paper .folio').textContent=stamp+(date14.endsWith('-12-25')?' / NOËL':'');
+   document.querySelector('.print .back b').textContent=date14.slice(5).replace('-',' · ')
+  }
+  const welcome=document.querySelector('#welcome');
+  welcome.textContent=recipient?'Dear '+recipient+',':'You have a letter.';
+  if(/[^\x00-\x7F]/.test(recipient)||recipient.length>12)welcome.classList.add('east');
+  const qr=document.querySelector('#letterCode');
+  document.querySelector('#showCode').onclick=()=>{
+   if(localPage){notice.textContent='请在已上线的网页中生成可分享的二维码。';return}
+   const matrix=letterQR(makeLink());
+   if(!matrix){notice.textContent='链接过长，请改用复制链接。';return}
+   const side=matrix.length+8;
+   qr.width=qr.height=side*5;
+   const ctx=qr.getContext('2d');
+   ctx.fillStyle='white';ctx.fillRect(0,0,qr.width,qr.height);
+   ctx.fillStyle='#081522';
+   matrix.forEach((row,y)=>row.forEach((v,x)=>{if(v)ctx.fillRect((x+4)*5,(y+4)*5,5,5)}));
+   qr.hidden=false;qr.scrollIntoView({block:'nearest'});
+   notice.textContent=privatePage?'请在同一局域网内扫码。链接中包含姓名和祝福。':'扫码打开这封信。链接中包含姓名和祝福。'
+  };
+  if(greeting||CONFIG.recipient.length>12||CONFIG.sender.length>12)paper.classList.add('variable');
+  return post;
+}

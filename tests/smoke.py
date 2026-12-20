@@ -1,0 +1,65 @@
+"""从仓库根目录运行。需要 Python Playwright 和 Chromium。"""
+import shutil
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=root))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/?music=off&date=2026-01-01"
+errors = []
+with sync_playwright() as pw:
+    for static in (True, False):
+        flag = "--disable-webgl" if static else "--enable-unsafe-swiftshader"
+        browser = pw.chromium.launch(executable_path=shutil.which("chromium"), args=[flag])
+        page = browser.new_page(viewport={"width":320, "height":568}, is_mobile=True,
+                                has_touch=True, reduced_motion="reduce")
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        assert not errors, errors
+        assert page.locator("#stillSnow").is_visible() == static
+        if static:
+            assert page.locator("#stillSnow").bounding_box()["width"] > 150
+        assert "01 JAN" in page.locator("textPath").first.text_content()
+        assert page.evaluate("score.paused")
+        page.click("#music")
+        page.wait_for_function("score.currentTime>0.1")
+        page.click("#music")
+        page.wait_for_function("score.paused")
+        page.click("#help")
+        page.keyboard.press("ArrowRight")
+        assert page.locator("html").get_attribute("data-act") == "A"
+        page.click("#compose")
+        page.click("#showCode")
+        assert page.locator("#letterCode").is_hidden()
+        page.keyboard.press("Escape")
+        page.wait_for_function("instructions.hidden")
+        for act in "BCDA":
+            page.keyboard.press("ArrowRight")
+            assert page.locator("html").get_attribute("data-act") == act
+        if static:
+            # 同源拦截模拟子目录部署，所有资源均由本地测试服务器提供。
+            page.context.route("https://example.org/winter/**",
+                lambda r: r.fulfill(response=page.request.get(r.request.url.replace(
+                    "https://example.org/winter/", url.split("?")[0]))))
+            page.goto("https://example.org/winter/?music=off")
+            page.click("#help")
+            page.click("#compose")
+            page.fill("[name=to]", "小雪")
+            page.fill("[name=date]", "2026-01-01")
+            page.click("#showCode")
+            assert page.locator("#letterCode").is_visible()
+            with page.context.expect_page() as preview:
+                page.click("#tryLetter")
+            letter = preview.value
+            letter.wait_for_load_state()
+            assert letter.url.startswith("https://example.org/winter/?")
+            assert "小雪" in letter.locator("#dear").text_content()
+            assert "01 JAN" in letter.locator("textPath").first.text_content()
+        browser.close()
+        assert not errors, errors
+        print("PASS", flag)
+server.shutdown()
