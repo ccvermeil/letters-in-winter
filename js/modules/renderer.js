@@ -1,11 +1,11 @@
-import { cinema, resonance } from '../state.js';
+import { cinema, resonance, inputState } from '../state.js';
 import { error, reduced, meter } from './elements.js';
 import { N, uniforms, staticData, kicks, pendingRot, pointers } from './buffers.js';
 import { gl } from './gpu.js';
 import { vertexCount, bakeVertices } from './particles.js';
 import { firData, holidayCount, bakeFir } from './tree-geometry.js';
 import { syncTheme } from './theme.js';
-import { weights, morph, integrate, rotation } from './physics.js';
+import { weights, morph, integrate, rotation, sweep } from './physics.js';
 import { silkColumns } from './ribbon.js';
 import { fitView } from './projection.js';
 import { adapt, desiredCount, thinScene } from './performance.js';
@@ -38,6 +38,38 @@ function bakeAtlas() {
 }
 const atlas = bakeAtlas();
 let buffer, kickBuffer, program, tex, uClock;
+// 空闲时分段计算，只有完整的树才会交给渲染器。
+let firBuffer, firWork, queued = false;
+function advanceFir() {
+  firWork ??= bakeFir();
+  if (!firWork.next().done) return;
+  firWork = null;
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferSubData(gl.ARRAY_BUFFER, vertexCount * 80, staticData.subarray(vertexCount * 20, holidayCount * 20));
+  gl.bindBuffer(gl.ARRAY_BUFFER, firBuffer);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, firData.subarray(0, holidayCount * 4));
+  gl.bindBuffer(gl.ARRAY_BUFFER, kickBuffer);
+  if (quality.lightMesh) {
+    gl.deleteBuffer(quality.lightMesh.handle);
+    quality.lightMesh = null;
+  }
+}
+function warmFir() {
+  if (queued || holidayCount || document.hidden || !renderState.ok) return;
+  queued = true;
+  const run = (deadline) => {
+    queued = false;
+    if (holidayCount || document.hidden || !renderState.ok || gl.isContextLost()) return;
+    const until = performance.now() + 3;
+    do {
+      advanceFir();
+    } while (!holidayCount && performance.now() < until &&
+      (!deadline || deadline.didTimeout || deadline.timeRemaining() > 1));
+    warmFir();
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 120 });
+  else setTimeout(run, 32);
+}
 function setup() {
   if (!gl) throw Error('WebGL unavailable');
   program = gl.createProgram();
@@ -57,20 +89,17 @@ function setup() {
   gl.useProgram(program);
   buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  if (!vertexCount) {
-    bakeVertices();
-    bakeFir();
-  }
-  gl.bufferData(gl.ARRAY_BUFFER, staticData.subarray(0, holidayCount * 20), gl.STATIC_DRAW);
+  if (!vertexCount) bakeVertices();
+  gl.bufferData(gl.ARRAY_BUFFER, staticData, gl.STATIC_DRAW);
   for (const [j, name] of ['aA', 'aB', 'aC', 'aSilk', 'aInfo'].entries()) {
     const id = gl.getAttribLocation(program, name);
     gl.enableVertexAttribArray(id);
     gl.vertexAttribPointer(id, 4, gl.FLOAT, false, 80, j * 16);
   }
-  const firBuffer = gl.createBuffer(),
-    loc = gl.getAttribLocation(program, 'aFir');
+  firBuffer = gl.createBuffer();
+  const loc = gl.getAttribLocation(program, 'aFir');
   gl.bindBuffer(gl.ARRAY_BUFFER, firBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, firData.subarray(0, holidayCount * 4), gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, holidayCount ? firData : firData.byteLength, gl.STATIC_DRAW);
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 16, 0);
   kickBuffer = gl.createBuffer();
@@ -181,8 +210,27 @@ function paint() {
     );
   } else gl.drawArrays(gl.POINTS, 0, storyState.tree && storyState.tree.ready ? holidayCount : vertexCount);
 }
+let nextReadFrame = 0;
 function tick(now) {
   renderState.frame = 0;
+  if (!holidayCount) {
+    if (storyState.tree) {
+      while (!holidayCount) advanceFir();
+    } else warmFir();
+  }
+  const reading = storyState.egg === 'letter' && cinema.phase !== 'playing' && !reduced.matches;
+  const wasReading = nextReadFrame !== 0;
+  if (reading && renderState.last && now + 0.5 < nextReadFrame) {
+    request();
+    return;
+  }
+  const period = 1000 / 24;
+  nextReadFrame = reading ? (wasReading && now - nextReadFrame < period ? nextReadFrame : now) + period : 0;
+  const line = inputState.stroke;
+  if (line) {
+    inputState.stroke = null;
+    if (!pointers.size) sweep(line.x, line.y, line.endX, line.endY);
+  }
   const elapsed = renderState.last ? clamp((now - renderState.last) * 0.001, 0.001, 0.25) : 1 / 60;
   renderState.last = now;
   const dt = min(0.05, elapsed);
@@ -206,7 +254,7 @@ function tick(now) {
       : 0) -
       renderState.breath) *
     blend;
-  adapt(elapsed);
+  if (!reading && !wasReading) adapt(elapsed);
   treeFrame(now);
   if (!storyState.tree) {
     if (cinema.phase !== 'playing') rotation(elapsed);

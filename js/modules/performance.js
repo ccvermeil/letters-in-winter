@@ -83,7 +83,7 @@ function desiredCount() {
 }
 function thinScene() {
   const low = CONFIG.particlePresets.low,
-    ids = new Uint16Array(holidayCount);
+    ids = new Uint16Array(holidayCount || vertexCount);
   let n = 0,
     seed = 2512;
   function take(start, length, count) {

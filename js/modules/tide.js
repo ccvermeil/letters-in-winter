@@ -1,6 +1,6 @@
 import { reduced, pocket, words } from './elements.js';
 import { TAU, cos, sin, floats, min, clamp } from '../utils.js';
-import { viewState, storyState } from '../state.js';
+import { viewState, storyState, quality, cinema } from '../state.js';
 
 // 以本地绘制的虚构冬季海图作纹理，file:// 下也不依赖跨域图片。
 function chartArt() {
@@ -283,7 +283,8 @@ function makeTide() {
     at = (at + 3) % 12;
   }
   function draw(now) {
-    if (ctx.isContextLost() || (!invalid && (reduced.matches || now - lastPaint < 50))) return;
+    const interval = cinema.phase === 'playing' ? 50 : [50, 66, 83, 100][quality.qualityStep];
+    if (ctx.isContextLost() || (!invalid && (reduced.matches || now - lastPaint < interval))) return;
     if (invalid) {
       surface.width = min(920, viewState.W);
       surface.height = min(380, Math.round(viewState.H * (viewState.W / viewState.H <= 0.8 ? 0.57 : 0.62)));

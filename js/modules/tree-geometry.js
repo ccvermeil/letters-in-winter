@@ -6,7 +6,7 @@ import { floats, TAU, cos, sin } from '../utils.js';
 // aFir.xyz 为落点，w 的整数部分标识针叶/灯珠/两种绕带/星芒，小数部分保留明暗或行程。
 const firData = floats(capacity * 4);
 let holidayCount = 0;
-function bakeFir() {
+function* bakeFir() {
   let state = 251225;
   const rand = () => (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
   const signed = () => rand() * 2 - 1;
@@ -35,7 +35,7 @@ function bakeFir() {
     needle(r * cos(a), -0.975 + h * 0.22, r * sin(a), 2 + rand() * 0.98);
   }
   let share = 0;
-  levels.forEach(([base, top, radius, arms, quota], level) => {
+  for (const [level, [base, top, radius, arms, quota]] of levels.entries()) {
     share += quota;
     const start = n,
       end = level === 4 ? vertexCount : trunk + Math.round((vertexCount - trunk) * share);
@@ -53,6 +53,7 @@ function bakeFir() {
         const curl = 0.049 + rand() * 0.051;
         const to = before + Math.round(((cutoff - before) * (b + 1)) / count);
         const joints = 12 - row * 2;
+        yield;
         while (n < to) {
           const mid = rand() < 0.25,
             twig = Math.floor(rand() * joints);
@@ -85,9 +86,10 @@ function bakeFir() {
         }
       }
     }
-  });
+  }
   // 打散索引，避免雪晶按原来的六条主棱整块移动。
   for (let i = vertexCount - 1; i >= 0; i--) {
+    if (i % 1024 === 0) yield;
     const j = Math.floor(rand() * (i + 1));
     for (let k = 0; k < 4; k++) {
       const value = tar[i * 4 + k];
@@ -95,9 +97,9 @@ function bakeFir() {
       tar[j * 4 + k] = value;
     }
   }
-  holidayCount = vertexCount;
+  let countSoFar = vertexCount;
   function extra(x, y, z, t, style) {
-    const j = holidayCount++;
+    const j = countSoFar++;
     firData[j * 4] = x;
     firData[j * 4 + 1] = y;
     firData[j * 4 + 2] = z;
@@ -112,6 +114,7 @@ function bakeFir() {
     // 外圈更长，分配更多采样。内芯连续，边缘随机铺开，避免整齐的点阵。
     const count = k ? 2240 : 2600;
     for (let i = 0; i < count; i++) {
+      if (i % 256 === 0) yield;
       const t = (1 - Math.sqrt(1 - (0.985 * i) / (count - 1))) / (1 - Math.sqrt(0.015));
       const a = TAU * (4.24 * t + 0.018 * sin(10 * t)) + 0.55 + k * 2.29;
       const r = 0.715 - 0.619 * t - 0.087 * t ** 8;
@@ -151,6 +154,7 @@ function bakeFir() {
   for (let j = 0; j < 3; j++) extra(0, 0.872, 0, 6, j);
   // 结尾远景与树同一批绘制，不改原有三层粒子的落点。
   for (let i = 0; i < 224; i++) extra(rand(), rand(), rand(), 7, i % 9 === 0 ? 1 : 0);
+  holidayCount = countSoFar;
 }
 
 export { firData, holidayCount, bakeFir };

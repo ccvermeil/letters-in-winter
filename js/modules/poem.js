@@ -14,18 +14,23 @@ const captions = CONFIG.poem.map((str) => {
   lines.append(el);
   return el;
 });
-let travel = 0;
+const opacity = new Float64Array(captions.length).fill(-1);
+let travel = 0, previousY;
 function measurePoem() {
   travel = max(0, lines.offsetHeight - lines.parentElement.clientHeight + 8);
 }
 function verses(ms) {
   const t = ms / CONFIG.actDurations[1];
   const pos = clamp((t - 0.31) / 0.57, 0, 1);
-  lines.style.transform = 'translateY(' + -travel * smooth(pos) + 'px)';
+  const y = -travel * smooth(pos);
+  if (previousY !== y) lines.style.transform = 'translateY(' + y + 'px)';
+  previousY = y;
   captions.forEach((p, i) => {
     const f = reduced.matches
       ? 1
       : smooth(clamp((t - (i * 0.68) / max(1, captions.length - 1) - 0.018) / 0.11, 0, 1));
+    if (opacity[i] === f) return;
+    opacity[i] = f;
     p.style.opacity = f;
     p.style.transform = 'translateY(' + (1 - f) * 7 + 'px)';
   });

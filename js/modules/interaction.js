@@ -1,5 +1,5 @@
 import { canvas, menu, reduced, pocket } from './elements.js';
-import { choose, sweep } from './physics.js';
+import { choose } from './physics.js';
 import { pendingRot, velocity, pointers } from './buffers.js';
 import { request } from './frames.js';
 import { waterWord } from './tide.js';
@@ -140,7 +140,11 @@ export function bindInteraction() {
       p = pointers.get(e.pointerId);
     if (!p) {
       if (!pointers.size && e.pointerType !== 'touch') {
-        if (inputState.hover) sweep(inputState.hover.x, inputState.hover.y, x, y);
+        if (inputState.hover && !reduced.matches && !storyState.tree) {
+          const line = inputState.stroke ??= inputState.hover;
+          line.endX = x;
+          line.endY = y;
+        }
         inputState.hover = { x, y };
       }
       return;

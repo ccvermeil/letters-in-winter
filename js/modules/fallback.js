@@ -38,7 +38,7 @@ function pause() {
   resetBudget();
   resetTap();
   pointers.clear();
-  inputState.hover = null;
+  inputState.stroke = inputState.hover = null;
   stopRotation();
 }
 
