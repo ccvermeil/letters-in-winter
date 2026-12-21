@@ -1,3 +1,4 @@
+import { updateAmbience } from './ambience.js';
 import { cinema } from '../state.js';
 import {
   root,
@@ -139,6 +140,7 @@ function story(now) {
     storyState.verseTime += dt * cinema.speed;
     verses(storyState.verseTime);
   }
+  updateAmbience(storyState.storyTime, music.energy());
   storyState.storyFrame = requestAnimationFrame(story);
 }
 

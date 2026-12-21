@@ -89,3 +89,4 @@ body{margin:0;overflow:hidden;font-family:var(--song);color:var(--ink);backgroun
   --winter-gold:#ffda9a;
 }
 :root[data-theme=dark]{--winter-shadow:1px 3px 5px #020d1a66,4px 15px 27px -6px #010b18a6}
+:root{--ambience-amber:#ffc572;--ambience-ice:#8ee8f5}

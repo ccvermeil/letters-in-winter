@@ -1,4 +1,4 @@
-import { cinema } from '../state.js';
+import { cinema, resonance } from '../state.js';
 import { error, reduced, meter } from './elements.js';
 import { N, uniforms, staticData, kicks, pendingRot, pointers } from './buffers.js';
 import { gl } from './gpu.js';
@@ -97,6 +97,7 @@ function setup() {
     'Noel',
     'Mood',
     'LateAct',
+    'Resonance',
     'Music',
     'Opening'
   ])
@@ -154,6 +155,7 @@ function paint() {
     openingMs === CONFIG.openingMs ? 1 : 0
   );
   gl.uniform1i(uniforms.LateAct, storyState.act >= 2 ? 1 : 0);
+  gl.uniform4fv(uniforms.Resonance, resonance);
   gl.uniform1f(uniforms.Opening, storyState.opening);
   gl.uniform1f(uClock, renderState.clock);
   gl.uniform1f(uniforms.Music, music.energy());

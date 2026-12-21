@@ -867,3 +867,18 @@
   background:radial-gradient(ellipse 36% 22% at 50% 39%,#ffcc7663,transparent);
   transform:rotate(-3deg)
 }
+
+@media(prefers-reduced-motion:no-preference){
+  .note-inlet.ambience-lake:before{animation:ambience-reflect 1.9s ease-in-out infinite}
+  @keyframes ambience-reflect{
+    50%{background-position:100% 80.65%;filter:brightness(1.1)}
+  }
+  .tree-film.story-on .tree-still .snow-cabin:before{
+    content:"";position:absolute;inset:64% 12% 20% 74%;
+    background:radial-gradient(ellipse,var(--ambience-amber),transparent 67%);
+    mix-blend-mode:screen;animation:ambience-candle 4.7s ease-in-out infinite alternate
+  }
+  @keyframes ambience-candle{from{opacity:.12}to{opacity:.46}}
+  .tree-finale #tree-ground:after{animation:ambience-reflection 3.6s ease-in-out infinite alternate}
+  @keyframes ambience-reflection{from{opacity:.56}to{opacity:1}}
+}

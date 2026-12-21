@@ -7,6 +7,7 @@ const vs = `
   uniform vec4 uFir;
   uniform vec4 uNoel;
   uniform bool uLateAct;
+  uniform vec4 uResonance;
   uniform vec4 uMood;
   uniform vec3 uTurn;
   uniform vec2 uFirCenter;
@@ -132,6 +133,14 @@ const vs = `
       if(!uLateAct && kind==4. && aInfo.w>.88 && s<.86){
         xy.x=.21*uSize.x+.16*xy.x;
         alpha*=.74;
+      }
+      if(uResonance.z>0.){
+        vec2 delta=xy-uResonance.xy;
+        float r=length(delta);
+        float phase=fract(r/uResonance.z-uResonance.w)-.5;
+        float band=1.-smoothstep(.0,.17,abs(phase));
+        xy+=delta/max(1.,r)*band*(2.5+uMusic*4.);
+        alpha*=1.+band*.48;
       }
       float dist=min(uSafe.w-xy.y,min(max(xy.x-uSafe.x,xy.y-uSafe.y),max(uSafe.z-xy.x,xy.y-uSafe.y)));
       alpha*=.31+.69*smoothstep(0.,38.,dist);
