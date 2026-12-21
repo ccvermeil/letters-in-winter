@@ -137,10 +137,10 @@ const vs = `
       if(uResonance.z>0.){
         vec2 delta=xy-uResonance.xy;
         float r=length(delta);
-        float phase=fract(r/uResonance.z-uResonance.w)-.5;
-        float band=1.-smoothstep(.0,.17,abs(phase));
-        xy+=delta/max(1.,r)*band*(2.5+uMusic*4.);
-        alpha*=1.+band*.48;
+        float band=1.-smoothstep(0.,.13,abs(r/uResonance.z-1.));
+        float light=band*uResonance.w;
+        xy+=delta/max(1.,r)*light*8.;
+        alpha*=1.+light;
       }
       float dist=min(uSafe.w-xy.y,min(max(xy.x-uSafe.x,xy.y-uSafe.y),max(uSafe.z-xy.x,xy.y-uSafe.y)));
       alpha*=.31+.69*smoothstep(0.,38.,dist);

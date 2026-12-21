@@ -130,5 +130,5 @@ export function resetBudget() {
 // 演播暂停普通章节计时，渲染与音乐循环仍持续运行。
 export const cinema = { phase: 'idle', speed: 1, gain: 1 };
 
-// 声波的圆心、波间距和相位由画布与粒子着色器共用。
+// 声波的圆心、波前半径和亮度由画布与粒子着色器共用。
 export const resonance = new Float32Array(4);
