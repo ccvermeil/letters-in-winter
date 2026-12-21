@@ -1,102 +1,102 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html class="winter-app" lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.15.1">
+<meta name="version" content="0.17.0">
 <meta name="description" content="一封会下雪的圣诞来信。翻开照片，听一首暖歌，在树顶许个愿。">
 <meta property="og:title" content="冬夜来信 · Letters in Winter">
 <meta property="og:description" content="雪落无声，思念有形。送你一封会下雪的圣诞来信。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ccvermeil.github.io/letters-in-winter/assets/winter-cover.jpg">
+<meta property="og:image" content="https://ccvermeil.github.io/letters-in-winter/assets/images/winter-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>冬夜来信 · Letters in Winter</title>
-<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./css/fonts.css">
+<link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/components.css">
 <link rel="stylesheet" href="./css/layout.css">
-<script src="./js/config.js"></script>
+<script type="module" src="./js/main.js"></script>
 </head>
 <body>
-<main id="stage">
- <div id="welcome" aria-hidden="true"></div>
- <output id="meter14" hidden></output>
- <div id="level14" hidden><label for="gain14">音乐音量</label><input type="range" id="gain14" min="0" max="100"><output></output></div>
-  <div id="pages">
-    <section class="page winter on">
-      <div class="imprint" lang="en" aria-hidden="true">First Snow</div>
-      <div class="chart"><canvas id="tide"></canvas></div>
-      <div class="clipping">
-        <span class="upright">灯先亮起来，雪才跟着落下。</span>
-        <div class="print"><div class="cabin"></div><span lang="en">First Snow</span><div class="back"><span class="full">冬天很远，<br>但总有一封信，<br>会抵达你身边。</span><span class="short">有封信，<br>正向你<br>走来。</span><b>Winter</b></div></div>
-        <span class="snapshot glowPrint" role="img" aria-label="雪松枝头发光的琥珀色玻璃球"></span>
-        <div class="flower"></div>
-        <svg class="stamp" viewBox="0 0 134 87">
-          <defs><path id="seal" d="M14 39a25 25 0 1 1 50 0a25 25 0 1 1-50 0"/></defs>
+<main id="winter-stage">
+ <div id="story-welcome" aria-hidden="true"></div>
+ <output id="performance-meter" hidden></output>
+ <div id="player-volume" hidden><label for="player-gain">音乐音量</label><input type="range" id="player-gain" min="0" max="100"><output></output></div>
+  <div id="story-pages">
+    <section class="story-page snow-winter story-on">
+      <div class="story-imprint" lang="en" aria-hidden="true">First Snow</div>
+      <div class="snow-chart"><canvas id="snow-tide"></canvas></div>
+      <div class="snow-clipping">
+        <span class="snow-upright">灯先亮起来，雪才跟着落下。</span>
+        <div class="snow-print"><div class="snow-cabin"></div><span lang="en">First Snow</span><div class="snow-back"><span class="snow-full">冬天很远，<br>但总有一封信，<br>会抵达你身边。</span><span class="snow-short">有封信，<br>正向你<br>走来。</span><b>Winter</b></div></div>
+        <span class="snow-snapshot snow-glow-print" role="img" aria-label="雪松枝头发光的琥珀色玻璃球"></span>
+        <div class="snow-flower"></div>
+        <svg class="snow-stamp" viewBox="0 0 134 87">
+          <defs><path id="snow-seal" d="M14 39a25 25 0 1 1 50 0a25 25 0 1 1-50 0"/></defs>
           <circle cx="39" cy="39" r="35"/><circle cx="39" cy="39" r="32"/><circle cx="39" cy="39" r="19"/>
-          <text><textPath href="#seal" textLength="154">WINTER POST  ·  25 DEC  ·  </textPath></text>
+          <text><textPath href="#snow-seal" textLength="154">WINTER POST  ·  25 DEC  ·  </textPath></text>
           <path d="M39 26v26M28 32l22 14M28 46l22-14M35 29l4 4 4-4m-8 20 4-4 4 4M70 33q14-9 30 0t30 0M70 40q14-9 30 0t30 0M70 47q14-9 30 0t30 0"/>
         </svg>
       </div>
-      <div class="chapter">
-        <small>01　/　04<span id="address"></span></small><h2>写给冬天</h2><div class="snowCopy">
+      <div class="story-chapter">
+        <small>01　/　04<span id="snow-address"></span></small><h2>写给冬天</h2><div class="snow-snow-copy">
           <p>一片一片，轻轻盖住屋檐、<br>窗台，和归人的肩头。</p>
           <p>愿这个冬天，你走过的<br>每一步，都有暖光相迎。</p>
         </div>
-        <div class="echo" lang="en">Let it snow softly.</div>
+        <div class="story-echo" lang="en">Let it snow softly.</div>
       </div>
-      <div id="words"></div>
+      <div id="snow-words"></div>
     </section>
-    <section class="page leftbehind">
-      <div class="imprint" lang="en" aria-hidden="true">Warm Lights</div>
-      <svg class="divide" viewBox="0 0 1000 800" preserveAspectRatio="none">
+    <section class="story-page lights-leftbehind">
+      <div class="story-imprint" lang="en" aria-hidden="true">Warm Lights</div>
+      <svg class="lights-divide" viewBox="0 0 1000 800" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="polar"><stop stop-color="#142838"/><stop offset=".56" stop-color="#071423"/><stop offset="1" stop-color="#020a13"/></linearGradient>
-          <clipPath id="poemCut" clipPathUnits="objectBoundingBox"><path d="M0 0H.8C.4 .39 .96 .59 .58 1H0Z"/></clipPath>
+          <linearGradient id="lights-polar"><stop stop-color="#142838"/><stop offset=".56" stop-color="#071423"/><stop offset="1" stop-color="#020a13"/></linearGradient>
+          <clipPath id="lights-poem-cut" clipPathUnits="objectBoundingBox"><path d="M0 0H.8C.4 .39 .96 .59 .58 1H0Z"/></clipPath>
       </defs>
-        <path fill="url(#polar)" stroke="none" d="M800 0C400 312 960 472 580 800H1000V0Z"/>
+        <path fill="url(#lights-polar)" stroke="none" d="M800 0C400 312 960 472 580 800H1000V0Z"/>
         <path fill="none" stroke="#ffe5ac" opacity=".86" stroke-width="1.1" d="M809 0C409 312 969 472 589 800"/>
       </svg>
-      <div class="poemClip"><div class="poem">
-        <div class="folio">02　/　04</div><h2>暖歌</h2>
-        <div class="scroll"><div id="lines"></div></div>
-        <div class="echo" lang="en">A Song for the Season</div>
+      <div class="lights-poem-clip"><div class="lights-poem">
+        <div class="story-folio">02　/　04</div><h2>暖歌</h2>
+        <div class="lights-scroll"><div id="lights-lines"></div></div>
+        <div class="story-echo" lang="en">A Song for the Season</div>
       </div></div>
-      <div class="album">
-        <div class="disc"><div class="label"><span>SIDE A</span><i></i><span>WINTER</span></div></div>
-        <svg class="grooves" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      <div class="player-album">
+        <div class="player-disc"><div class="player-label"><span>SIDE A</span><i></i><span>WINTER</span></div></div>
+        <svg class="player-grooves" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
         <b>♪</b><b>♫</b><b>♩</b>
-        <svg class="arm" aria-hidden="true" viewBox="0 0 100 100">
-          <defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#788995"/><stop offset=".42" stop-color="#faffff"/><stop offset=".8" stop-color="#a4adb5"/><stop offset="1" stop-color="#575d63"/></linearGradient></defs>
-          <g stroke="#303541" stroke-width=".65"><circle cx="91" cy="10" r="6" fill="#141d26"/><circle cx="91" cy="10" r="4.6" fill="url(#steel)"/><circle cx="91" cy="10" r="2.5" fill="#4e5561"/></g>
+        <svg class="player-arm" aria-hidden="true" viewBox="0 0 100 100">
+          <defs><linearGradient id="player-steel" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#788995"/><stop offset=".42" stop-color="#faffff"/><stop offset=".8" stop-color="#a4adb5"/><stop offset="1" stop-color="#575d63"/></linearGradient></defs>
+          <g stroke="#303541" stroke-width=".65"><circle cx="91" cy="10" r="6" fill="#141d26"/><circle cx="91" cy="10" r="4.6" fill="url(#player-steel)"/><circle cx="91" cy="10" r="2.5" fill="#4e5561"/></g>
           <path d="M91 10L88 51Q88 55 85 58L74 69" stroke="#090e17" stroke-width="2.2"/>
-          <path d="M91 10L88 51Q88 55 85 58L74 69" stroke="url(#steel)" stroke-width="1.35"/>
+          <path d="M91 10L88 51Q88 55 85 58L74 69" stroke="url(#player-steel)" stroke-width="1.35"/>
           <path d="M91 7L91 15" stroke="#d4dbe1" stroke-width="2.1"/>
-          <g transform="translate(76 67) rotate(45)" stroke="#323943" stroke-width=".45"><rect x="-2.3" y="-4" width="4.6" height="9" fill="url(#steel)"/><path d="M-2 4H2V6H-2Z" fill="#a86a49"/></g>
+          <g transform="translate(76 67) rotate(45)" stroke="#323943" stroke-width=".45"><rect x="-2.3" y="-4" width="4.6" height="9" fill="url(#player-steel)"/><path d="M-2 4H2V6H-2Z" fill="#a86a49"/></g>
         </svg>
-        <div class="track">Side A・Warm Lights</div>
+        <div class="player-track">Side A・Warm Lights</div>
       </div>
     </section>
-    <section class="page glacier">
-      <div class="imprint" lang="en" aria-hidden="true">Wishing You Well</div>
-      <div class="prism"></div>
-      <span class="snapshot inlet" role="img" aria-label="雾中雪山倒映湖面，岸边停着一艘红木舟"></span>
-      <div class="chapter">
+    <section class="story-page note-glacier">
+      <div class="story-imprint" lang="en" aria-hidden="true">Wishing You Well</div>
+      <div class="note-prism"></div>
+      <span class="snow-snapshot note-inlet" role="img" aria-label="雾中雪山倒映湖面，岸边停着一艘红木舟"></span>
+      <div class="story-chapter">
         <h2>短笺</h2>
-        <div class="echo">03 / 04　安好</div>
+        <div class="story-echo">03 / 04　安好</div>
       </div>
     </section>
-    <section class="page film">
-      <div class="imprint" lang="en" aria-hidden="true">Wishing You Peace</div>
-      <div class="still"><div class="cabin"></div></div>
-      <div class="holes"></div><div class="holes bottom"></div>
+    <section class="story-page tree-film">
+      <div class="story-imprint" lang="en" aria-hidden="true">Wishing You Peace</div>
+      <div class="tree-still"><div class="snow-cabin"></div></div>
+      <div class="tree-holes"></div><div class="tree-holes tree-bottom"></div>
     </section>
   </div>
-  <div id="rime" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div>
-  <div class="page overlay hearts" inert>
-      <div class="pair"><i></i><button type="button" class="heartTap" data-heart="left" aria-label="点亮左心"></button><button type="button" class="heartTap" data-heart="right" aria-label="点亮右心"></button><button type="button" id="connect" aria-label="接通心跳" title="接通心跳" aria-pressed="false"><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
+  <div id="snow-rime" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div>
+  <div class="story-page story-overlay lights-hearts" inert>
+      <div class="lights-pair"><i></i><button type="button" class="lights-heart-tap" data-heart="left" aria-label="点亮左心"></button><button type="button" class="lights-heart-tap" data-heart="right" aria-label="点亮右心"></button><button type="button" id="lights-connect" aria-label="接通心跳" title="接通心跳" aria-pressed="false"><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
           <path pathLength="1" d="M0 15H22L28 10 33 15H42L48 2 54 27 60 12 66 15H100"/>
           <path pathLength="1" d="M0 21H28L35 17 41 21H48L54 8 61 32 68 18 74 21H100"/>
         </svg><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
@@ -104,230 +104,157 @@
           <path pathLength="1" d="M0 21H28L35 17 41 21H48L54 8 61 32 68 18 74 21H100"/>
         </svg></button><i></i></div>
   </div>
-  <div class="page overlay mount" inert>
-      <button type="button" class="gallery" aria-label="展开冬夜短笺" title="展开冬夜短笺" aria-haspopup="dialog" aria-expanded="false">
-        <div class="mat"><div class="lake"></div><span class="invitation" aria-hidden="true">Open me</span></div>
-        <div class="credit"><span>FIG. 03</span><em>Wishing You Well</em></div>
+  <div class="story-page story-overlay note-mount" inert>
+      <button type="button" class="note-gallery" aria-label="展开冬夜短笺" title="展开冬夜短笺" aria-haspopup="dialog" aria-expanded="false">
+        <div class="note-mat"><div class="note-lake"></div><span class="note-invitation" aria-hidden="true">Open me</span></div>
+        <div class="note-credit"><span>FIG. 03</span><em>Wishing You Well</em></div>
       </button>
   </div>
-  <div class="page overlay titles" inert>
-      <div class="cinema">
-        <div class="folio">04　/　04</div><h2>心愿</h2>
+  <div class="story-page story-overlay tree-titles" inert>
+      <div class="tree-cinema">
+        <div class="story-folio">04　/　04</div><h2>心愿</h2>
         <p>雪会停，灯会长明。</p>
         <p>旧岁翻到最后一页，前方就是新的旅程。</p>
-        <p><button type="button" id="lightTree" aria-pressed="false" title="轻点，让雪长成一棵树" disabled>愿你平安，愿你喜乐，</button></p>
+        <p><button type="button" id="tree-light" aria-pressed="false" title="轻点，让雪长成一棵树" disabled>愿你平安，愿你喜乐，</button></p>
         <p>愿你所盼的，都在前方等你。</p>
-        <div class="echo" lang="en">A Letter in the Snow</div>
+        <div class="story-echo" lang="en">A Letter in the Snow</div>
       </div>
   </div>
-  <img id="stillSnow" hidden src="./assets/snow.svg" alt="静态雪晶">
-  <canvas id="particles" aria-label="可旋转和缩放的雪晶与流光丝带" aria-describedby="guide treeGuide"></canvas>
+  <img id="particle-still" hidden src="./assets/icons/snow.svg" alt="静态雪晶">
+  <canvas id="particle-canvas" aria-label="可旋转和缩放的雪晶与流光丝带" aria-describedby="interaction-guide tree-guide"></canvas>
   <header>
-    <div class="small">DEC. 25 &nbsp; / &nbsp; NOËL</div>
+    <div class="story-small">DEC. 25 &nbsp; / &nbsp; NOËL</div>
     <h1>冬夜来信</h1>
-    <div class="english" lang="en">Letters in Winter</div>
+    <div class="story-english" lang="en">Letters in Winter</div>
   </header>
-  <aside id="airBox" hidden>
-    <div id="airBar" hidden>
+  <aside id="camera-box" hidden>
+    <div id="camera-bar" hidden>
       <span><i></i>摄像头已开启</span>
-      <button id="foldView" type="button" aria-controls="airView" aria-expanded="true" aria-label="收起预览" title="收起预览"><svg viewBox="0 0 16 16"><path d="M3 8H13"/><path d="M8 3V13"/></svg></button>
-      <button id="stopView" type="button" aria-label="关闭摄像头" title="关闭摄像头"><svg viewBox="0 0 16 16"><path d="M3 3L13 13M3 13L13 3"/></svg></button>
+      <button id="camera-fold" type="button" aria-controls="camera-view" aria-expanded="true" aria-label="收起预览" title="收起预览"><svg viewBox="0 0 16 16"><path d="M3 8H13"/><path d="M8 3V13"/></svg></button>
+      <button id="camera-stop" type="button" aria-label="关闭摄像头" title="关闭摄像头"><svg viewBox="0 0 16 16"><path d="M3 3L13 13M3 13L13 3"/></svg></button>
     </div>
-    <div id="airView" hidden><video id="airVideo" playsinline muted autoplay disablepictureinpicture></video><canvas id="portraitCanvas" width="296" height="222" hidden></canvas><canvas id="bones" width="320" height="240"></canvas><button id="beautyMode" aria-controls="portraitPanel" aria-expanded="false" type="button" aria-live="polite">美颜</button></div>
-    <section id="portraitPanel" aria-label="人像调节" hidden>
-   <div class="row"><span>冬日人像　<i>Portrait</i></span><button id="closePortrait" aria-label="收起人像面板">×</button></div>
-   <div class="looks"><button data-mode="0">原相</button><button data-mode="1">初雪</button><button data-mode="2">暖冬</button><button data-mode="3">月光</button></div>
-   <label for="byAct"><input type="checkbox" id="byAct">随四幕调色</label>
-   <div id="gradeLevels"></div>
-   <details><summary>面部</summary><div id="faceLevels"></div></details>
-   <details><summary>头发</summary><div id="hairLevels"></div></details>
-   <small id="portraitNote"></small>
-   <div class="row"><button id="comparePortrait">按住看原相</button><button id="resetPortrait">恢复默认</button></div>
+    <div id="camera-view" hidden><video id="camera-video" playsinline muted autoplay disablepictureinpicture></video><canvas id="portrait-canvas" width="296" height="222" hidden></canvas><canvas id="gesture-bones" width="320" height="240"></canvas><button id="portrait-mode" aria-controls="portrait-panel" aria-expanded="false" type="button" aria-live="polite">美颜</button></div>
+    <section id="portrait-panel" aria-label="人像调节" hidden>
+   <div class="camera-row"><span>冬日人像　<i>Portrait</i></span><button id="portrait-close" aria-label="收起人像面板">×</button></div>
+   <div class="camera-looks"><button data-mode="0">原相</button><button data-mode="1">初雪</button><button data-mode="2">暖冬</button><button data-mode="3">月光</button></div>
+   <label for="portrait-auto"><input type="checkbox" id="portrait-auto">随四幕调色</label>
+   <div id="portrait-grade"></div>
+   <details><summary>面部</summary><div id="portrait-face"></div></details>
+   <details><summary>头发</summary><div id="portrait-hair"></div></details>
+   <small id="portrait-note"></small>
+   <div class="camera-row"><button id="portrait-compare">按住看原相</button><button id="portrait-reset">恢复默认</button></div>
   </section>
-  <div id="airStatus" role="status"></div>
+  <div id="camera-status" role="status"></div>
   </aside>
-  <div id="starlight" hidden aria-hidden="true">
+  <div id="gesture-stars" hidden aria-hidden="true">
   </div>
-  <div id="snowGround" aria-hidden="true"><i></i><i></i><i></i></div>
-  <button type="button" hidden id="wishStar" aria-label="轻点顶星许愿"></button>
-  <div id="answerStar" role="status"></div>
-  <button id="dedication" type="button" lang="en" aria-label="For you,my friend · 返回雪夜" disabled><span>For you, my friend.</span><em lang="zh">愿你平安，愿你喜乐。</em><small></small></button>
-  <audio id="score" loop preload="none" hidden></audio>
-  <button type="button" id="turnPrint" aria-pressed="false" aria-label="翻看冬日照片" title="翻看冬日照片"></button>
-  <button type="button" id="vinyl" hidden aria-label="播放 Cristales"></button>
-  <div class="tools">
-  <button type="button" id="music" aria-pressed="false" aria-label="播放 Cristales"><b class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></b><span>音乐</span><small id="listenHint">轻触，听见冬天</small></button>
-  <button id="continueShow" type="button" hidden>继续轮播 ›</button>
-  <button type="button" id="air" aria-pressed="false" title="隔空手势 · 开启后请求摄像头权限，画面在本机处理"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 13V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-13 4l-3-5c-1-2 1-3 2-2l3 3"/></svg><span>隔空手势</span></button>
-  <button type="button" id="help" aria-expanded="false" aria-controls="instructions" aria-label="操作提示" title="操作提示">
+  <div id="tree-ground" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button type="button" hidden id="tree-star" aria-label="轻点顶星许愿"></button>
+  <div id="tree-answer" role="status"></div>
+  <button id="tree-dedication" type="button" lang="en" aria-label="For you,my friend · 返回雪夜" disabled><span>For you, my friend.</span><em lang="zh">愿你平安，愿你喜乐。</em><small></small></button>
+  <audio id="player-audio" loop preload="none" hidden></audio>
+  <button type="button" id="snow-flip" aria-pressed="false" aria-label="翻看冬日照片" title="翻看冬日照片"></button>
+  <button type="button" id="player-vinyl" hidden aria-label="播放 Cristales"></button>
+  <div class="story-tools">
+  <button type="button" id="player-toggle" aria-pressed="false" aria-label="播放 Cristales"><b class="player-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></b><span>音乐</span><small id="player-hint">轻触，听见冬天</small></button>
+  <button id="story-resume" type="button" hidden>继续轮播 ›</button>
+  <button type="button" id="camera-toggle" aria-pressed="false" title="隔空手势 · 开启后请求摄像头权限，画面在本机处理"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 13V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-13 4l-3-5c-1-2 1-3 2-2l3 3"/></svg><span>隔空手势</span></button>
+  <button type="button" id="cinema-open" aria-label="冬夜放映室" title="自动演播与录制" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4M18 9h4m-4 6h4M10 9l5 3-5 3z"/></svg>
+  </button>
+  <button type="button" id="help-toggle" aria-expanded="false" aria-controls="help-panel" aria-label="操作提示" title="操作提示">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>
-      <path class="openIcon" d="M8.9 9a3.1 3.1 0 1 1 5.1 2.35c-1.4 1.1-2 1.3-2 2.65M12 17h.01" stroke-width="1.7"/>
-      <path class="closeIcon" d="M8.3 8.3l7.4 7.4m0-7.4-7.4 7.4"/>
+      <path class="help-open-icon" d="M8.9 9a3.1 3.1 0 1 1 5.1 2.35c-1.4 1.1-2 1.3-2 2.65M12 17h.01" stroke-width="1.7"/>
+      <path class="help-close-icon" d="M8.3 8.3l7.4 7.4m0-7.4-7.4 7.4"/>
     </svg><span>操作提示</span>
   </button>
-  <button id="theme" type="button">
-    <span class="moon">夜幕</span><span class="sun">晨光</span>
+  <button id="theme-toggle" type="button">
+    <span class="theme-moon">夜幕</span><span class="theme-sun">晨光</span>
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path class="moon" d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z M16 3v5m-2.5-2.5h5M20 9v2m-1-1h2"/>
-      <g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+      <path class="theme-moon" d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z M16 3v5m-2.5-2.5h5M20 9v2m-1-1h2"/>
+      <g class="theme-sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
     </svg>
   </button>
   </div>
-  <footer>雪落无声，思念有形。<div class="small">A LETTER IN THE SNOW</div></footer>
-  <div class="mark" lang="en">For you<b>✧</b><svg viewBox="0 0 160 38" aria-hidden="true"><path d="M5 26Q75 3 144 12Q150 13 137 15Q89 20 81 28"/></svg></div>
-  <div class="controls">
-    <nav id="styles" aria-label="选择雪晶或丝带"></nav>
-    <p id="treeGuide" role="status" class="hint"></p>
-    <p id="cue14"></p><p id="guide" class="hint"><span class="mouse"><span class="cycle">单击雪心换晶型</span><span class="return">单击中央回到雪晶</span>　双击换丝带　拖动旋转　滚轮缩放</span><span class="touch"><span class="cycle">轻点换雪晶</span><span class="return">轻点中央回到雪晶</span>　双击换丝带　拖动旋转　双指缩放</span></p>
-    <section id="instructions" aria-label="操作提示" aria-live="polite" hidden>
-      <p><span class="cycle"><span class="mouse">单击</span><span class="touch">轻点</span>雪心换晶型</span><span class="return"><span class="mouse">单击</span><span class="touch">轻点</span>画面中央回到雪晶</span><i></i><span class="mouse">双击</span><span class="touch">连点两下</span>切换丝带</p>
-      <p><span class="mouse"><span class="brush">鼠标划过拨雪<i></i></span>按住拖动旋转<i></i>滚轮缩放</span><span class="touch">单指拖动旋转<i></i>双指缩放<i></i>滑动圆点切幕</span></p>
-      <p class="airTip">竖食指换款　比耶切换雪晶与丝带　三指开关彩蛋</p>
-      <p class="airTip">三指请伸直食指、中指、无名指，收起拇指和小指</p>
-      <p>点底部圆点切换章节</p><p>长按音乐图标调节音量</p><button id="compose" type="button" aria-haspopup="dialog">制作一封来信</button>
+  <footer>雪落无声，思念有形。<div class="story-small">A LETTER IN THE SNOW</div></footer>
+  <div class="story-mark" lang="en">For you<b>✧</b><svg viewBox="0 0 160 38" aria-hidden="true"><path d="M5 26Q75 3 144 12Q150 13 137 15Q89 20 81 28"/></svg></div>
+  <div class="story-controls">
+    <nav id="particle-styles" aria-label="选择雪晶或丝带"></nav>
+    <p id="tree-guide" role="status" class="help-hint"></p>
+    <p id="story-cue"></p><p id="interaction-guide" class="help-hint"><span class="story-mouse"><span class="story-cycle">单击雪心换晶型</span><span class="story-return">单击中央回到雪晶</span>　双击换丝带　拖动旋转　滚轮缩放</span><span class="story-touch"><span class="story-cycle">轻点换雪晶</span><span class="story-return">轻点中央回到雪晶</span>　双击换丝带　拖动旋转　双指缩放</span></p>
+    <section id="help-panel" aria-label="操作提示" aria-live="polite" hidden>
+      <p><span class="story-cycle"><span class="story-mouse">单击</span><span class="story-touch">轻点</span>雪心换晶型</span><span class="story-return"><span class="story-mouse">单击</span><span class="story-touch">轻点</span>画面中央回到雪晶</span><i></i><span class="story-mouse">双击</span><span class="story-touch">连点两下</span>切换丝带</p>
+      <p><span class="story-mouse"><span class="help-brush">鼠标划过拨雪<i></i></span>按住拖动旋转<i></i>滚轮缩放</span><span class="story-touch">单指拖动旋转<i></i>双指缩放<i></i>滑动圆点切幕</span></p>
+      <p class="camera-air-tip">竖食指换款　比耶切换雪晶与丝带　三指开关彩蛋</p>
+      <p class="camera-air-tip">三指请伸直食指、中指、无名指，收起拇指和小指</p>
+      <p>点底部圆点切换章节</p><p>长按音乐图标调节音量</p><button id="share-compose" type="button" aria-haspopup="dialog">制作一封来信</button>
     </section>
   </div>
-  <div id="dots" role="group" aria-label="切换幕次"></div>
-  <div hidden role="status" id="error"></div>
-  <dialog id="post" aria-labelledby="postTitle">
+  <div id="story-navigation" role="group" aria-label="切换幕次"></div>
+  <div hidden role="status" id="particle-error"></div>
+  <dialog id="share-dialog" aria-labelledby="share-title">
     <form method="dialog">
-     <h3 id="postTitle">制作一封来信</h3>
+     <h3 id="share-title">制作一封来信</h3>
      <label>收件人<input name="to" maxlength="20" placeholder="我的朋友"></label>
      <label>寄件人<input name="from" maxlength="20" placeholder="cc"></label>
      <label>短笺末句<input name="wish" maxlength="60" placeholder="圣诞快乐，我的朋友。"></label>
      <label>信件日期<input name="date" type="date"></label>
      <label>背景音乐<select name="music"><option value="">自动播放</option><option value="off">安静进入</option></select></label>
      <label>初始光线<select name="theme"><option value="dark">夜幕</option><option value="light">晨光</option></select></label>
-     <div class="actions"><button type="submit">收起</button><button type="button" id="tryLetter">预览</button><button type="button" id="showCode">二维码</button><button type="button" class="copy">复制链接</button></div>
-     <small id="notice"></small>
-     <canvas id="letterCode" hidden aria-label="专属来信二维码"></canvas><input id="result" readonly hidden aria-label="来信链接">
+     <div class="share-actions"><button type="submit">收起</button><button type="button" id="share-preview">预览</button><button type="button" id="share-qr">二维码</button><button type="button" class="share-copy">复制链接</button></div>
+     <small id="share-status"></small>
+     <canvas id="share-code" hidden aria-label="专属来信二维码"></canvas><input id="share-result" readonly hidden aria-label="来信链接">
     </form>
   </dialog>
-  <dialog id="letter" aria-labelledby="noteTitle">
-    <button type="button" id="airOff">关闭隔空手势 ×</button>
-    <article id="paper">
-      <div class="photo"><div class="lake"></div></div>
-      <span class="folio">DEC. 25 / NOËL</span>
-      <h3 id="noteTitle">冬夜短笺</h3>
-      <p><span id="dear" class="name"></span>，</p>
+  <dialog id="note-dialog" aria-labelledby="note-title">
+    <button type="button" id="camera-off">关闭隔空手势 ×</button>
+    <article id="note-paper">
+      <div class="note-photo"><div class="note-lake"></div></div>
+      <span class="story-folio">DEC. 25 / NOËL</span>
+      <h3 id="note-title">冬夜短笺</h3>
+      <p><span id="note-dear" class="note-name"></span>，</p>
       <p>今年第一场雪落下时，我替你许了个愿。</p>
       <p>愿你杯里的热饮一直温热，</p>
       <p>愿你推门回家时，灯光正好亮着；</p>
       <p>愿新的一年，想见的人都在身旁，想做的事都有回响。</p>
-      <p id="wish">圣诞快乐，我的朋友。</p><span class="melt" aria-hidden="true">❄</span>
-      <p class="sign"><span class="autograph"><span id="signed" class="name"></span><svg aria-hidden="true" viewBox="0 0 105 18" preserveAspectRatio="none"><path pathLength="1" d="M3 14 Q41 3 94 6 Q104 7 95 8 Q77 10 61 14"/></svg></span></p>
-      <svg class="press" viewBox="-32 -32 64 64" aria-hidden="true"><g id="crystalMark"><path d="M0 0V-29M-8-22L0-14 8-22M-5-26L0-21 5-26M0-11L9-5 0 0"/></g><use href="#crystalMark" transform="rotate(60)"/><use href="#crystalMark" transform="rotate(120)"/><use href="#crystalMark" transform="rotate(180)"/><use href="#crystalMark" transform="rotate(240)"/><use href="#crystalMark" transform="rotate(300)"/></svg>
-      <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p id="note-wish">圣诞快乐，我的朋友。</p><span class="note-melt" aria-hidden="true">❄</span>
+      <p class="note-sign"><span class="note-autograph"><span id="note-signed" class="note-name"></span><svg aria-hidden="true" viewBox="0 0 105 18" preserveAspectRatio="none"><path pathLength="1" d="M3 14 Q41 3 94 6 Q104 7 95 8 Q77 10 61 14"/></svg></span></p>
+      <svg class="note-press" viewBox="-32 -32 64 64" aria-hidden="true"><g id="note-crystal"><path d="M0 0V-29M-8-22L0-14 8-22M-5-26L0-21 5-26M0-11L9-5 0 0"/></g><use href="#note-crystal" transform="rotate(60)"/><use href="#note-crystal" transform="rotate(120)"/><use href="#note-crystal" transform="rotate(180)"/><use href="#note-crystal" transform="rotate(240)"/><use href="#note-crystal" transform="rotate(300)"/></svg>
+      <div class="note-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <small>轻点任意处收起</small>
-      <div id="cover" aria-hidden="true"><div class="lake"></div><div class="credit"><span>FIG. 03</span><em>Wishing You Well</em></div></div>
+      <div id="note-cover" aria-hidden="true"><div class="note-lake"></div><div class="note-credit"><span>FIG. 03</span><em>Wishing You Well</em></div></div>
     </article>
   </dialog>
+  <div id="cinema-curtain" hidden aria-hidden="true"><span id="cinema-count"></span><span id="cinema-greeting"></span></div>
+  <dialog id="cinema-panel" aria-labelledby="cinema-title">
+    <button id="cinema-close" type="button" aria-label="关闭放映室">×</button>
+    <small>WINTER CINEMA</small>
+    <h2 id="cinema-title">冬夜放映室</h2>
+    <p id="cinema-size"></p>
+    <fieldset><legend>演播时长</legend>
+      <label><input type="radio" name="cinema-duration" value="30">30 秒</label>
+      <label><input type="radio" name="cinema-duration" value="60">60 秒</label>
+      <label><input type="radio" name="cinema-duration" value="90" checked>90 秒</label>
+    </fieldset>
+    <fieldset><legend>镜头运动</legend>
+      <label><input type="radio" name="cinema-style" value="soft">轻柔</label>
+      <label><input type="radio" name="cinema-style" value="film" checked>电影</label>
+      <label><input type="radio" name="cinema-style" value="still">固定</label>
+    </fieldset>
+    <div class="cinema-options">
+      <label><input id="cinema-music" type="checkbox" checked>背景音乐</label>
+      <label><input id="cinema-eggs" type="checkbox" checked>自动彩蛋</label>
+      <label><input id="cinema-sign" type="checkbox" checked>显示署名</label>
+    </div>
+    <p class="cinema-tip">录制时请选择当前标签页。需要音乐时请勾选“共享标签页音频”。倒计时结束后开始，按 Esc 或轻点画面提前结束。视频仅保存在本机。</p>
+    <p id="cinema-status" role="status"></p>
+    <a id="cinema-download" hidden>下载视频</a>
+    <div class="cinema-actions">
+      <button type="button" id="cinema-preview">▷　预览演播</button>
+      <button type="button" id="cinema-record">●　开始录制</button>
+    </div>
+  </dialog>
 </main>
-<script src="./js/shaders.js"></script>
-<script src="./js/qr.js"></script>
-<script src="./js/music.js"></script>
-<script src="./js/portrait.js"></script>
-<script src="./js/share.js"></script>
-<script src="./js/gesture.js"></script>
-<script src="./js/app.js"></script>
-<!--
-Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), 
-with Reserved Font Name "Mrs Saint Delafield"
 
-Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-
--->
 </body>
 </html>

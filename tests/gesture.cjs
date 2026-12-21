@@ -1,7 +1,6 @@
 const assert = require('node:assert/strict');
-const vm = require('node:vm');
-const fs = require('node:fs');
-const classify = vm.runInNewContext(fs.readFileSync(__dirname + '/../js/gesture.js', 'utf8') + '\nclassifyHand');
+(async()=>{
+const {classifyHand:classify}=await import('../js/modules/gesture.js');
 function hand(count) {
   const xy = new Float32Array(42);
   xy.set([.5,.85]);
@@ -20,3 +19,4 @@ pinch.set(pinch.slice(16,18),8);
 assert.equal(classify(pinch), '');
 assert.equal(classify(new Float32Array(42)), null);
 console.log('PASS gesture');
+})();

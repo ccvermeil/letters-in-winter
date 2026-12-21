@@ -1,5 +1,4 @@
-'use strict';
-const vs=`
+const vs = `
   precision highp float;
   // 主体三组本地坐标与明暗值。远景复用这些属性存储种子和分枝坐标。
   attribute vec4 aA,aB,aC,aSilk,aInfo;
@@ -248,7 +247,7 @@ const vs=`
     opacity=min(1.,opacity*(1.+uMusic*(uFir.x>=0.?.17:.055)));
     vColor=vec4(color/255.*opacity,opacity);
   }`;
-const fs=`
+const fs = `
   precision mediump float;
   varying lowp vec4 vColor;
   varying mediump float vCell;
@@ -256,3 +255,5 @@ const fs=`
   void main(){
     gl_FragColor=vColor*texture2D(uAtlas,vec2(vCell+.5*gl_PointCoord.x,gl_PointCoord.y)).a;
   }`;
+
+export { vs, fs };
