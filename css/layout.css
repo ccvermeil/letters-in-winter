@@ -103,9 +103,14 @@ main:where(#winter-stage){
 .story-page h2{font-size:clamp(23px,min(2.35vw,4.3vh),50px);letter-spacing:.18em;line-height:1.6;margin:12px -.18em 0 0}
 .story-chapter em{display:block;font:clamp(40px,min(5.4vw,9vh),94px)/1 'Mrs Saint Delafield',cursive;transform:rotate(-8deg);color:var(--accent);margin:7px 0 0}
 .story-page .snow-upright{font-size:clamp(12px,1.05vw,17px);letter-spacing:.36em;writing-mode:vertical-rl;white-space:nowrap;position:absolute;right:109%;top:6%}
-.snow-chart{position:absolute;width:100%;height:62%;top:20%;mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);opacity:.76}
-#snow-tide{pointer-events:none;cursor:default;mask-image:linear-gradient(90deg,#000 19%,#0005 42%,#0005 58%,#000 81%)}
-:where(.winter-app)[data-theme=dark] .snow-chart{opacity:.92}
+.snow-chart{position:absolute;width:100%;height:62%;top:20%;mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);opacity:.74}
+#snow-tide{pointer-events:none;cursor:default;mask-image:linear-gradient(90deg,#000 23%,#0007 43%,#0006 55%,#000 71%,#0009 84%,#0008 92%,#000d)}
+:where(.winter-app)[data-theme=dark] .snow-chart{opacity:.91}
+#snow-tide.snow-chart-still{opacity:.65}
+@media (max-aspect-ratio:4/5){
+  #snow-tide{mask-image:linear-gradient(90deg,#000 4%,#0006 42%,#0006 58%,#000 96%)}
+  .snow-winter .snow-chart{mask-image:linear-gradient(transparent 3%,#000 29%,#000 72%,transparent)}
+}
 .snow-clipping{width:min(16.9vw,26vh);left:calc(var(--side) + 2.7vw);top:49%;transform:translateY(-50%);color:#14354c}
 :where(.winter-app)[data-theme=dark] .snow-upright{color:var(--ink)}
 .snow-cabin{aspect-ratio:1;background-position:0 0}
@@ -130,7 +135,7 @@ main:where(#winter-stage){
 .note-prism{position:absolute;left:50%;top:50%;width:74vmin;height:74vmin;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(125deg,#f6ffff94,#55a9b177 95%);mask-image:radial-gradient(closest-side,#000 70%,transparent),linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);mask-composite:intersect}
 .note-prism:before{content:"";position:absolute;inset:9%;border:1px solid #fcffffc9}
 .story-chapter p{font:14px/2 var(--song);letter-spacing:.15em;margin-top:26px}
-:where(.winter-app)[data-theme=dark] .note-glacier{background:linear-gradient(130deg,#06506977,#183c46a1)}
+:where(.winter-app)[data-theme=dark] .note-glacier{background:linear-gradient(130deg,#15486c47,#06152570)}
 .tree-film{background:linear-gradient(120deg,#07132799,transparent 45%,#08112461)}
 .tree-still{position:absolute;inset:0;mask-image:linear-gradient(90deg,transparent 32%,#000 95%);opacity:.61}
 .tree-still .snow-cabin{position:absolute;width:100%;height:100%;background-size:cover;background-size:202% auto;background-position:0 9%}
@@ -140,7 +145,7 @@ main:where(#winter-stage){
 .tree-titles.story-on .tree-cinema p{animation:winter-subtitle 1.7s ease both}
 .tree-titles.story-on .tree-cinema p:nth-of-type(2){animation-delay:2.3s;margin-left:1.2em}
 .tree-titles.story-on .tree-cinema p:nth-of-type(3){animation-delay:4.7s;margin-left:2.4em}
-.tree-holes{position:absolute;left:0;right:0;top:0;height:clamp(17px,3vh,36px);background:#040e1b}
+.tree-holes{position:absolute;left:0;right:0;top:0;height:clamp(12px,2.1vh,26px);background:#040e1b}
 .tree-holes:before{content:"";position:absolute;inset:29% 0;background:repeating-linear-gradient(90deg,transparent 0 10px,#c3d2dbb0 10px 22px,transparent 22px 32px)}
 .tree-bottom{top:auto;bottom:0}
 #story-navigation{display:flex;align-items:center;justify-content:center;gap:5px;position:absolute;z-index:5;bottom:calc(var(--safe) - 22px);left:50%;transform:translateX(-50%)}
@@ -848,3 +853,35 @@ main:where(#winter-stage):before{background:radial-gradient(ellipse 54% 68% at 7
 .cinema-playing #winter-stage .lights-poem h2::after{display:none}
 .cinema-anonymous :is(#note-signed,.note-autograph,#tree-dedication small,.story-mark){visibility:hidden!important}
 .cinema-playing #winter-stage .story-page{transition-duration:var(--cinema-dissolve,1s)}
+
+.winter-app[data-theme=dark]:is([data-act=C],[data-act=D]) main{
+  background:radial-gradient(ellipse at 48% 47%,#194567 0%,#102e49 38%,transparent 77%),var(--midnight)
+}
+:is(.note-glacier,.tree-film) .story-echo{opacity:.86}
+#winter-stage :is(.note-glacier,.tree-film) .story-imprint{opacity:.048}
+.note-glacier .note-prism{mask-image:radial-gradient(ellipse,#0009,transparent 71%)}
+
+/* 照片边留出独立的竖排栏。 */
+#winter-stage .snow-winter .snow-upright{left:auto;right:123%;letter-spacing:.07em}
+#winter-stage .snow-winter .story-imprint{opacity:.055}
+:root[data-theme=dark] .snow-winter .story-chapter{text-shadow:0 1px 4px #031222,0 0 12px #03122299}
+#winter-stage .lights-leftbehind .story-imprint{opacity:.036}
+@media (min-aspect-ratio:6/5){
+  #winter-stage .snow-winter .snow-clipping{left:max(8.6vw,calc(var(--pad) + 3vw))}
+  #winter-stage .note-glacier .note-inlet{top:21%;width:min(16vw,26vh)}
+  #winter-stage .note-glacier .story-chapter{top:60%}
+}
+@media (max-aspect-ratio:4/5){
+  #winter-stage .snow-winter .snow-clipping{left:13.5vw}
+  #winter-stage .note-glacier .note-inlet{left:36vw;width:min(25vw,14dvh)}
+  #winter-stage .note-glacier .story-chapter{right:4vw;max-width:32vw}
+}
+.tree-film .tree-still .snow-cabin{filter:brightness(1.24) contrast(.93)}
+.tree-film .tree-still:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(transparent 62%,#5784a540 91%,#6999b72b)
+}
+:root[data-theme=dark] .tree-fir .tree-still{opacity:.44}
+@media (max-aspect-ratio:4/5){
+  :root[data-theme=dark] .tree-fir .tree-still{opacity:.25}
+}

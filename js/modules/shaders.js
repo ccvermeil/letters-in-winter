@@ -6,6 +6,7 @@ const vs = `
   attribute vec4 aFir;
   uniform vec4 uFir;
   uniform vec4 uNoel;
+  uniform bool uLateAct;
   uniform vec4 uMood;
   uniform vec3 uTurn;
   uniform vec2 uFirCenter;
@@ -82,7 +83,7 @@ const vs = `
       float light=abs(dot(norm,vec3(-.36,.42,.832)));
       float sparkle=smoothstep(.88,.998,light)*(1.-L);
       color=shade(m.w+(1.-L)*(.055*(light-.55)+.12*sparkle));
-      color=mix(color,vec3(232.,251.,255.),sparkle*(.23+.19*lit));
+      color=mix(color,vec3(232.,251.,255.),sparkle*(uLateAct?.16+.14*lit:.23+.19*lit));
       vec3 silkTint=vec3(195,228,255)*uRibbon.x+vec3(91,227,222)*uRibbon.y+vec3(255,195,114)*uRibbon.z+mix(vec3(133,217,255),vec3(255,202,142),smoothstep(-.3,.3,aSilk.y))*uRibbon.w;
       if(dark)color=mix(color,silkTint,.62*L)+vec3(39,16,0)*smoothstep(.035,.1,uMood.x)*smoothstep(.03,.65,x);
       else color=mix(color,silkTint*.66,L*.32);
@@ -98,32 +99,39 @@ const vs = `
       float face=mix(224.,170.,smoothstep(.16,.32,m.w));
       if(dark)alpha=.67*clamp((243.+8.*lit)*(1.-.30*L)+pulse*55.+depth*24.,40.,255.);
       else alpha=clamp(mix(face,186.+44.*smoothstep(.94,1.,m.w),lit)*(1.-.13*L)+depth*9.+pulse*32.,40.,255.);
-      if(kind==1.){diam*=3.7;color=vec3(36,157,252);alpha=15.;}
+      if(kind==1.){diam*=uLateAct?5.1:3.7;color=uLateAct?vec3(90,177,246):vec3(36,157,252);alpha=uLateAct?10.:15.;}
       if(kind==2.){
         float flare=.5+.5*sin(p+uClock*1.6);
-        diam=-(8.+28.*flare)*uPointScale;color=vec3(255);alpha=(114.+flare*135.)*mix(.72,1.,uNight);
+        diam=-(8.+28.*flare)*uPointScale;color=vec3(255);alpha=(uLateAct?92.+flare*113.:114.+flare*135.)*mix(.72,1.,uNight);
       }
     }else{
       float z=aA.z,t=uClock,scale=clamp(min(uSize.x,uSize.y)/780.,.66,1.3);
+      // 同一朵雪花的顶点共用深度，远、中、近约占 60%、30%、10%。
+      bool farLayer=z<.6,nearLayer=z>=.9;
+      float depth=farLayer?.55:(nearLayer?1.65:1.);
       if(kind==3.){
-        float ang=p+t*(z-.5)*.77,R=(3.+10.*s*s)*scale;
-        xy=vec2(aA.x*(uSize.x+50.)-25.+sin(p+t*.34)*27.,mod(aA.y*(uSize.y+56.)+t*(9.+z*19.),uSize.y+56.)-28.);
+        float ang=p+t*(z-.5)*.77,R=(3.+8.*s*s)*scale*depth;
+        xy=vec2(aA.x*(uSize.x+50.)-25.+sin(p+t*.34)*22.*depth,mod(aA.y*(uSize.y+56.)+t*(11.+z*6.)*depth,uSize.y+56.)-28.);
         xy+=R*mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*aB.xy;
-        diam=1.25+R*.19;
+        diam=nearLayer?7.+R*.22:1.+R*.21;
         color=dark?vec3(191,232,255):(aInfo.w<.5?vec3(36,88,123):vec3(255));
-        alpha=(dark?57.:(aInfo.w<.5?86.:182.))*(.42+.58*z);
+        alpha=(dark?57.:(aInfo.w<.5?86.:182.))*(farLayer?.54:(nearLayer?.22:1.));
       }else{
-        xy=aA.xy*uSize+vec2(sin(p+t*.16)*(9.+z*21.),cos(p+t*.21)*(13.+z*17.));
-        float warmMix=1.-smoothstep(uMood.x-.008,uMood.x+.008,aInfo.w);bool gold=warmMix>.5,big=s>.96;
-        color=gold?(dark?vec3(255,186,89):vec3(213,138,41)):(dark?vec3(188,229,255):(s<.36?vec3(51,107,145):vec3(255)));
-        diam=(gold?3.8+z*4.:(big?13.+z*41.:(s>.89?-(8.+z*24.):1.35+s*s*6.)))*scale;
-        alpha=gold?(dark?236.:169.):(big?(dark?22.:62.):(dark?113.:185.)*(.45+.55*z));
-        if(kind==4.&&s>.985&&dark&&!gold){
-          xy.y=mod(xy.y+t*(8.+9.*z),uSize.y+54.)-27.;
-          diam=scale*(22.+z*31.);alpha=33.+14.*z;
-        }
+        xy=aA.xy*uSize+vec2(sin(p+t*.16)*(7.+z*14.)*depth,cos(p+t*.21)*(10.+z*12.)*depth);
+        float warmMix=1.-smoothstep(uMood.x-.008,uMood.x+.008,aInfo.w);bool gold=warmMix>.5,big=nearLayer&&s<=.89;
+        color=gold?(dark?vec3(255,206,132):vec3(213,138,41)):(dark?vec3(188,229,255):(s<.36?vec3(51,107,145):vec3(255)));
+        float point=farLayer?1.45+s*1.6:3.1+s*3.1;
+        if(s>.89&&s<=.96)point=-(7.+z*17.);
+        diam=(gold?3.8+z*4.:(big?12.+s*21.:point))*scale;
+        alpha=gold?(dark?222.:169.):(big?(dark?26.:52.):(dark?118.:185.)*(farLayer?.64:1.));
+        if(big&&!gold)xy.y=mod(xy.y+t*(14.+9.*s)+27.,uSize.y+54.)-27.;
         if(kind==5.){diam=(14.+z*12.)*scale;alpha=(dark?39.:58.)*warmMix;}
         if(kind==6.){diam=2.8;color=vec3(255,251,238);alpha=223.*max(step(.89,s),warmMix);}
+      }
+      // 把部分散星分布到照片与主体之间，保留正文的留白。
+      if(!uLateAct && kind==4. && aInfo.w>.88 && s<.86){
+        xy.x=.21*uSize.x+.16*xy.x;
+        alpha*=.74;
       }
       float dist=min(uSafe.w-xy.y,min(max(xy.x-uSafe.x,xy.y-uSafe.y),max(uSafe.z-xy.x,xy.y-uSafe.y)));
       alpha*=.31+.69*smoothstep(0.,38.,dist);
@@ -155,15 +163,20 @@ const vs = `
            +arc*vec2(.74*sin(p*13.+land*3.),.25*cos(p*11.)+.73));
         float front=smoothstep(-.48,.48,z);
         float gain=scale*uTurn.z;
-        vec3 tint=mix(vec3(9,72,65),vec3(152,222,202),f*f);
+        vec3 tint=mix(vec3(7,53,49),vec3(132,201,162),f*f);
         float size=gain*(2.5+s*2.67);
         float sweep=1.-smoothstep(.0,.15,abs(order-1.18+1.36*uNoel.z));
         float cozy=smoothstep(.56,.97,cos(23.*dest.y+x*15.+sin(z*14.)))*uNoel.y;
         tint=mix(tint,vec3(255,185,94),.46*cozy+.55*sweep);
         float opacity=(82.+f*158.)*(.36+.80*front);
-        if(f>.56&&s>.71){tint=vec3(204,242,255);size*=1.16;opacity*=1.29;}
-        if(category==0.&&f>.93){tint=vec3(223,248,255);size*=1.34;opacity*=1.12;}
-        if(category==0.){size*=1.+.34*sweep;opacity*=.92+.62*sweep;}
+        if(f>.62&&s>.82){tint=vec3(209,235,224);size*=1.16;opacity*=1.29;}
+        if(category==0.&&f>.96){tint=vec3(223,248,255);size*=1.34;opacity*=1.12;}
+        if(category==0.){
+          float litTip=front*smoothstep(.48,.96,f);
+          tint=mix(tint,vec3(255,221,156),.21*litTip);
+          size*=.91+.32*sweep;
+          opacity*=.65+.36*litTip+.57*sweep;
+        }
         if(category==2.){tint=vec3(186,121,69);opacity=63.+43.*f;size=gain*3.6;}
         if(category==1.){
           tint=vec3(255,171.+53.*f,66.+71.*f);
@@ -207,7 +220,7 @@ const vs = `
         diam=bulb*19.;
         alpha=lit*face*252.;
         if(category==10.){color=vec3(159,223,255);diam=-bulb*25.;alpha*=.63;}
-        if(aInfo.w==0.){diam*=2.6;alpha*=.28+.14*twinkle;}
+        if(aInfo.w==0.){diam*=2.9;alpha*=.24+.12*twinkle;}
         if(aInfo.w==2.){xy-=vec2(1.6,2.1)*bulb;diam=bulb*5.;color=vec3(255,246,189);}
         if(aInfo.w==3.){xy.y-=bulb*5.;diam=bulb*5.;color=vec3(255,186,88);}
         if(aInfo.w==4.){diam=-bulb*29.;alpha*=smoothstep(.65,1.,twinkle)*.77;color=vec3(255,220,149);}

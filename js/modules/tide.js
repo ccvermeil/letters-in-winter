@@ -59,7 +59,12 @@ function chartArt() {
       g.lineWidth = j === 2 ? 1.65 : 0.82;
       line(poly);
       if (j === 2) {
-        g.fillStyle = '#f4f7eba8';
+        // 保留锯齿状岸线，沿陆地内侧做浅冷色渐变。
+        const ice = g.createLinearGradient(-a, -b, a, b);
+        ice.addColorStop(0, '#c4dcef94');
+        ice.addColorStop(.55, '#edf4f4ac');
+        ice.addColorStop(1, '#bdd7eda1');
+        g.fillStyle = ice;
         g.fill();
         g.clip();
         g.strokeStyle = '#4b789042';
@@ -103,7 +108,7 @@ function chartArt() {
     [142, 297, 'Borealis'],
     [568, 433, 'Winter Sound'],
     [1218, 474, 'Isle of Snow'],
-    [1550, 254, 'Cape Noël']
+    [1545, 152, 'Cape Noël']
   ]) {
     g.fillText(label, x, y);
     g.beginPath();
@@ -192,6 +197,7 @@ function makeTide() {
   function still() {
     surface.replaceWith(sheet);
     sheet.id = 'snow-tide';
+    sheet.classList.add('snow-chart-still');
     return { draw() {}, drop() {} };
   }
   if (!ctx) return still();
@@ -223,13 +229,16 @@ function makeTide() {
         for(int i=0;i<4;i++){
           float age=ring[i].z;
           vec2 q=(uv-ring[i].xy)*vec2(ar,1.);float d=length(q);
-          float k=(d-age*.127)*39.;
-          float wave=sin(k*2.6)*max(0.,1.-abs(k)*.26)*(1.-smoothstep(0.,2.65,age));
-          wave*=1.-smoothstep(.03,.37,d);v+=wave*.016*q/(d+.004)/vec2(ar,1.);glint+=wave*.17;
+          float k=(d-age*.135)*37.;
+          float envelope=(1.-smoothstep(.1,3.95,abs(k)))*(1.-smoothstep(.14,2.85,age));
+          float wave=sin(k*2.65)*envelope;
+          wave*=smoothstep(0.,.025,d)*(1.-smoothstep(.055,.39,d));
+          v+=wave*.014*q/(d+.004)/vec2(ar,1.);
+          glint+=wave*.19;
         }
          v.x=(v.x-.5)*clamp(ar/2.42,.46,1.)+.5;
         vec4 c=texture2D(sheet,clamp(v,0.,1.));float a=c.a*.65;
-        gl_FragColor=vec4(c.rgb*a+vec3(max(0.,glint)),a+abs(glint));
+        gl_FragColor=vec4(c.rgb*a+vec3(.68,.88,1.)*max(0.,glint),min(1.,a+abs(glint)));
       }`
       ]
     ]) {
@@ -283,7 +292,9 @@ function makeTide() {
       invalid = false;
     }
     if (now - born > 880) {
-      drop(0.06 + Math.random() * 0.88, 0.23 + Math.random() * 0.54, now);
+      // 波源交替落在主体两侧，避开正文。
+      const shore = Math.floor(now / 880) % 2 ? 0.24 : 0.59;
+      drop(shore + Math.random() * 0.16, 0.21 + Math.random() * 0.58, now);
       born = now;
     }
     for (let j = 2; j < 12; j += 3) if (drops[j] < now * 0.001 - 4) drops[j] = now * 0.001 - 4;

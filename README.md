@@ -1,4 +1,4 @@
-# 冬夜来信 · Letters in Winter 0.17.0
+# 冬夜来信 · Letters in Winter 0.19.1
 
 在项目根目录运行 `python -m http.server 8080`，打开 <http://localhost:8080/>。页面使用原生 ES Modules，用 HTTP 或 HTTPS 加载。直接双击 HTML 可能触发浏览器的本地文件限制。运行网页无需 npm、框架或构建步骤。
 

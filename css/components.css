@@ -58,7 +58,7 @@
 }
 .story-chapter,.snow-clipping,.lights-poem,.note-gallery,.tree-cinema,.player-album,.lights-pair{position:absolute}
 .story-folio,.story-chapter small,.note-credit span,.player-label span{font:600 12px var(--roman);letter-spacing:.22em}
-.snow-print{background:linear-gradient(125deg,#fffef7,#e8e4da);padding:5% 5% 0;box-shadow:2px 5px 12px #0c2f4433,0 1px 2px #173d4c28;transform:rotate(-8deg);position:relative}
+.snow-print{background:linear-gradient(125deg,#fffef7,#e8e4da);padding:5% 5% 0;box-shadow:2px 5px 12px #0c2f4433,0 1px 2px #173d4c28;transform:rotate(-6deg);position:relative}
 .snow-cabin,.note-lake,.snow-flower,.lights-pair i{display:block;background-image:var(--art);background-repeat:no-repeat;background-size:202% 202%}
 .snow-print span{display:block;font:clamp(24px,min(2.5vw,4vh),42px)/1.46 'Mrs Saint Delafield',cursive;padding-left:8%}
 .snow-print::after{content:"";position:absolute;left:24%;top:-6%;width:51%;height:14%;background:repeating-linear-gradient(95deg,#e1cfaa99 0 2px,#d0c4a183 2px 3px);transform:rotate(4deg);clip-path:polygon(2% 0,100% 0,98% 15%,100% 25%,98% 35%,100% 46%,98% 61%,100% 75%,98% 87%,100% 100%,0 100%,2% 89%,0 75%,2% 62%,0 50%,2% 39%,0 22%,2% 11%)}
@@ -85,7 +85,7 @@
 @keyframes winter-spin{to{transform:rotate(360deg)}}
 @keyframes winter-music{0%{opacity:0}30%{opacity:.9}100%{opacity:0;transform:translate(32px,-11vh) rotate(21deg)}}
 .lights-pair{left:50%;bottom:calc(var(--safe) + 70px);transform:translateX(-50%);display:flex;align-items:center;gap:13px;font:17px var(--song)}
-.lights-pair i{width:clamp(36px,4.8vw,84px);aspect-ratio:1;background-size:400% 400%;background-position:0 83.33%;clip-path:polygon(3% 42%,7% 29%,13% 21%,23% 13%,35% 10%,46% 12%,55% 19%,68% 9%,79% 6%,88% 9%,94% 17%,96% 30%,93% 43%,87% 57%,77% 73%,75% 83%,74% 100%,69% 100%,51% 89%,26% 74%,13% 61%);opacity:.34;transform:scale(.78);transition:.45s ease}
+.lights-pair i{width:clamp(36px,4.8vw,84px);aspect-ratio:1;background-size:400% 400%;background-position:0 83.33%;clip-path:polygon(3% 42%,7% 29%,13% 21%,23% 13%,35% 10%,46% 12%,55% 19%,68% 9%,79% 6%,88% 9%,94% 17%,96% 30%,93% 43%,87% 57%,77% 73%,75% 83%,74% 100%,69% 100%,51% 89%,26% 74%,13% 61%);opacity:.76;transform:scale(.97);transition:.45s ease}
 .lights-pair i:last-child{background-position:33.333% 83.33%;clip-path:polygon(4% 25%,8% 13%,18% 8%,26% 7%,35% 9%,45% 18%,57% 11%,70% 10%,83% 16%,93% 27%,97% 43%,93% 54%,79% 67%,56% 78%,29% 96%,25% 99%,22% 84%,14% 64%,6% 47%)}
 .lights-pair[data-side=left] i:first-child,.lights-pair[data-side=right] i:last-child{opacity:1;transform:scale(1.05)}
 .note-gallery{width:min(20vw,32vh);top:49%;left:var(--side);transform:translateY(-50%);background:#f7f6ec;color:#1d4247;box-shadow:1px 5px 10px #16475830;padding:1.3%}
@@ -331,7 +331,7 @@
 .snow-snapshot{position:absolute;display:block;background:#fcfaf1;padding:clamp(3px,.42vw,8px);box-shadow:1px 4px 9px #16334c36}
 .snow-snapshot:before{content:'';display:block;aspect-ratio:1;background:var(--postcards) 0 50%/202% auto no-repeat}
 .snow-snapshot:after{content:'';position:absolute;background:#e3d2a7a6;width:48%;height:12%;left:25%;top:-6%;transform:rotate(-5deg);clip-path:polygon(3% 0,99% 3%,96% 34%,100% 45%,97% 75%,99% 100%,0 97%,3% 58%,0 40%)}
-.snow-glow-print{left:-18%;width:65%;top:77%;transform:rotate(9deg)}
+.snow-glow-print{left:-11%;width:65%;top:80%;transform:rotate(12deg)}
 @media (min-aspect-ratio:4/5) and (max-height:560px){
   .snow-glow-print{width:59%;top:79%}
 }
@@ -807,4 +807,63 @@
     animation-duration:calc(1s / var(--cinema-speed))
   }
   .cinema-playing.tree-wishing #tree-answer{animation-duration:calc(3.6s / var(--cinema-speed))}
+}
+
+#winter-stage .note-gallery,#note-dialog #note-paper{
+  box-shadow:var(--winter-shadow),inset -1px -2px 3px #99764e24
+}
+#winter-stage .snow-snapshot.note-inlet{
+  box-shadow:var(--winter-shadow),3px 17px 12px -12px #020c1c85
+}
+#note-dialog .note-autograph{color:#895e24}
+:root[data-theme=dark] #tree-dedication small{color:var(--winter-gold)}
+
+.snow-winter .snow-print{box-shadow:1px 3px 5px #0316295e,4px 13px 22px -7px #020b1da6}
+.snow-winter .snow-glow-print{box-shadow:1px 2px 4px #03112875,4px 9px 13px -3px #02122799}
+.snow-winter .snow-flower{right:-29%;bottom:-31%;transform:rotate(15deg);width:73%}
+.snow-winter .snow-stamp{opacity:.68}
+.lights-pair i{scale:1.15}
+.lights-hearts .lights-pair{filter:drop-shadow(0 2px 7px #d24f5266)}
+.lights-pair #lights-connect svg{opacity:.56}
+.lights-joined .lights-pair #lights-connect svg{opacity:1}
+.lights-pair #lights-connect path{stroke-width:1.65}
+:root[data-theme=dark] #lights-connect{color:#ffcc9d}
+.player-disc .player-label{
+  color:#ffe2aa;border:2px solid transparent;
+  background:radial-gradient(ellipse at 34% 28%,#a2453d,#631d27) padding-box,
+    conic-gradient(#ab783b,#ffe7a9,#915625,#ffedbb,#ab783b) border-box;
+  box-shadow:0 0 0 1px #3b1718,inset 0 0 0 2px #651f21,inset 0 0 0 3px #eec58d88
+}
+.player-disc .player-label span{letter-spacing:.16em;font-weight:600}
+#note-dialog[open]:not(.note-closing)::backdrop{
+  background:#031326dc;backdrop-filter:blur(5px)
+}
+#note-dialog #note-paper:before{
+  background:linear-gradient(178deg,transparent 48%,#80582b14 49.7%,#fffefb99 50%,transparent 52%),
+    linear-gradient(92deg,transparent 46%,#9564300c 49.8%,#fff9 50%,transparent 54%)
+}
+#note-paper:after{
+  content:'';position:absolute;right:0;bottom:0;width:1.4em;aspect-ratio:1;pointer-events:none;
+  background:linear-gradient(135deg,#906b3833,#fdf6dd 48%,#cbb995 50%,#f3ead3 75%);
+  clip-path:polygon(100% 0,100% 100%,0 100%)
+}
+#winter-stage .snow-snapshot.note-inlet{
+  box-shadow:var(--winter-shadow),3px 19px 14px -11px #020c1ca6,0 0 0 2px #fff3d735
+}
+#winter-stage #tree-ground i{
+  background-color:#963d39;scale:1.23;transform-origin:bottom center;
+  background-image:linear-gradient(90deg,transparent 40%,#ffe1a2 41% 53%,transparent 54%),
+    linear-gradient(transparent 18%,#ffdc8e 19% 27%,#592428 28% 31%,transparent 32%),
+    linear-gradient(135deg,#ffffff30,transparent 62%)
+}
+#winter-stage #tree-ground i:nth-child(2){background-color:#326963;background-blend-mode:normal}
+#tree-ground i:after{box-shadow:-1px 2px 1px #efbd68}
+#tree-ground:before,#tree-ground:after{
+  content:'';position:absolute;inset:30% -6% -15%;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 33% 42% at 35% 38%,#bddfff59,transparent),
+    radial-gradient(ellipse 29% 44% at 69% 55%,#c1e4ff4d,transparent)
+}
+#tree-ground:after{
+  background:radial-gradient(ellipse 36% 22% at 50% 39%,#ffcc7663,transparent);
+  transform:rotate(-3deg)
 }

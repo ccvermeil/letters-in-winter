@@ -29,7 +29,7 @@ body{margin:0;overflow:hidden;font-family:var(--song);color:var(--ink);backgroun
 @media (max-aspect-ratio:4/5){
   :root{--side:8vw}
 }
-:root{--mast:clamp(48px,4vw,64px);--verse:clamp(15px,1.15vw,17px)}
+:root{--mast:var(--story-title,clamp(48px,4vw,64px));--verse:clamp(15px,1.15vw,17px)}
 :root[data-theme=light]{--ink:#163955;--sub:#345169}
 :root[data-theme=dark]{--ink:#fff9eb;--sub:#e1e6ea}
 @media (max-width:1110px){
@@ -44,7 +44,7 @@ body{margin:0;overflow:hidden;font-family:var(--song);color:var(--ink);backgroun
 @media (max-height:735px) and (max-aspect-ratio:4/5){
   :root{--mast:clamp(25px,4.5vh,32px);--verse:clamp(11px,1.93vh,13px)}
 }
-:root{--mast:clamp(48px,4vw,64px);--verse:clamp(15px,1.15vw,17px)}
+:root{--mast:var(--story-title,clamp(48px,4vw,64px));--verse:clamp(15px,1.15vw,17px)}
 @media (max-width:880px),(max-height:520px){
   :root{--verse:clamp(13px,1.68vmin,15px)}
 }
@@ -60,7 +60,7 @@ body{margin:0;overflow:hidden;font-family:var(--song);color:var(--ink);backgroun
 }
 @media (max-width:600px), (pointer:coarse) and (max-width:1023px) and (max-height:600px){
   :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--rail:max(4px,var(--sb));--filmPad:0px;--pad:6.5vw;--side:6.5vw;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  :root[data-act=D]{--filmPad:clamp(17px,3dvh,36px);--rail:max(var(--sb),var(--filmPad))}
+  :root[data-act=D]{--filmPad:clamp(12px,2.1dvh,26px);--rail:max(var(--sb),var(--filmPad))}
   body{overscroll-behavior:none}
 }
 @media (max-width:600px) and (max-aspect-ratio:799/1000){
@@ -76,3 +76,16 @@ body{margin:0;overflow:hidden;font-family:var(--song);color:var(--ink);backgroun
 @media (any-pointer:coarse) and (min-width:601px) and (min-height:601px){
   :root{--tabRail:max(10px,env(safe-area-inset-bottom),2.25dvh);--tabGap:clamp(10px,1.2vw,20px)}
 }
+
+:root:is([data-act=C],[data-act=D]){
+  --story-title:clamp(52px,4.4vw,70px);
+  --ivory:#eaf7ff;--champagne:#e8c58a;--moon:#a8c4d8;--midnight:#061525
+}
+:root[data-theme=dark]:is([data-act=C],[data-act=D]){
+  --ink:#eaf7ff;--sub:#c9dfef;--accent:#e8c58a
+}
+:root{
+  --winter-shadow:1px 3px 5px #03132438,4px 14px 24px -6px #03132459;
+  --winter-gold:#ffda9a;
+}
+:root[data-theme=dark]{--winter-shadow:1px 3px 5px #020d1a66,4px 15px 27px -6px #010b18a6}

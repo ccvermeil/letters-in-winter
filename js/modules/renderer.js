@@ -96,6 +96,7 @@ function setup() {
     'FirCenter',
     'Noel',
     'Mood',
+    'LateAct',
     'Music',
     'Opening'
   ])
@@ -152,6 +153,7 @@ function paint() {
     renderState.breath,
     openingMs === CONFIG.openingMs ? 1 : 0
   );
+  gl.uniform1i(uniforms.LateAct, storyState.act >= 2 ? 1 : 0);
   gl.uniform1f(uniforms.Opening, storyState.opening);
   gl.uniform1f(uClock, renderState.clock);
   gl.uniform1f(uniforms.Music, music.energy());
