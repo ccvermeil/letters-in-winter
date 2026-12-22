@@ -43,40 +43,51 @@ export async function captureTab(sound) {
     if (sound && !stream.getAudioTracks().some((track) => track.readyState === 'live')) {
       throw Error('未收到标签页音频。请勾选共享音频，或关闭背景音乐再录制。');
     }
-    const mimeType = ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find((type) =>
-      MediaRecorder.isTypeSupported(type)
-    );
-    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : {});
+    // 用实际媒体轨道尝试启动，部分系统会在 start 时才报告编码器不可用。
+    const formats = sound
+      ? ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1,opus',
+         'video/mp4;codecs=vp9,opus', 'video/mp4', 'video/webm;codecs=vp8,opus','video/webm']
+      : ['video/mp4;codecs=avc1','video/mp4;codecs=vp9','video/mp4','video/webm;codecs=vp8','video/webm'];
+    let recorder, finishCapture, resolveVideo;
     const chunks = [];
-    const complete = new Promise((resolve) => {
-      recorder.ondataavailable = (e) => {
-        if (e.data.size) chunks.push(e.data);
-      };
-      recorder.onstop = () =>
-        resolve(chunks.length ? new Blob(chunks, { type: chunks[0].type || recorder.mimeType }) : null);
-    });
-    let started = false;
+    const complete = new Promise(resolve => { resolveVideo = resolve; });
     return {
       watch(finish) {
         for (const track of stream.getTracks()) track.onended = () => finish('共享已结束');
         video.addEventListener('capturehandlechange', () => {
           if (!valid()) finish('共享来源已改变');
         });
-        recorder.onerror = () => finish('浏览器录制中断');
-        recorder.addEventListener('stop', () => finish('录制已停止'));
+        finishCapture = finish;
       },
       start() {
         if (!valid()) throw Error('共享已结束');
-        recorder.start(1000);
-        started = true;
+        for (const mimeType of formats) {
+          if (!MediaRecorder.isTypeSupported(mimeType)) continue;
+          try {
+            const candidate = new MediaRecorder(stream, { mimeType });
+            candidate.start(1000);
+            recorder = candidate;
+            break;
+          } catch (error) {
+            if (error.name === 'SecurityError' || !valid()) throw error;
+          }
+        }
+        if (!recorder) throw Error('当前浏览器无法启动视频编码');
+        recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        recorder.onerror = () => finishCapture('浏览器录制中断');
+        recorder.onstop = () => {
+          const type = chunks[0]?.type || recorder.mimeType;
+          resolveVideo(chunks.length ? new Blob(chunks, { type }) : null);
+          finishCapture('录制已停止');
+        };
       },
       stop() {
         try {
-          if (recorder.state !== 'inactive') recorder.stop();
+          if (recorder && recorder.state !== 'inactive') recorder.stop();
         } finally {
           release();
         }
-        return started ? complete : null;
+        return recorder ? complete : null;
       }
     };
   } catch (error) {

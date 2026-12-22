@@ -81,7 +81,7 @@ function curtain(c, w, h, t, low, cursor, fade) {
     c.drawImage(sky[0], x + base * 0.18 - width / 2, base - height * 0.81, width, height);
     if (!low) {
       c.globalAlpha = gain * 0.10;
-      c.drawImage(sky[1], x + base * 0.18 - width, base - depth * 0.94, width * 2, depth);
+      c.drawImage(sky[1], x + base * 0.18 - width, base - depth * (1.01 + .077 * Math.sin(v * 8 - t * .17)), width * 2, depth);
     }
   }
   c.restore();

@@ -36,7 +36,10 @@ with sync_playwright() as pw:
         page.click("#share-qr")
         assert page.locator("#share-code").is_hidden()
         page.keyboard.press("Escape")
+        page.wait_for_function("!document.querySelector('#share-dialog').open && document.activeElement.id==='share-compose'")
+        page.keyboard.press("Escape")
         page.wait_for_function("document.querySelector('#help-panel').hidden")
+        assert page.evaluate("document.activeElement.id === 'help-toggle'")
         for act in "BCDA":
             page.keyboard.press("ArrowRight")
             assert page.locator("html").get_attribute("data-act") == act

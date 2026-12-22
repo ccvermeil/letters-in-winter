@@ -119,11 +119,11 @@ export function soundWaves(c, { w, h, t, energy, dark, cursor, age, low }) {
   }
   if (storyState.egg === 'pulse') {
     const b = hearts.getBoundingClientRect();
-    const pulse = (t % 1.4) / 1.4;
+    const pulse = (t % 2.45) / 2.45;
     c.save();
     c.translate(b.left + b.width / 2, b.top + b.height / 2);
     c.scale(1, 0.23);
-    ring(c, 0, 0, space * 0.94 * pulse, silver, 0.32 * (1 - pulse), 4);
+    ring(c, 0, 0, space * 0.94 * pulse, silver, 0.24 * Math.sin(Math.PI * pulse), 3);
     c.restore();
   }
 }

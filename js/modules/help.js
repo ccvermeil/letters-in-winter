@@ -8,7 +8,9 @@ function showHelp(open) {
   resetTap();
   document.querySelector('#interaction-guide').classList.add('help-seen');
   root.classList.toggle('help-guiding', open);
+  const returnFocus = !open && instructions.contains(document.activeElement);
   instructions.hidden = !open;
+  if (returnFocus) help.focus({preventScroll:true});
   help.setAttribute('aria-expanded', String(open));
   const label = open ? '收起提示' : '操作提示';
   help.title = label;

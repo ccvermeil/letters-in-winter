@@ -39,6 +39,35 @@ function skipOpening() {
   request();
 }
 
+// One tiny, static print texture. No frame-time noise generation.
+function printStock() {
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 112;
+  const pen = tile.getContext('2d');
+  if (!pen) return;
+  const pixels = pen.createImageData(112, 112);
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const shade = Math.random() < .5 ? 0 : 255;
+    pixels.data[i] = pixels.data[i+1] = pixels.data[i+2] = shade;
+    pixels.data[i+3] = Math.random() * 5;
+  }
+  pen.putImageData(pixels, 0, 0);
+  document.querySelector('#print-grain').style.backgroundImage = 'url(' + tile.toDataURL() + ')';
+}
+printStock();
+const light = document.querySelector('#chapter-light');
+let crossing;
+function dissolve(next) {
+  if (crossing) crossing.cancel();
+  if (!root.dataset.act || reduced.matches || !light.animate) return;
+  const drift = ['translate(0,8%)','translate(-14%,5%)','translate(-7%,21%)','translate(0,12%)'][next];
+  crossing = light.animate([
+    {opacity:0, transform:drift},
+    {opacity:.88, offset:.26},
+    {opacity:0, transform:'translate(0,-3%)'}
+  ], {duration:cinema.phase === 'playing' ? 940 : 1850, easing:'ease-out'});
+}
+
 function go(i) {
   if (!instructions.hidden || post.open) return;
   if (storyState.egg) exitEgg();
@@ -48,12 +77,13 @@ function go(i) {
   storyState.idle = storyState.storyTime;
   if (nextAct === storyState.act && root.dataset.act) return;
   resetTap();
+  dissolve(nextAct);
   storyState.act = nextAct;
   root.dataset.act = String.fromCharCode(65 + storyState.act);
   const cue = document.querySelector('#story-cue');
   cue.textContent = [
     '轻触照片，翻到背面',
-    '点亮两颗心，再轻点菱形',
+    '轻点菱形，接通心跳',
     '轻触照片，展开来信',
     '轻触星芒，点亮圣诞树'
   ][storyState.act];
@@ -79,7 +109,7 @@ function go(i) {
   root.dataset.theme = storyState.act === 3 ? storyState.nightChoice : storyState.dayChoice;
   if (storyState.act === 0) resetFrost();
   if (storyState.act === 1) {
-    syncHearts(true);
+    syncHearts();
     storyState.verseTime = 0;
     verses(0);
   }

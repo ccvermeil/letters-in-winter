@@ -1,4 +1,4 @@
-import { storyState, viewState, cinema } from '../state.js';
+import { storyState } from '../state.js';
 import { CONFIG } from '../config.js';
 import { TAU } from '../utils.js';
 
@@ -8,6 +8,21 @@ const flakes = Array.from({ length: 120 }, (_, i) => ({
   z: (i * 0.7337) % 1,
   phase: i * 2.41
 }));
+
+// Bake the small lanterns once, leaving only the large moving star halo dynamic.
+let lantern;
+function lanternStamp() {
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 36;
+  const pen = tile.getContext('2d');
+  if (!pen) return null;
+  const glow = pen.createRadialGradient(18, 18, 0, 18, 18, 18);
+  glow.addColorStop(0, 'rgba(255,202,115,.34)');
+  glow.addColorStop(1, 'rgba(255,202,115,0)');
+  pen.fillStyle = glow;
+  pen.fillRect(0, 0, 36, 36);
+  return tile;
+}
 
 export function winterWind(c, { w, h, t, low, dark, cursor, age, halo }) {
   const reach = Math.min(w, h) * 0.19;
@@ -36,20 +51,19 @@ export function winterWind(c, { w, h, t, low, dark, cursor, age, halo }) {
   const elapsed = tree.last - start;
   if (!(elapsed > 0)) return;
   const flash = elapsed - timing.lightsMs - timing.spiralMs;
-  const lift = Math.min(1, Math.max(0, (flash - timing.starMs - (cinema.phase === 'playing' ? 300 : timing.dedicationMs)) / 1760));
-  const unit = viewState.firScale * (1 - lift) + viewState.lastFirScale * lift;
-  const mid = viewState.firMid * (1 - lift) + viewState.lastFirMid * lift;
-  const peak = mid - unit * 0.872;
+  const {unit, peak} = tree;
+  if (!(unit > 0)) return;
   const gold = '255,202,115';
+  if (!low && lantern === undefined) lantern = lanternStamp();
   c.fillStyle = '#ffdf97';
   for (let i = 0; i < (low ? 18 : 44); i++) {
     const u = (flakes[i].x + elapsed * 0.00014) % 1;
     const x = w / 2 + Math.cos(u * 13 + elapsed * 0.001 + i * 0.17) * unit * (0.57 - 0.49 * u);
     const y = peak + unit * 1.74 * (1 - u);
     c.globalAlpha = fade * Math.sin(u * Math.PI) * Math.min(1, elapsed / 1300);
-    if (!low) halo(c, x, y, 9, gold, 0.34);
+    if (!low && lantern) c.drawImage(lantern, x - 9, y - 9, 18, 18);
     c.beginPath();
-    c.arc(x, y, 1.6, 0, TAU);
+    c.arc(x, y, low ? 1.6 : 1.15, 0, TAU);
     c.fill();
   }
   if (flash <= 0) return;

@@ -7,7 +7,6 @@ import {
   ground,
   dedication,
   resumeShow,
-  connect,
   gallery,
   letter,
   lightTree,
@@ -31,7 +30,6 @@ function enterEgg(kind) {
 }
 function exitEgg() {
   if (!storyState.egg) return;
-  const returnToHeart = storyState.egg === 'pulse' && document.activeElement === connect;
   delete root.dataset.egg;
   if (storyState.egg === 'frost') {
     photoHit.setAttribute('aria-pressed', 'false');
@@ -69,13 +67,11 @@ function exitEgg() {
     resize();
   }
   root.classList.remove('lights-joined');
-  connect.setAttribute('aria-pressed', 'false');
 
   storyState.lastStory = performance.now();
   storyState.elapsedAct = 0;
   storyState.egg = '';
-  if (storyState.act === 1) syncHearts(true);
-  if (returnToHeart) document.querySelector('.lights-heart-tap').focus({preventScroll:true});
+  if (storyState.act === 1) syncHearts();
 }
 
 export { enterEgg, exitEgg };

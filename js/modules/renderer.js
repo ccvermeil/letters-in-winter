@@ -126,6 +126,7 @@ function setup() {
     'Noel',
     'BlueAct',
     'Mood',
+    'KeyLight',
     'LateAct',
     'Resonance',
     'Music',
@@ -174,7 +175,11 @@ function prepareScene(dt) {
     clamp(viewState.fitted / 275, 0.58, 1.42) * sqrt(18000 / (quality.compactDraw ? desiredCount() : N));
   integrate(dt);
 }
+// 光向在视图空间插值，切幕时不改变粒子姿态。第四维为扫光位置。
+const lights = [[-.52,.38,.76],[.59,.28,.75],[-.22,.67,.71],[.14,.76,.63]];
+const keyLight = new Float32Array([-.52,.38,.76,0]);
 function paint() {
+  gl.uniform4fv(uniforms.KeyLight, keyLight);
   if (meter) storyState.frameCount++;
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform4f(
@@ -243,6 +248,10 @@ function tick(now) {
     if (!storyState.tree) motion.phaseTime += elapsed * 0.69 * storyState.letterPace;
   }
   const blend = reduced.matches ? 1 : 1 - Math.exp(-elapsed * 3.1);
+  const light = lights[storyState.act];
+  const easeLight = reduced.matches ? 1 : 1 - Math.exp(-elapsed * 2.15);
+  for (let i=0; i<3; i++) keyLight[i] += (light[i]-keyLight[i])*easeLight;
+  keyLight[3] = reduced.matches ? .32 : 1.3 * sin(renderState.clock * .51 - .86);
   renderState.blueAct += ((storyState.act === 1 ? 1 : 0) - renderState.blueAct) * blend;
   renderState.amber += (CONFIG.amber[storyState.act] - renderState.amber) * blend;
   renderState.readingLight += ((storyState.act === 2 ? 1 : 0) - renderState.readingLight) * blend;

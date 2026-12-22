@@ -9,7 +9,7 @@ const vs = `
   uniform bool uLateAct;
   uniform float uBlueAct;
   uniform vec4 uResonance;
-  uniform vec4 uMood;
+  uniform vec4 uMood,uKeyLight;
   uniform vec3 uTurn;
   uniform vec2 uFirCenter;
   uniform vec2 uScale,uSize;
@@ -82,7 +82,7 @@ const vs = `
       vec3 facet=normalize(vec3(radial*.68,.78+m.z*.46));
       float side=facet.z*uRot.x-facet.x*uRot.y;
       vec3 norm=vec3(dot(facet.xz,uRot.xy),facet.y*uRot.z-side*uRot.w,side*uRot.z+facet.y*uRot.w);
-      float light=abs(dot(norm,vec3(-.36,.42,.832)));
+      float light=abs(dot(norm,normalize(uKeyLight.xyz)));
       float sparkle=smoothstep(.88,.998,light)*(1.-L);
       color=shade(m.w+(1.-L)*(.055*(light-.55)+.12*sparkle));
       color=mix(color,vec3(232.,251.,255.),sparkle*(uLateAct?.16+.14*lit:.23+.19*lit));
@@ -93,7 +93,14 @@ const vs = `
       float rim=smoothstep(.59,.98,length(m.xy))*(1.-L);
       float caustic=1.-smoothstep(.0,.048,abs(light-.81-.07*sin(uClock*.54)));
       float ice=(1.-L)*smoothstep(.42,.91,m.w);
+      // 窄亮棱和宽折射带走同一路径，错开色散边缘。
+      float ray=x*.79-y*.47+depth*.29-uKeyLight.w;
+      float sheen=ice*(1.-smoothstep(.012,.116,abs(ray)))*(.43+.57*light);
+      float prism=ice*(1.-smoothstep(.0,.044,abs(ray+.072)));
       color+=ice*caustic*vec3(31.,26.,13.);
+      color=mix(color,vec3(246.,253.,255.),sheen*(dark?.62:.36));
+      color+=prism*mix(vec3(0.,11.,24.),vec3(32.,16.,0.),uBlueAct);
+      diam*=1.+.16*sheen;
       color+=rim*(vec3(20.,7.,-8.)*max(0.,norm.x)+vec3(-10.,9.,24.)*max(0.,-norm.x));
       if(dark)color=mix(color,vec3(197,232,255),.14*ice*(1.-lit));
       diam*=1.+.08*sparkle+.015*sin(uClock*.76);
@@ -108,7 +115,7 @@ const vs = `
       float face=mix(224.,170.,smoothstep(.16,.32,m.w));
       if(dark)alpha=.67*clamp((243.+8.*lit)*(1.-.30*L)+pulse*55.+depth*24.,40.,255.);
       else alpha=clamp(mix(face,186.+44.*smoothstep(.94,1.,m.w),lit)*(1.-.13*L)+depth*9.+pulse*32.,40.,255.);
-      if(kind==0.)alpha*=1.+.09*ice*caustic;
+      if(kind==0.)alpha*=1.+.09*ice*caustic+.18*sheen;
       if(kind==1.){diam*=uLateAct?5.1:3.7;color=mix(vec3(30,134,219),vec3(112,212,247),light);alpha=(uLateAct?10.:14.)+3.*sparkle;}
       if(kind==2.){
         float flare=.5+.5*sin(p+uClock*1.6);
@@ -118,14 +125,14 @@ const vs = `
       float z=aA.z,t=uClock,scale=clamp(min(uSize.x,uSize.y)/780.,.66,1.3);
       // 同一朵雪花的顶点共用深度，远、中、近约占 60%、30%、10%。
       bool farLayer=z<.6,nearLayer=z>=.9;
-      float depth=farLayer?.55:(nearLayer?1.65:1.);
+      float depth=farLayer?.48:(nearLayer?1.82:1.);
       if(kind==3.){
         float ang=p+t*(z-.5)*.77,R=(3.+8.*s*s)*scale*depth;
         xy=vec2(aA.x*(uSize.x+50.)-25.+sin(p+t*.34)*22.*depth,mod(aA.y*(uSize.y+56.)+t*(11.+z*6.)*depth,uSize.y+56.)-28.);
         xy+=R*mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*aB.xy;
-        diam=nearLayer?8.+R*.27:1.+R*.21;
+        diam=nearLayer?10.+R*.31:1.+R*.21;
         color=dark?vec3(191,232,255):(aInfo.w<.5?vec3(36,88,123):vec3(255));
-        alpha=(dark?57.:(aInfo.w<.5?86.:182.))*(farLayer?.54:(nearLayer?.17:1.));
+        alpha=(dark?57.:(aInfo.w<.5?86.:182.))*(farLayer?.48:(nearLayer?.128:1.));
       }else{
         xy=aA.xy*uSize+vec2(sin(p+t*.16)*(7.+z*14.)*depth,cos(p+t*.21)*(10.+z*12.)*depth);
         float warmMix=1.-smoothstep(uMood.x-.008,uMood.x+.008,aInfo.w);bool gold=warmMix>.5,big=nearLayer&&s<=.89;
@@ -134,7 +141,16 @@ const vs = `
         if(s>.89&&s<=.96)point=-(7.+z*17.);
         diam=(gold?3.8+z*4.:(big?12.+s*21.:point))*scale;
         alpha=gold?(dark?222.:169.):(big?(dark?26.:52.):(dark?118.:185.)*(farLayer?.64:1.));
-        if(big&&!gold)xy.y=mod(xy.y+t*(14.+9.*s)+27.,uSize.y+54.)-27.;
+        if(big&&!gold){
+          xy.y=mod(xy.y+t*(14.+12.*s)+34.,uSize.y+68.)-34.;
+          if(z>.977 && kind==4.){
+            xy.x+=sin(t*.32+p)*38.;
+            diam*=1.52;
+            alpha*=.64*smoothstep(.12,.32,abs(xy.x/uSize.x-.5));
+          }
+        }
+        if(farLayer&&!gold)color=mix(color,vec3(122.,165.,194.),.27);
+        if(nearLayer)alpha*=1.-.58*uMood.y;
         if(kind==5.){diam=(14.+z*12.)*scale;alpha=(dark?39.:58.)*warmMix;}
         if(kind==6.){diam=2.8;color=vec3(255,251,238);alpha=223.*max(step(.89,s),warmMix);}
       }
@@ -180,8 +196,9 @@ const vs = `
         color=mix(color,mix(vec3(147,223,255),vec3(255,192,91),step(.84,s)),drift);
         alpha*=1.-drift*.44;
         float arc=land*(1.-land);
+        float orbit=p*5.+land*4.7+order*3.6;
         xy=mix(xy,goal,land)+unit*(drift*vec2(.18*sin(4.*uFir.x+p*6.),.17*cos(p*5.+3.*uFir.x))
-           +arc*vec2(.74*sin(p*13.+land*3.),.25*cos(p*11.)+.73));
+           +arc*vec2(.91*sin(orbit),.24*cos(orbit)+.71));
         float front=smoothstep(-.48,.48,z);
         float gain=scale*uTurn.z;
         vec3 tint=mix(vec3(11,69,62),vec3(103,202,162),f*f);
@@ -194,13 +211,16 @@ const vs = `
         if(category==0.&&f>.96){tint=vec3(223,248,255);size*=1.34;opacity*=1.12;}
         if(category==0.){
           float cap=smoothstep(.86,.965,f);
+          float frost=cap*smoothstep(-.1,.62,z+.21*order);
+          tint*=.94+.14*smoothstep(-.55,.5,-x+z*.32);
           float edge=smoothstep(.28,.68,length(dest.xz)+order*.55);
           tint=mix(tint,vec3(191.,226.,245.),cap*(.54+.42*front));
           opacity*=1.11+.19*edge+.22*cap;
           size*=1.08+.12*cap;
           float litTip=front*smoothstep(.48,.96,f);
           tint=mix(tint,vec3(255,221,156),.21*litTip);
-          size*=.91+.32*sweep;
+          tint=mix(tint,vec3(216.,242.,255.),.52*frost);
+          size*=.91+.32*sweep+.10*frost;
           opacity*=.65+.36*litTip+.57*sweep;
         }
         if(category==2.){tint=vec3(186,121,69);opacity=63.+43.*f;size=gain*3.6;}
@@ -208,7 +228,8 @@ const vs = `
           tint=vec3(255,171.+53.*f,66.+71.*f);
           size=gain*(6.5+5.7*twinkle+2.4*uMusic);opacity=(150.+90.*twinkle)*(1.+.29*sweep);
           if(f>.89)size=-gain*(22.+15.*twinkle);
-          float candle=smoothstep(order*.78,order*.78+.19,uNoel.y);
+          float sparkAt=order*.48+.32*length(dest.xz)+.07*s;
+          float candle=smoothstep(sparkAt,sparkAt+.15,uNoel.y);
           opacity*=.26+.74*candle;
           size*=(.55+.56*candle)*(1.+.42*sweep+.38*uNoel.w);
         }
@@ -235,10 +256,22 @@ const vs = `
         if(aInfo.w>1.5){diam=scale*(19.+24.*glow);alpha*=.16;}
         if(aInfo.w==1.&&s>.945){diam=-scale*(8.+25.*glow);alpha*=.91;}
         xy=goal;
+      }else if(category>=11.){
+        // 雪面对低处的实体光源作压缩镜像，散射限制在寄语上方。
+        bool band=category>=12.;
+        float reveal=band?smoothstep(0.,.026,uFir.y-f):smoothstep(.05,.92,uNoel.y);
+        float warm=(aInfo.w==1.||aInfo.w==3.)?1.:0.;
+        float veil=smoothstep(-.23,.44,z)*(1.-smoothstep(-.75,-.22,dest.y));
+        float spread=.012+.032*s;
+        xy=uFirCenter+unit*vec2(x*.99+spread*(s-.5),.932+.083*(.95+dest.y)+.017*sin(p)+.014*z);
+        color=mix(vec3(147.,211.,248.),vec3(255.,192.,108.),warm);
+        diam=scale*(5.+12.*s);
+        alpha=reveal*veil*(band?34.:51.)*(.69+.31*twinkle);
       }else if(category>=8.){
         // 同一落点的柔光、玻璃球和反光随树同步转动
         float face=smoothstep(-.05,.12,z);
-        float lit=smoothstep(f*.78,f*.78+.15,uNoel.y);
+        float igniteAt=.49*f+.36*length(dest.xz)+.08*f;
+        float lit=smoothstep(igniteAt,igniteAt+.18,uNoel.y);
         float bulb=scale*(.93-.28*f);
         bool ruby=category==8.;
         xy=goal;

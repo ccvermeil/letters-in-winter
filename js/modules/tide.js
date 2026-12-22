@@ -100,6 +100,14 @@ function chartArt() {
   g.bezierCurveTo(366, 126, 461, 489, 768, 357);
   g.bezierCurveTo(978, 260, 1240, 74, 1320, 363);
   g.stroke();
+  // A narrow silver edge travels with the same refracted map texture.
+  g.save();
+  g.setLineDash([3, 12]);
+  g.strokeStyle = '#c3e6ff96';
+  g.lineWidth = 1.2;
+  g.lineDashOffset = 2;
+  g.stroke();
+  g.restore();
   g.setLineDash([]);
   g.fillStyle = '#184976';
   g.font = 'italic 23px Georgia';

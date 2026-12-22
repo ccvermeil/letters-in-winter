@@ -67,7 +67,7 @@ function treeFrame(now) {
   }
   const response = storyState.tree.wish == null ? 0 : 1 - clamp((t - storyState.tree.wish) / 1700, 0, 1);
   gl.uniform4f(uniforms.Noel, smooth(step(1500, 2000)), lamps, smooth(step(flare + 1200, 1600)), response);
-  if (!storyState.tree.dusk && t >= flare - 1600) {
+  if (!storyState.tree.dusk && t >= 0) {
     storyState.tree.dusk = true;
     root.classList.add('tree-dusk');
   }
@@ -92,15 +92,18 @@ function treeFrame(now) {
   const zoom = 1 - 0.036 * Math.sin(Math.PI * gather) + 0.024 * Math.sin(Math.PI * star);
   const unit = (viewState.firScale + (viewState.lastFirScale - viewState.firScale) * lift) * zoom;
   const mid = viewState.firMid + (viewState.lastFirMid - viewState.firMid) * lift;
-  if (star > 0 && (!storyState.tree.grounded || lift < 1)) {
+  // Reuse the rendered pose for the star hit area and the slower ambience layer.
+  storyState.tree.unit = unit;
+  storyState.tree.peak = mid - .872 * unit;
+  if (lamps > 0 && (!storyState.tree.grounded || lift < 1)) {
     const dy = mid - viewState.lastFirMid + (unit - viewState.lastFirScale) * 0.952;
     ground.style.translate = '0 ' + dy + 'px';
-    ground.style.opacity = String(smooth(star));
+    ground.style.opacity = String(.58 * smooth(lamps) + .42 * smooth(star));
     storyState.tree.grounded = lift >= 1;
   }
   if (storyState.tree.final) {
     if (wishStar.hidden) wishStar.hidden = false;
-    const pos = mid - 0.872 * unit + 'px';
+    const pos = storyState.tree.peak + 'px';
     if (wishStar.style.top !== pos) wishStar.style.top = pos;
   }
   gl.uniform4f(uniforms.Fir, gather, spiral * 1.026, smooth(star), unit);
@@ -113,7 +116,7 @@ function treeFrame(now) {
   gl.uniform2f(
     uniforms.FirCenter,
     viewState.W * 0.5,
-    viewState.firMid + (viewState.lastFirMid - viewState.firMid) * lift
+    mid
   );
 }
 

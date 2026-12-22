@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.21.9">
+<meta name="version" content="0.22.1">
 <meta name="description" content="一封会下雪的圣诞来信。翻开照片，听一首暖歌，在树顶许个愿。">
 <meta property="og:title" content="冬夜来信 · Letters in Winter">
 <meta property="og:description" content="雪落无声，思念有形。送你一封会下雪的圣诞来信。">
@@ -27,7 +27,10 @@
   <div id="story-pages">
     <section class="story-page snow-winter story-on">
       <div class="story-imprint" lang="en" aria-hidden="true">First Snow</div>
-      <div class="snow-chart"><canvas id="snow-tide"></canvas></div>
+      <div class="snow-chart"><svg class="snow-horizon" aria-hidden="true" viewBox="0 0 1200 240" preserveAspectRatio="none">
+        <path d="M0 106L88 45 114 60 154 23 171 48 189 41 260 92 318 69 397 116 622 169 760 128 873 92 924 115 1003 46 1018 54 1055 20 1105 66 1137 54 1200 97V240H0Z" fill="currentColor" opacity=".18"/>
+        <path d="M0 106L88 45 65 77 98 64 114 60 154 23 134 62 147 55 116 91M924 115L1003 46 990 71 1018 54 1055 20 1041 59 1056 47 1080 82 1105 66 1137 54 1200 97" fill="#e3f8ff"/>
+      </svg><canvas id="snow-tide"></canvas></div>
       <div class="snow-clipping">
         <span class="snow-upright">灯先亮起来，雪才跟着落下。</span>
         <div class="snow-print"><div class="snow-cabin"></div><span lang="en">First Snow</span><div class="snow-back"><span class="snow-full">冬天很远，<br>但总有一封信，<br>会抵达你身边。</span><span class="snow-short">有封信，<br>正向你<br>走来。</span><b>Winter</b></div></div>
@@ -84,6 +87,7 @@
           <path d="M91 10L88 51Q88 55 85 58L74 69" stroke="url(#player-steel)" stroke-width="1.35"/>
           <path d="M91 7L91 15" stroke="#d4dbe1" stroke-width="2.1"/>
           <g transform="translate(76 67) rotate(45)" stroke="#323943" stroke-width=".45"><rect x="-2.3" y="-4" width="4.6" height="9" fill="url(#player-steel)"/><path d="M-2 4H2V6H-2Z" fill="#c39b60"/></g>
+          <path class="stylus-light" transform="translate(71.8 71.2)" d="M0 -2.5L.25 -.23 1.9 0 .25 .23 0 2.5 -.25 .23 -1.9 0 -.25 -.23Z" fill="#fff3c8"/>
         </svg>
         <div class="player-track">Side A・Warm Lights</div>
       </div>
@@ -106,7 +110,7 @@
   </div>
   <div id="snow-rime" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div>
   <div class="story-page story-overlay lights-hearts" inert>
-      <div class="lights-pair"><i></i><button type="button" class="lights-heart-tap" data-heart="left" aria-label="点亮左心"></button><button type="button" class="lights-heart-tap" data-heart="right" aria-label="点亮右心"></button><button type="button" id="lights-connect" disabled aria-label="接通心跳" title="接通心跳" aria-pressed="false"><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
+      <div class="lights-pair"><i></i><button type="button" class="lights-heart-tap" data-heart="left" aria-label="点亮左心"></button><button type="button" class="lights-heart-tap" data-heart="right" aria-label="点亮右心"></button><button type="button" id="lights-connect" aria-label="接通心跳" title="接通心跳" aria-pressed="false"><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
           <path pathLength="1" d="M0 15H22L28 10 33 15H42L48 2 54 27 60 12 66 15H100"/>
           <path pathLength="1" d="M0 21H28L35 17 41 21H48L54 8 61 32 68 18 74 21H100"/>
         </svg><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
@@ -129,6 +133,13 @@
         <p>愿你所盼的，都在前方等你。</p>
         <div class="story-echo" lang="en">A Letter in the Snow</div>
       </div>
+  </div>
+  <div id="print-grain" aria-hidden="true"></div>
+  <div id="chapter-light" aria-hidden="true">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none">
+      <path d="M20 325Q298 55 740 193T1010 50" stroke="currentColor" stroke-dasharray="3 7" fill="none" stroke-width=".7"/>
+      <g fill="currentColor"><circle cx="215" cy="205" r="1.6"/><circle cx="740" cy="193" r="2"/><circle cx="795" cy="207" r="1.1"/></g>
+    </svg>
   </div>
   <canvas id="ambience-layer" aria-hidden="true"></canvas>
   <img id="particle-still" hidden src="./assets/icons/snow.svg" alt="静态雪晶">
@@ -258,7 +269,7 @@
       <label><input id="cinema-eggs" type="checkbox" checked>自动彩蛋</label>
       <label><input id="cinema-sign" type="checkbox" checked>显示署名</label>
     </div>
-    <p class="cinema-tip">录制时请选择当前标签页。需要音乐时请勾选“共享标签页音频”。倒计时结束后开始，按 Esc 或轻点画面提前结束。视频仅保存在本机。</p>
+    <p class="cinema-tip">录制时请选择当前标签页。需要音乐时请勾选“共享标签页音频”。倒计时结束后开始，按 Esc 或轻点画面提前结束。优先录制 MP4，不支持时保存 WebM。视频仅保存在本机。</p>
     <p id="cinema-status" role="status"></p>
     <a id="cinema-download" hidden>下载视频</a>
     <div class="cinema-actions">

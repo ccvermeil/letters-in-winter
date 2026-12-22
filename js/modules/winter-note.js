@@ -34,7 +34,7 @@ function flyPaper(back) {
     ',' +
     r.height / end.height +
     ')';
-  const small = { transform: inverse(start) },
+  const small = { transform: inverse(start) + " perspective(1050px) rotateX(3deg)" },
     large = { transform: back ? inverse(current) : 'none' };
   storyState.flip = paper.animate(back ? [large, small] : [small, large], {
     duration,

@@ -38,6 +38,12 @@ export { winterEgg };
 
 export function bindFirstSnow() {
   photoHit.onclick = winterEgg;
+  const photo = document.querySelector('.snow-print .snow-cabin');
+  if (photo) photoHit.addEventListener('pointermove', e => {
+    if (reduced.matches || storyState.act !== 0) return;
+    const box = photoHit.getBoundingClientRect();
+    if (box.width) photo.style.setProperty('--glint-x', Math.round(12 + 76 * (e.clientX - box.left) / box.width) + '%');
+  }, {passive:true});
   window.addEventListener('pointermove', movement, { passive: true });
   window.addEventListener('pointerdown', movement, { passive: true });
   window.addEventListener('wheel', () => (storyState.idle = storyState.storyTime), { passive: true });

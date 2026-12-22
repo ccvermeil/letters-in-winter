@@ -27,12 +27,6 @@ with sync_playwright() as pw:
                                            ('.note-gallery', 'letter'), ('#tree-light', 'tree')]):
             p.locator('#story-navigation button').nth(i).click()
             assert p.locator('html').get_attribute('data-act') == 'ABCD'[i]
-            if egg == 'pulse':
-                assert p.locator(button).is_disabled()
-                p.click('[data-heart="left"]')
-                assert p.locator(button).is_disabled()
-                p.click('[data-heart="right"]')
-                assert p.locator(button).is_enabled()
             p.click(button)
             assert not errors, errors
             assert p.locator('html').get_attribute('data-egg') == egg, (w, egg)

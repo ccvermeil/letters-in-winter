@@ -154,6 +154,21 @@ function* bakeFir() {
   for (let j = 0; j < 3; j++) extra(0, 0.872, 0, 6, j);
   // 结尾远景与树同一批绘制，不改原有三层粒子的落点。
   for (let i = 0; i < 224; i++) extra(rand(), rand(), rand(), 7, i % 9 === 0 ? 1 : 0);
+  // 地面只取下层积雪、灯珠和灯带的真实落点。上限 496，复用预留顶点。
+  const sourceEnd = countSoFar;
+  let branches = 0, ribbons = 0;
+  for (let i = 0; i < sourceEnd; i++) {
+    const j = i * 4, y = tar[j+1], type = Math.floor(tar[j+3]);
+    if (y > -.24 || type === 2) continue;
+    if (type < 2 && branches < 216 && (type === 1 || tar[j+3] > .91)) {
+      extra(tar[j], y, tar[j+2], 11 + (tar[j+3] - type), type);
+      branches++;
+    } else if ((type === 3 || type === 4) && i % 17 === 0 && ribbons < 280) {
+      extra(tar[j], y, tar[j+2], 12 + tar[j+3] - type, type);
+      ribbons++;
+    }
+  }
+  if (countSoFar > capacity) throw Error('Tree vertex budget exceeded');
   holidayCount = countSoFar;
 }
 
