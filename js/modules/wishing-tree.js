@@ -42,7 +42,7 @@ function treeFrame(now) {
   const grown = c.introMs + c.gatherMs,
     wrap = grown + c.lightsMs,
     flare = wrap + c.spiralMs,
-    end = flare + c.starMs + c.dedicationMs;
+    end = flare + c.starMs + (cinema.phase === 'playing' ? 300 : c.dedicationMs);
   const t = reduced.matches ? end + 4000 : max(0, now - storyState.tree.start) * cinema.speed;
   const step = (at, duration) => clamp((t - at) / duration, 0, 1);
   const gather = step(c.introMs, c.gatherMs),
@@ -66,7 +66,11 @@ function treeFrame(now) {
     }
   }
   const response = storyState.tree.wish == null ? 0 : 1 - clamp((t - storyState.tree.wish) / 1700, 0, 1);
-  gl.uniform4f(uniforms.Noel, smooth(step(1500, 2000)), lamps, smooth(step(flare + 520, 1650)), response);
+  gl.uniform4f(uniforms.Noel, smooth(step(1500, 2000)), lamps, smooth(step(flare + 1200, 1600)), response);
+  if (!storyState.tree.dusk && t >= flare - 1600) {
+    storyState.tree.dusk = true;
+    root.classList.add('tree-dusk');
+  }
   if (star > 0.32 && !storyState.tree.lit) {
     storyState.tree.lit = true;
     root.classList.add('tree-noel-glow');
@@ -85,10 +89,15 @@ function treeFrame(now) {
     treeGuide.textContent = '轻点顶星许愿　·　左右旋转　·　点寄语返回';
   }
   const lift = reduced.matches ? 1 : smooth(clamp((t - end) / 1760, 0, 1));
-  if (viewState.W / viewState.H > 1.2 || lift >= 1) ground.style.opacity = String(smooth(star));
-  else ground.style.opacity = String(lift);
   const zoom = 1 - 0.036 * Math.sin(Math.PI * gather) + 0.024 * Math.sin(Math.PI * star);
   const unit = (viewState.firScale + (viewState.lastFirScale - viewState.firScale) * lift) * zoom;
+  const mid = viewState.firMid + (viewState.lastFirMid - viewState.firMid) * lift;
+  if (star > 0 && (!storyState.tree.grounded || lift < 1)) {
+    const dy = mid - viewState.lastFirMid + (unit - viewState.lastFirScale) * 0.952;
+    ground.style.translate = '0 ' + dy + 'px';
+    ground.style.opacity = String(smooth(star));
+    storyState.tree.grounded = lift >= 1;
+  }
   if (storyState.tree.final && lift >= 1) {
     wishStar.hidden = false;
     const pos = viewState.lastFirMid - 0.872 * unit + 'px';
@@ -114,6 +123,7 @@ export function bindWishingTree() {
   lightTree.onclick = () => {
     if (storyState.act !== 3 || !renderState.ok) return;
     if (storyState.tree) {
+      if (performance.now() - storyState.tree.start < 750) return;
       exitEgg();
       return;
     }
@@ -133,7 +143,7 @@ export function bindWishingTree() {
     if (!reduced.matches) bells.prepare();
     root.classList.add('tree-fir');
     root.dataset.theme = 'dark';
-    treeGuide.textContent = '雪正落在枝头';
+    treeGuide.textContent = '正在点亮圣诞树，请稍候…';
     lightTree.title = '再点一次，回到雪夜。';
     lightTree.setAttribute('aria-pressed', 'true');
     canvas.setAttribute('aria-label', '圣诞树，左右拖动旋转');

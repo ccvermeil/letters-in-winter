@@ -59,7 +59,8 @@ function curtain(c, w, h, t, low, cursor, fade) {
     const shimmer = 0.85 + 0.15 * Math.sin(u * 106 + t * 0.63);
     const base = y - depth * 0.065 * touch;
     const width = Math.max(6 * pitch, depth * 0.075);
-    const gain = (opacity * edge * shimmer * (1 + 0.5 * touch) * pitch) / width;
+    const clearType = portrait ? 1 : 1 - .38 * Math.max(0, (u - .65) / .35);
+    const gain = (clearType * opacity * edge * shimmer * (1 + 0.5 * touch) * pitch) / width;
     c.globalAlpha = gain * 0.32;
     c.drawImage(sky[0], x + base * 0.18 - width / 2, base - height * 0.81, width, height);
     if (!low) {

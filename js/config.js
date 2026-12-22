@@ -60,8 +60,8 @@ const CONFIG = {
     gatherMs: 5000,
     lightsMs: 2500,
     spiralMs: 3000,
-    starMs: 1500,
-    dedicationMs: 0,
+    starMs: 1200,
+    dedicationMs: 1700,
     turnSeconds: 105
   }, // 松枝汇聚、双带盘升、顶星点亮
   dissolveMs: 1800,

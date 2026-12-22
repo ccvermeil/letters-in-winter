@@ -896,3 +896,114 @@ main:where(#winter-stage):before{background:radial-gradient(ellipse 54% 68% at 7
 @media(prefers-reduced-motion:reduce){
   #winter-stage #ambience-layer{display:none}
 }
+
+/* 0.21 · 月光、炉火、冰湖、圣诞夜。色层跟随各自页面叠化。 */
+:root[data-theme=dark] .snow-winter{
+ background:radial-gradient(ellipse 63% 75% at 20% 34%,#689bc33d,transparent),linear-gradient(146deg,#304e6b26,transparent 54%,#02112470)
+}
+:root[data-theme=dark] .snow-winter .snow-chart{opacity:.66}
+.snow-print .snow-cabin:before{
+ background:linear-gradient(119deg,#fcf6dd29,transparent 34% 66%,#a8eaff18);
+ box-shadow:inset 1px 1px 3px #14273652
+}
+.snow-print .snow-cabin:after,.tree-still .snow-cabin:after{
+ content:"";position:absolute;left:80.6%;top:72.7%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+ background:radial-gradient(ellipse,#fff3c18c,#ffac4863 15%,#fd8c331c 37%,transparent 68%);opacity:.46
+}
+.snow-winter .snow-flower{filter:saturate(.62) contrast(.93) brightness(.95)}
+.snow-winter .snow-stamp{right:-21%;top:-10%;opacity:.73}
+.snow-winter .snow-print:after{
+ background:linear-gradient(103deg,transparent 36%,#fff8de69 38%,#82653a4d 39%,transparent 42%),repeating-linear-gradient(93deg,#ebd6ae9c 0 1px,#dbc9a685 1px 3px)
+}
+.lights-leftbehind{background:radial-gradient(ellipse 46% 73% at 4% 67%,#ffd2885c,transparent)}
+:root[data-theme=dark] .lights-leftbehind{
+ background:radial-gradient(ellipse 41% 62% at 0 66%,#a559325c,transparent),linear-gradient(118deg,#241d29a1,#08203885 64%)
+}
+.player-album:before{
+ position:absolute;content:'';inset:-24%;pointer-events:none;
+ background:radial-gradient(ellipse at 44% 55%,#e5a3574d 18%,#ed933d1f 45%,transparent 67%)
+}
+.player-disc:after{
+ background:repeating-radial-gradient(circle,transparent 0 2px,#fff6cb1a 2.3px,transparent 3px),conic-gradient(from 17deg,transparent 6%,#ffdf9a24 13%,transparent 20% 59%,#ffd99a17 63%,transparent 72%)
+}
+.player-disc .player-label{
+ background:repeating-radial-gradient(circle,#2c110e15 0 .6px,transparent .8px 2.2px) padding-box,radial-gradient(ellipse at 34% 28%,#a04938,#5a1825) padding-box,conic-gradient(#ab783b,#ffe7a9,#915625,#ffedbb,#ab783b) border-box
+}
+.player-arm{filter:drop-shadow(1px 2px 1px #0506109c)}
+.lights-pair i{filter:hue-rotate(-9deg) saturate(.81) brightness(.94)}
+:root[data-theme=dark] .note-glacier{
+ background:radial-gradient(ellipse 76% 61% at 54% 20%,#479e9b4a,transparent),linear-gradient(148deg,#08293655,#041328ae)
+}
+#note-dialog #note-paper{
+ background:repeating-linear-gradient(111deg,#97744708 0 .6px,transparent 1px 6px),repeating-linear-gradient(12deg,#67432307 0 1px,transparent 1px 5px),radial-gradient(ellipse at 38% 34%,#fffcf4,#faf5e8 69%,#eee1c9);
+ box-shadow:inset 0 0 13px #a16a2326,1px 2px 3px #02091766,5px 12px 24px -9px #0008
+}
+#note-dialog #note-paper:before{opacity:.49}
+#note-paper .note-photo{border:0;background:#fffdf6;outline:1px solid #5f7d814d;outline-offset:-4px;
+ mask:radial-gradient(circle at 0 50%,transparent 1.4px,#000 1.65px) 0 0/100% 6px,
+ radial-gradient(circle at 100% 50%,transparent 1.4px,#000 1.65px) 0 0/100% 6px,
+ radial-gradient(circle at 50% 0,transparent 1.4px,#000 1.65px) 0 0/6px 100%,
+ radial-gradient(circle at 50% 100%,transparent 1.4px,#000 1.65px) 0 0/6px 100%;
+ mask-composite:intersect
+}
+#note-paper .note-cancel{
+ position:absolute;right:27%;top:6%;width:13%;aspect-ratio:1;display:grid;place-items:center;
+ border:1px solid;border-radius:50%;outline:1px solid;outline-offset:-4px;color:#32577469;
+ transform:rotate(-19deg);font:italic 500 clamp(9px,1.5vh,14px) var(--roman);pointer-events:none
+}
+.note-cancel:after{content:'';position:absolute;width:77%;height:24%;left:92%;top:49%;background:repeating-linear-gradient(transparent 0 3px,currentColor 3px 4px);transform:skewY(10deg)}
+#note-dialog .note-autograph,#note-dialog #note-signed{color:#42617b}
+#note-dialog .note-press{opacity:.45;filter:drop-shadow(1px 1px 0 #fff)}
+@media (min-width:660px) and (min-height:620px){#note-dialog #note-paper{rotate:-.85deg}}
+@media (max-height:550px),(max-width:540px){#note-paper .note-cancel{display:none}}
+:root[data-theme=dark] .tree-film{
+ background:radial-gradient(ellipse at 47% 55%,#2249694a,transparent 62%),linear-gradient(110deg,#030e25aa,#08132d54)
+}
+.tree-film .tree-still .snow-cabin:after{width:25%;opacity:.1;transition:opacity 1.65s}
+.tree-noel-glow .tree-film .tree-still .snow-cabin:after{opacity:1}
+.tree-film .tree-nightfall{position:absolute;inset:0;background:#02091b;opacity:0;pointer-events:none}
+.tree-dusk .tree-nightfall{opacity:.34}
+.tree-noel-glow .tree-nightfall{opacity:0}
+.tree-noel-glow .tree-film .tree-still:after{
+ background:radial-gradient(ellipse 42% 15% at 54% 78%,#ffd18356,transparent),linear-gradient(transparent 58%,#49749e55 90%,#759aca35)
+}
+#winter-stage #tree-ground:before{
+ inset:-110% -20% -58%;
+ background:radial-gradient(ellipse 30% 13% at 50% 61%,#03132aac,transparent),radial-gradient(ellipse 37% 26% at 47% 55%,#ffd89396,#f7b87532 59%,transparent),radial-gradient(ellipse 48% 27% at 50% 65%,#90bcd84d,transparent)
+}
+#winter-stage #tree-ground i{box-shadow:inset 1px 2px #ffe59991,inset -4px -3px 3px #250c183d,2px 4px 3px #030d2891}
+#winter-stage #tree-ground i:before{border-color:#ffde92;box-shadow:inset 1px 1px #fff0ce87}
+.tree-finale:not(.cinema-playing) #winter-stage header{opacity:.25}
+.tree-finale:not(.cinema-playing) #winter-stage :is(footer,.story-mark){opacity:.16}
+.tree-finale:not(.cinema-playing) #winter-stage .story-tools:not(:hover):not(:focus-within){opacity:.38}
+.tree-finale #tree-dedication span{color:#ffeac1;text-shadow:0 1px 3px #05101c}
+@media(prefers-reduced-motion:no-preference){
+ .tree-film .tree-nightfall{transition:opacity .8s}
+ .tree-noel-glow .tree-nightfall{transition-duration:1.75s}
+ .tree-fir :is(footer,.story-mark,.story-tools){transition:opacity 1.4s}
+ .tree-fir .story-tools:is(:hover,:focus-within){transition-duration:.25s}
+ .story-on .snow-print .snow-cabin:after{animation:cabin-lantern 5.7s ease-in-out infinite alternate}
+ @keyframes cabin-lantern{to{opacity:.95}}
+}
+@media(pointer:coarse){.tree-finale:not(.cinema-playing) #winter-stage .story-tools:not(:hover):not(:focus-within){opacity:.6}}
+/* 把焦点线留在纸张内缘。 */
+#note-dialog:focus{outline:none}
+#note-dialog:focus-visible #note-paper{outline:1px solid #7e735770;outline-offset:-6px}
+.tree-noel-glow .tree-film:after{content:none}
+@media(prefers-reduced-motion:reduce){
+  #winter-stage .story-page,#winter-stage .tree-still .snow-cabin:after{transition:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.cinema-playing) .story-page:not(.story-on) :is(.lights-poem,.lights-pair,.snow-clipping,.player-album,.note-gallery,.note-inlet,.story-chapter){opacity:0;transition:opacity .42s}
+}
+
+/* 星芒位于按钮内部，触摸范围不依赖伪元素溢出。 */
+#winter-stage #tree-light{padding:0 48px 0 0;min-height:44px;margin-block:calc(min(0px, 1lh - 44px) / 2);touch-action:manipulation}
+#winter-stage #tree-light::before,#winter-stage #tree-light::after{display:none}
+.tree-spark{position:absolute;right:0;top:50%;margin-top:-22px;width:48px;height:44px;display:grid;place-items:center;color:var(--accent);font-size:1.28em;text-shadow:0 0 6px #ffca7085}
+#story-cue button{position:relative;pointer-events:auto;font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation}
+#story-cue button:after{content:'';position:absolute;inset:-12px -14px -5px}
+.particle-static-snow :is(.tree-spark,#story-cue button){display:none}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.tree-fir) .story-on #tree-light:enabled .tree-spark{animation:winter-warm-cue 3s ease-in-out infinite;color:#ffe3a4}
+}

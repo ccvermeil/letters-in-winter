@@ -88,6 +88,13 @@ const vs = `
       vec3 silkTint=vec3(195,228,255)*uRibbon.x+vec3(91,227,222)*uRibbon.y+vec3(255,195,114)*uRibbon.z+mix(vec3(133,217,255),vec3(255,202,142),smoothstep(-.3,.3,aSilk.y))*uRibbon.w;
       if(dark)color=mix(color,silkTint,.62*L)+vec3(39,16,0)*smoothstep(.035,.1,uMood.x)*smoothstep(.03,.65,x);
       else color=mix(color,silkTint*.66,L*.32);
+      // 针尖与晶面使用不同色温，同一条棱上保持连续的反光。
+      float rim=smoothstep(.59,.98,length(m.xy))*(1.-L);
+      float caustic=1.-smoothstep(.0,.048,abs(light-.81-.07*sin(uClock*.54)));
+      float ice=(1.-L)*smoothstep(.42,.91,m.w);
+      color+=ice*caustic*vec3(31.,26.,13.);
+      color+=rim*(vec3(20.,7.,-8.)*max(0.,norm.x)+vec3(-10.,9.,24.)*max(0.,-norm.x));
+      if(dark)color=mix(color,vec3(197,232,255),.14*ice*(1.-lit));
       diam*=1.+.08*sparkle+.015*sin(uClock*.76);
       if(uOpening<1.){
         float delay=mix(.12+.25*s,.53+.1*s,uMood.w)+.025*fract(p);
@@ -100,7 +107,8 @@ const vs = `
       float face=mix(224.,170.,smoothstep(.16,.32,m.w));
       if(dark)alpha=.67*clamp((243.+8.*lit)*(1.-.30*L)+pulse*55.+depth*24.,40.,255.);
       else alpha=clamp(mix(face,186.+44.*smoothstep(.94,1.,m.w),lit)*(1.-.13*L)+depth*9.+pulse*32.,40.,255.);
-      if(kind==1.){diam*=uLateAct?5.1:3.7;color=uLateAct?vec3(90,177,246):vec3(36,157,252);alpha=uLateAct?10.:15.;}
+      if(kind==0.)alpha*=1.+.09*ice*caustic;
+      if(kind==1.){diam*=uLateAct?5.1:3.7;color=mix(vec3(30,134,219),vec3(112,212,247),light);alpha=(uLateAct?10.:14.)+3.*sparkle;}
       if(kind==2.){
         float flare=.5+.5*sin(p+uClock*1.6);
         diam=-(8.+28.*flare)*uPointScale;color=vec3(255);alpha=(uLateAct?92.+flare*113.:114.+flare*135.)*mix(.72,1.,uNight);
@@ -114,9 +122,9 @@ const vs = `
         float ang=p+t*(z-.5)*.77,R=(3.+8.*s*s)*scale*depth;
         xy=vec2(aA.x*(uSize.x+50.)-25.+sin(p+t*.34)*22.*depth,mod(aA.y*(uSize.y+56.)+t*(11.+z*6.)*depth,uSize.y+56.)-28.);
         xy+=R*mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*aB.xy;
-        diam=nearLayer?7.+R*.22:1.+R*.21;
+        diam=nearLayer?8.+R*.27:1.+R*.21;
         color=dark?vec3(191,232,255):(aInfo.w<.5?vec3(36,88,123):vec3(255));
-        alpha=(dark?57.:(aInfo.w<.5?86.:182.))*(farLayer?.54:(nearLayer?.22:1.));
+        alpha=(dark?57.:(aInfo.w<.5?86.:182.))*(farLayer?.54:(nearLayer?.17:1.));
       }else{
         xy=aA.xy*uSize+vec2(sin(p+t*.16)*(7.+z*14.)*depth,cos(p+t*.21)*(10.+z*12.)*depth);
         float warmMix=1.-smoothstep(uMood.x-.008,uMood.x+.008,aInfo.w);bool gold=warmMix>.5,big=nearLayer&&s<=.89;
@@ -172,7 +180,7 @@ const vs = `
            +arc*vec2(.74*sin(p*13.+land*3.),.25*cos(p*11.)+.73));
         float front=smoothstep(-.48,.48,z);
         float gain=scale*uTurn.z;
-        vec3 tint=mix(vec3(7,53,49),vec3(132,201,162),f*f);
+        vec3 tint=mix(vec3(11,69,62),vec3(103,202,162),f*f);
         float size=gain*(2.5+s*2.67);
         float sweep=1.-smoothstep(.0,.15,abs(order-1.18+1.36*uNoel.z));
         float cozy=smoothstep(.56,.97,cos(23.*dest.y+x*15.+sin(z*14.)))*uNoel.y;
@@ -181,6 +189,11 @@ const vs = `
         if(f>.62&&s>.82){tint=vec3(209,235,224);size*=1.16;opacity*=1.29;}
         if(category==0.&&f>.96){tint=vec3(223,248,255);size*=1.34;opacity*=1.12;}
         if(category==0.){
+          float cap=smoothstep(.86,.965,f);
+          float edge=smoothstep(.28,.68,length(dest.xz)+order*.55);
+          tint=mix(tint,vec3(191.,226.,245.),cap*(.54+.42*front));
+          opacity*=1.11+.19*edge+.22*cap;
+          size*=1.08+.12*cap;
           float litTip=front*smoothstep(.48,.96,f);
           tint=mix(tint,vec3(255,221,156),.21*litTip);
           size*=.91+.32*sweep;
@@ -189,7 +202,7 @@ const vs = `
         if(category==2.){tint=vec3(186,121,69);opacity=63.+43.*f;size=gain*3.6;}
         if(category==1.){
           tint=vec3(255,171.+53.*f,66.+71.*f);
-          size=gain*(7.+6.*twinkle+2.5*uMusic);opacity=150.+90.*twinkle;
+          size=gain*(6.5+5.7*twinkle+2.4*uMusic);opacity=(150.+90.*twinkle)*(1.+.29*sweep);
           if(f>.89)size=-gain*(22.+15.*twinkle);
           float candle=smoothstep(order*.78,order*.78+.19,uNoel.y);
           opacity*=.26+.74*candle;
@@ -203,16 +216,16 @@ const vs = `
         bool gold=category==3.;
         float lead=uFir.y-f;
         float show=smoothstep(0.,.016,lead);
-        float front=smoothstep(-.046,.061,z);
+        float front=smoothstep(-.18,.28,z/max(.095,length(dest.xz)));
         float glow=1.-smoothstep(0.,.034,abs(lead));
         float wave=.5+.5*cos(f*33.-uClock*1.82);
         float moving=smoothstep(.72,1.,cos(f*19.-uClock*1.61+category*2.3));
         glow=max(glow,moving*(.64+.24*uMusic));
         color=gold?vec3(255,174.,76.):vec3(114,208,255);
         if(aInfo.w==1.)color=gold?vec3(255,209,119):vec3(151,226,255);
-        color=mix(color,vec3(255),glow*.66);
-        diam=scale*(gold?3.9:3.2)*(1.-.45*f)*(1.+glow*1.4);
-        alpha=show*(.026+.974*front)*(139.+52.*wave+87.*glow);
+        color=mix(color,vec3(255),glow*.49);
+        diam=scale*(gold?3.8:3.15)*(1.-.45*f)*(1.+glow*.94)*(.9+.24*z);
+        alpha=show*(.043+.957*front)*(120.+42.*wave+63.*glow)*(gold?.94:.81);
         if(aInfo.w<.5){diam*=1.62;alpha*=.44;}
         if(gold && aInfo.w==1.)color=mix(color,vec3(255,227,160),.45);
         if(aInfo.w>1.5){diam=scale*(19.+24.*glow);alpha*=.16;}
@@ -225,20 +238,24 @@ const vs = `
         float bulb=scale*(.93-.28*f);
         bool ruby=category==8.;
         xy=goal;
-        color=ruby?vec3(255,19,16):vec3(255,174,47);
-        diam=bulb*19.;
+        bool pearl=category==9.&&f>.4&&fract(dest.y*123.71)>.48;
+        color=ruby?vec3(226,26,48):(pearl?vec3(172,206,222):vec3(255,177,60));
+        diam=bulb*(ruby?23.:20.);
         alpha=lit*face*252.;
         if(category==10.){color=vec3(159,223,255);diam=-bulb*25.;alpha*=.63;}
-        if(aInfo.w==0.){diam*=2.9;alpha*=.24+.12*twinkle;}
-        if(aInfo.w==2.){xy-=vec2(1.6,2.1)*bulb;diam=bulb*5.;color=vec3(255,246,189);}
+        if(aInfo.w==0.){diam*=2.9;alpha*=(ruby?.12:.19)+.09*twinkle;}
+        if(aInfo.w==2.){xy-=vec2(1.8,2.4)*bulb;diam=bulb*(pearl?8.:5.);color=pearl?vec3(225,247,255):vec3(255,246,189);alpha*=ruby?.55:(pearl?.66:1.);}
         if(aInfo.w==3.){xy.y-=bulb*5.;diam=bulb*5.;color=vec3(255,186,88);}
-        if(aInfo.w==4.){diam=-bulb*29.;alpha*=smoothstep(.65,1.,twinkle)*.77;color=vec3(255,220,149);}
+        if(aInfo.w==4.){diam=-bulb*29.;alpha*=smoothstep(.65,1.,twinkle)*(ruby?.31:.73);color=vec3(255,220,149);}
       }else if(category>=7.){
         float warm=step(.5,aInfo.w);
         xy=dest.xy*uSize;
         xy.x+=sin(.24*uClock+p)*18.;
         xy.y=mod(xy.y+uClock*(5.+7.*s),uSize.y);
         color=mix(vec3(188,226,255),vec3(255,198,111),warm);
+        vec2 rel=(xy-uFirCenter)/unit;
+        float spill=(1.-smoothstep(.32,1.13,length(rel-vec2(0.,.46))))*uNoel.y;
+        color=mix(color,vec3(255,218,153),spill*.88);
         diam=scale*(2.4+s*4.6+warm*6.);
         alpha=smoothstep(.08,.95,uFir.z)*(.46+.54*twinkle)*(146.+warm*70.);
       }else{
@@ -257,7 +274,7 @@ const vs = `
         diam=scale*(4.45-2.95*f);
         alpha=(shine+.48*flash)*(222.-65.*f);
         if(category>5.5){
-          diam=scale*(aInfo.w==0.?177.:aInfo.w==1.?69.:-102.)*(1.+.64*flash+.034*sin(uClock*2.));
+          diam=scale*(aInfo.w==0.?147.:aInfo.w==1.?60.:-93.)*(1.+.64*flash+.034*sin(uClock*2.));
           color=vec3(255,186,73);alpha=(shine+.72*flash+.45*uNoel.w)*(aInfo.w==0.?48.:aInfo.w==1.?99.:225.);
         }
       }

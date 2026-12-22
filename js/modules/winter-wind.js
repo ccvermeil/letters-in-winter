@@ -1,4 +1,4 @@
-import { storyState, viewState } from '../state.js';
+import { storyState, viewState, cinema } from '../state.js';
 import { CONFIG } from '../config.js';
 import { TAU } from '../utils.js';
 
@@ -36,7 +36,7 @@ export function winterWind(c, { w, h, t, low, dark, cursor, age, halo }) {
   const elapsed = tree.last - start;
   if (!(elapsed > 0)) return;
   const flash = elapsed - timing.lightsMs - timing.spiralMs;
-  const lift = Math.min(1, Math.max(0, (flash - timing.starMs - timing.dedicationMs) / 1760));
+  const lift = Math.min(1, Math.max(0, (flash - timing.starMs - (cinema.phase === 'playing' ? 300 : timing.dedicationMs)) / 1760));
   const unit = viewState.firScale * (1 - lift) + viewState.lastFirScale * lift;
   const mid = viewState.firMid * (1 - lift) + viewState.lastFirMid * lift;
   const peak = mid - unit * 0.872;
@@ -55,11 +55,12 @@ export function winterWind(c, { w, h, t, low, dark, cursor, age, halo }) {
   if (flash <= 0) return;
   c.globalAlpha = fade * Math.min(1, flash / 800);
   halo(c, w / 2, peak, unit * 0.33, gold, 0.32);
-  if (flash < 2800) {
-    c.strokeStyle = 'rgba(255,214,146,' + 0.46 * (1 - flash / 2800) + ')';
+  const ring = (flash - 550) / 1050;
+  if (ring > 0 && ring < 1) {
+    c.strokeStyle = 'rgba(255,214,146,' + 0.34 * Math.sin(Math.PI * ring) * (1 - ring) + ')';
     c.lineWidth = 2;
     c.beginPath();
-    c.arc(w / 2, peak, (unit * 0.61 * flash) / 2800, 0, TAU);
+    c.arc(w / 2, peak, unit * 0.7 * (1 - (1 - ring) ** 2), 0, TAU);
     c.stroke();
   }
 }

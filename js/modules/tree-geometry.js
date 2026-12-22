@@ -75,7 +75,7 @@ function* bakeFir() {
             0.036 * u ** 7 +
             0.013 * l * fork +
             signed() * 0.009;
-          const snow = !mid && l > 0.52 && u > 0.45 && fork > 0.06 && rand() < 0.54;
+          const snow = !mid && l > 0.44 && u > 0.4 && fork > 0.06 && rand() < 0.54;
           const light = 0.075 + 0.29 * u + 0.26 * l + 0.15 * rand() + 0.17 * (mid ? 1 : 0);
           needle(
             ca * r - sa * cross,

@@ -132,7 +132,7 @@ function resize() {
     : firTop;
   viewState.lastFirScale = stacked
     ? max(viewState.firScale, min(viewState.W * 0.6, (firBottom - lastTop) * 0.48))
-    : viewState.firScale;
+    : min(viewState.firScale * 1.07, (firBottom - firTop) * 0.503, viewState.W * 0.313);
   viewState.lastFirMid = stacked ? (lastTop + firBottom) * 0.5 : viewState.firMid;
   stageEl.style.setProperty('--treePeak', viewState.firMid - viewState.firScale * 0.872 + 'px');
   ground.style.width = viewState.lastFirScale * 1.58 + 'px';

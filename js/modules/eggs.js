@@ -56,7 +56,7 @@ function exitEgg() {
     wishStar.hidden = true;
     clearWish();
     ground.style.opacity = '0';
-    root.classList.remove('tree-fir', 'tree-finale', 'tree-noel-glow');
+    root.classList.remove('tree-fir', 'tree-finale', 'tree-noel-glow', 'tree-dusk');
     dedication.disabled = true;
     lightTree.disabled = false;
     root.dataset.theme = storyState.nightChoice;

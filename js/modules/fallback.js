@@ -17,7 +17,10 @@ function staticMode(active) {
     if (storyState.tree) exitEgg();
     lightTree.disabled = true;
     lightTree.removeAttribute('title');
-  } else lightTree.title = '轻点，让雪长成一棵树';
+  } else {
+    lightTree.title = '轻点，让雪长成一棵树';
+    lightTree.disabled = storyState.act !== 3 || !!storyState.tree?.final;
+  }
   resize();
 }
 function boot() {

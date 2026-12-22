@@ -50,12 +50,20 @@ function go(i) {
   resetTap();
   storyState.act = nextAct;
   root.dataset.act = String.fromCharCode(65 + storyState.act);
-  document.querySelector('#story-cue').textContent = [
+  const cue = document.querySelector('#story-cue');
+  cue.textContent = [
     '轻触照片，翻到背面',
     '轻点菱形，接通心跳',
     '轻触照片，展开来信',
     '轻触星芒，点亮圣诞树'
   ][storyState.act];
+  if (storyState.act === 3) {
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.textContent = '✧ 轻点这里，点亮圣诞树';
+    action.onclick = () => { if (!storyState.tree) lightTree.click(); };
+    cue.replaceChildren(action);
+  }
   pages.forEach((p, j) => {
     p.classList.toggle('story-on', j === storyState.act);
     p.setAttribute('aria-hidden', String(j !== storyState.act));
@@ -67,7 +75,7 @@ function go(i) {
       el.classList.toggle('story-on', j === storyState.act);
     }
   });
-  lightTree.disabled = !renderState.ok || storyState.act !== 3 || !reduced.matches;
+  lightTree.disabled = !renderState.ok || storyState.act !== 3;
   root.dataset.theme = storyState.act === 3 ? storyState.nightChoice : storyState.dayChoice;
   if (storyState.act === 0) resetFrost();
   if (storyState.act === 1) {
@@ -121,14 +129,6 @@ function story(now) {
     storyState.frameCount = 0;
   }
   arcTick();
-  if (
-    renderState.ok &&
-    !storyState.tree &&
-    storyState.act === 3 &&
-    lightTree.disabled &&
-    (reduced.matches || storyState.elapsedAct >= 5850)
-  )
-    lightTree.disabled = false;
   if (cinema.phase === 'idle' && !storyState.egg && !post.open && storyState.elapsedAct >= CONFIG.actDurations[storyState.act])
     go(storyState.act + 1);
   if (storyState.act === 0) {
