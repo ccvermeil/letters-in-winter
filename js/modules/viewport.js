@@ -30,6 +30,7 @@ function resize() {
   const headerBoxEl = document.querySelector('header');
   viewState.headerBox = headerBoxEl.getBoundingClientRect();
   if (tablet.matches) {
+    stageEl.style.setProperty("--toolsBottom", Math.ceil(document.querySelector(".story-tools").getBoundingClientRect().bottom) + "px");
     stageEl.style.setProperty(
       '--tabletShelf',
       Math.ceil(viewState.headerBox.bottom + clamp(viewState.H * 0.026, 18, 40)) + 'px'
@@ -48,6 +49,8 @@ function resize() {
       row.style.bottom =
         viewState.H - panel.getBoundingClientRect().top + (viewState.W > viewState.H ? 5 : 10) + 'px';
     }
+  } else if (storyState.act === 1) {
+    pair.style.bottom = viewState.H - document.querySelector('.story-controls').getBoundingClientRect().top + 14 + 'px';
   } else if (pair.style.bottom) pair.style.removeProperty('bottom');
   photoHit.hidden = storyState.act !== 0;
   if (!photoHit.hidden) {
@@ -63,8 +66,10 @@ function resize() {
   }
   const hit = document.getElementById('player-vinyl');
   hit.hidden = storyState.act !== 1;
+  viewState.albumBox = null;
   if (!hit.hidden) {
     const r = document.querySelector('.player-album').getBoundingClientRect();
+    viewState.albumBox = r;
     Object.assign(hit.style, {
       left: r.left + 'px',
       top: r.top + 'px',

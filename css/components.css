@@ -67,15 +67,15 @@
 .snow-stamp text{fill:currentColor;stroke:none;font:9px Georgia;letter-spacing:1.1px}
 :where(.winter-app)[data-theme=dark] .snow-stamp{color:#d6e7f1}
 @keyframes winter-ascending{0%{opacity:0;transform:translateY(4px)}18%{opacity:1}100%{opacity:0;transform:translate(13px,-76px)}}
-.player-album{width:min(23vw,42vh);right:3vw;top:48%;transform:translateY(-50%);color:#e3e5dc}
+.player-album{width:min(23vw,42vh);right:3vw;top:48%;transform:translateY(-50%);color:#e1eef8}
 .player-disc{aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
- background:repeating-radial-gradient(circle,transparent 0 1px,#bbd9ff1e 1.4px,transparent 2.4px),conic-gradient(from 8deg,#07090f,#303744 11%,#13171e 16%,#06080c 28%,#343e4b 41%,#08090e 48%,#0a0a11 57%,#435264 67%,#090d16 73%,#111827 88%,#07090f);
- border:3px solid #121923;box-shadow:0 0 0 1px #f8f9ff56,0 8px 18px #0008,inset 0 0 0 6px #080c15}
+ background:repeating-radial-gradient(circle,transparent 0 1px,#bdcfe623 1.4px,transparent 2.4px),conic-gradient(from 8deg,#06080d,#2b313d 11%,#11151b 16%,#05070b 28%,#2f3843 41%,#07080c 48%,#09090f 57%,#3c4a5a 67%,#080c14 73%,#0f1523 88%,#06080d);
+ border:3px solid #121923;box-shadow:0 0 0 1px #ebd4a578,0 8px 18px #0008,inset 0 0 0 6px #080c15}
 .player-disc:before,.player-disc:after{content:"";position:absolute;inset:14%;border:2px solid #060b12a1;border-radius:inherit}
 .player-disc:after{inset:24%}
-.player-label{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 34% 28%,#9e4237,#601d24);border:3px double #cfac786b;display:grid;align-content:space-evenly;justify-items:center;position:relative;z-index:1;color:#ffefcf}
+.player-label{width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 34% 28%,#456781,#16324b);border:3px double #bed9ed6b;display:grid;align-content:space-evenly;justify-items:center;position:relative;z-index:1;color:#eef9ff}
 .player-label span{font-size:clamp(7px,.84vw,14px)}
-.player-label i{width:10%;aspect-ratio:1;background:#07111a;border-radius:50%;box-shadow:0 0 0 1px #ddc293}
+.player-label i{width:10%;aspect-ratio:1;background:#07111a;border-radius:50%;box-shadow:0 0 0 1px #e4c69c}
 .player-track{text-align:center;margin-top:1.7em;font:italic clamp(14px,1.4vw,24px) var(--roman);letter-spacing:.07em}
 .player-album b{position:absolute;font:22px Georgia;left:67%;top:3%;opacity:0}
 .player-album b:nth-of-type(2){left:79%;animation-delay:-1.8s!important}
@@ -87,7 +87,7 @@
 .lights-pair{left:50%;bottom:calc(var(--safe) + 70px);transform:translateX(-50%);display:flex;align-items:center;gap:13px;font:17px var(--song)}
 .lights-pair i{width:clamp(36px,4.8vw,84px);aspect-ratio:1;background-size:400% 400%;background-position:0 83.33%;clip-path:polygon(3% 42%,7% 29%,13% 21%,23% 13%,35% 10%,46% 12%,55% 19%,68% 9%,79% 6%,88% 9%,94% 17%,96% 30%,93% 43%,87% 57%,77% 73%,75% 83%,74% 100%,69% 100%,51% 89%,26% 74%,13% 61%);opacity:.76;transform:scale(.97);transition:.45s ease}
 .lights-pair i:last-child{background-position:33.333% 83.33%;clip-path:polygon(4% 25%,8% 13%,18% 8%,26% 7%,35% 9%,45% 18%,57% 11%,70% 10%,83% 16%,93% 27%,97% 43%,93% 54%,79% 67%,56% 78%,29% 96%,25% 99%,22% 84%,14% 64%,6% 47%)}
-.lights-pair[data-side=left] i:first-child,.lights-pair[data-side=right] i:last-child{opacity:1;transform:scale(1.05)}
+.lights-pair[data-side=left] i:first-child,.lights-pair[data-side=right] i:last-child{filter:var(--heart-lit);opacity:1;transform:scale(1.05)}
 .note-gallery{width:min(20vw,32vh);top:49%;left:var(--side);transform:translateY(-50%);background:#f7f6ec;color:#1d4247;box-shadow:1px 5px 10px #16475830;padding:1.3%}
 .note-mat{border:1px solid #899d9a57;padding:4%}
 .note-lake{background-position:100% 100%;aspect-ratio:1}
@@ -167,21 +167,21 @@
 #tree-light:disabled{cursor:default}
 .tree-fir #theme-toggle,.tree-fir .story-tools:before,.tree-fir #help-toggle,.tree-fir #interaction-guide,.tree-fir #help-panel,.tree-fir #particle-styles,#tree-guide{display:none}
 .lights-pair{--run:clamp(55px,8vw,138px);gap:var(--run)}
-#lights-connect{position:relative;width:26px;height:26px;color:#993e4a;display:grid;place-items:center}
+#lights-connect{position:relative;width:26px;height:26px;color:#2d597a;display:grid;place-items:center}
 #lights-connect:after{content:'';width:9px;height:9px;transform:rotate(45deg);border:1px solid currentColor;box-shadow:0 0 0 4px #ffffff38;transition:.4s}
-#lights-connect:hover:after,.lights-joined #lights-connect:after{background:currentColor;box-shadow:0 0 9px #fe7a80}
-:where(.winter-app)[data-theme=dark] #lights-connect{color:#ffb7b9}
+#lights-connect:hover:after,.lights-joined #lights-connect:after{background:currentColor;box-shadow:0 0 9px #ebc28bc2}
+:where(.winter-app)[data-theme=dark] #lights-connect{color:#badfff}
 #lights-connect svg{position:absolute;left:100%;width:var(--run);height:30px;overflow:visible;pointer-events:none;opacity:0;transition:opacity .5s}
 #lights-connect svg:first-child{right:100%;left:auto;transform:scaleX(-1)}
 .lights-joined #lights-connect svg{opacity:1}
 #lights-connect path{stroke-width:1.25;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 #lights-connect path+path{stroke:#f8faf7;stroke-width:1.7}
-.lights-joined #lights-connect path{stroke-dasharray:.34 .66;animation:winter-signal 1.75s infinite linear}
-.lights-joined #lights-connect path+path{animation-delay:-.25s}
-.lights-joined .lights-pair i{opacity:1;animation:winter-beat 1.75s ease-out infinite}
+.lights-joined #lights-connect path{stroke-dasharray:.34 .66;animation:winter-signal var(--beat) infinite linear}
+.lights-joined #lights-connect path+path{animation-delay:.28s}
+.lights-joined .lights-pair i{opacity:1;animation:winter-beat var(--beat) ease-out infinite}
 .lights-joined .lights-pair{opacity:1}
 @keyframes winter-signal{from{stroke-dashoffset:.34}to{stroke-dashoffset:-.66}}
-@keyframes winter-beat{0%,48%,78%,100%{transform:scale(1)}55%{transform:scale(1.15)}63%{transform:scale(1.02)}70%{transform:scale(1.1)}}
+@keyframes winter-beat{0%,49%,93%,100%{transform:scale(1)}58%{transform:scale(1.125)}68%{transform:scale(.99)}76%{transform:scale(1.075)}}
 @media (max-aspect-ratio:4/5){
   .lights-pair{--run:15vw}
 }
@@ -376,12 +376,12 @@
 .snow-print:after,.snow-snapshot:after{clip-path:polygon(0 3%,32% 0,76% 3%,99% 0,97% 19%,100% 26%,96% 41%,99% 52%,97% 74%,100% 90%,98% 100%,62% 97%,33% 100%,1% 98%,3% 83%,0 64%,4% 47%,1% 40%,3% 22%);background:repeating-linear-gradient(91deg,#dfc89983 0 1px,#eee2cb8a 1px 3px,#cbb88970 3px 4px)}
 .snow-flower{filter:saturate(.78) contrast(.96);border-radius:1%}
 .player-album .player-arm{position:absolute;inset:0;width:100%;pointer-events:none}
-.player-disc:before{inset:2%;background:repeating-radial-gradient(circle,transparent 0 2px,#e6c9a417 2.6px,transparent 3.2px),conic-gradient(from 23deg,transparent 0deg,#c1d8ee38 17deg,transparent 24deg,transparent 163deg,#fff1cd24 191deg,transparent 204deg);mask:radial-gradient(transparent 29%,black 30%)}
-.story-on .player-album b{animation-name:winter-note-flight;color:#f2debb}
-@keyframes winter-note-flight{0%{opacity:0}25%{opacity:.88}65%{opacity:.55;transform:translate(calc(var(--drift)*.7),calc(var(--rise)*.55)) rotate(var(--turn))}100%{opacity:0;transform:translate(var(--drift),var(--rise)) rotate(calc(var(--turn)*.5))}}
-.lights-joined #lights-connect path.lights-spark{stroke:#ffe198;stroke-width:3.3;stroke-dasharray:.013 .987;animation:winter-gold-run 1.75s linear infinite}
-.lights-joined #lights-connect path.lights-spark:nth-of-type(5){animation-delay:-.29s}
-@keyframes winter-gold-run{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+.player-disc:before{inset:2%;background:repeating-radial-gradient(circle,transparent 0 2px,#c7ddf017 2.6px,transparent 3.2px),conic-gradient(from 23deg,transparent 0deg,#c1d8ee40 17deg,transparent 24deg,transparent 163deg,#b9daff32 191deg,transparent 204deg);mask:radial-gradient(transparent 29%,black 30%)}
+.story-on .player-album b{animation-name:winter-note-flight;color:#f5deaa}
+@keyframes winter-note-flight{0%{opacity:0}25%{opacity:.86}65%{opacity:.53;transform:translate(calc(var(--drift)*.7),calc(var(--rise)*.55)) rotate(var(--turn))}100%{opacity:0;transform:translate(var(--drift),var(--rise)) rotate(calc(var(--turn)*.5))}}
+.lights-joined #lights-connect path.lights-spark{stroke:var(--pulse-light);stroke-width:3.15;opacity:0;stroke-dasharray:.013 .987;animation:winter-gold-run var(--beat) linear infinite}
+.lights-joined #lights-connect path.lights-spark:nth-of-type(5){animation-delay:.28s}
+@keyframes winter-gold-run{0%{stroke-dashoffset:0;opacity:0}5%{opacity:1}52%{opacity:1}58%,100%{stroke-dashoffset:-1;opacity:0}}
 @keyframes winter-breathe-ink{to{color:color-mix(in srgb,currentColor 81%,transparent)}}
 #note-paper{background:repeating-linear-gradient(116deg,#82634508 0 1px,transparent 1px 7px),repeating-linear-gradient(9deg,#ae936909 0 1px,transparent 1px 4px),radial-gradient(ellipse at 16% 22%,#fffef7,#fbf6e8 75%,#eee4d3)}
 .note-press{position:absolute;right:6.5%;bottom:4.7%;width:9%;stroke:#83adbf;opacity:.32;stroke-width:1.5;pointer-events:none}
@@ -505,7 +505,6 @@
   .lights-heart-tap[data-heart=left]{left:0}
   .lights-heart-tap[data-heart=right]{right:0}
   .lights-pair i{pointer-events:none}
-  .lights-pair[data-side=left] i:first-child,.lights-pair[data-side=right] i:last-child{filter:brightness(1.12) saturate(1.12)}
   .note-gallery .note-mat{position:relative}
   .note-gallery .note-invitation{display:block;position:absolute;bottom:0;right:-3%;padding:2px 5px 0;background:#fffaf0eb;color:#305363;transform:rotate(-6deg);font:400 clamp(15px,min(4.7vw,2.45dvh),21px)/1.12 'Mrs Saint Delafield',cursive;letter-spacing:0;white-space:nowrap}
   #note-dialog[open]:not(.note-closing)::backdrop{background:#08192ec2}
@@ -590,7 +589,7 @@
 #note-dialog .note-melt{position:absolute;right:27%;bottom:12%;width:14px;color:#6294b7;opacity:0;pointer-events:none}
 .player-playing .player-album .player-arm{transform:rotate(var(--groove,0deg))}
 .player-album .player-arm{transition:transform 1.45s cubic-bezier(.22,.7,.34,1)}
-.player-grooves{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;transform:rotate(-90deg);pointer-events:none;stroke:#f8d498;stroke-width:.42;opacity:.82}
+.player-grooves{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;transform:rotate(-90deg);pointer-events:none;stroke:#f5deaa;stroke-width:.55;opacity:.96}
 .player-grooves circle{transition:stroke-dashoffset .8s linear}
 @media (prefers-reduced-motion:no-preference){
   .story-page.story-on :is(.snow-print,.note-gallery .note-mat,.note-inlet,.player-album .player-label){animation:winter-paper-arrive 1.08s .29s both}
@@ -757,7 +756,7 @@
   #winter-stage #share-dialog{max-width:96vw;max-height:92dvh;overflow:auto}
 }
 @media (pointer:coarse) and (max-width:1023px) and (prefers-reduced-motion:no-preference){
-  :root:not(.lights-joined) .story-on #lights-connect:before{background:radial-gradient(circle,#ffeab4c9,#ffd17e70 28%,transparent 67%);animation:winter-warm-cue 3.5s ease-in-out infinite}
+  :root:not(.lights-joined) .story-on #lights-connect:before{background:radial-gradient(circle,#ffedcdbd,#ecc58d5c 28%,transparent 67%);animation:winter-warm-cue 3.5s ease-in-out infinite}
   :root:not(.tree-fir) .story-on #tree-light:enabled:before{animation:winter-warm-cue 3s ease-in-out infinite;color:#ffe3a4}
 }
 :root:not(.lights-joined) #winter-stage .lights-poem h2:after{content:"轻点菱形，接通心跳";display:block;margin-top:.72em;color:var(--sub);font:11px/1.55 var(--song);letter-spacing:.06em}
@@ -823,16 +822,16 @@
 .snow-winter .snow-flower{right:-29%;bottom:-31%;transform:rotate(15deg);width:73%}
 .snow-winter .snow-stamp{opacity:.68}
 .lights-pair i{scale:1.15}
-.lights-hearts .lights-pair{filter:drop-shadow(0 2px 7px #d24f5266)}
+.lights-hearts .lights-pair{filter:drop-shadow(0 2px 7px #213c5733)}
 .lights-pair #lights-connect svg{opacity:.56}
 .lights-joined .lights-pair #lights-connect svg{opacity:1}
 .lights-pair #lights-connect path{stroke-width:1.65}
-:root[data-theme=dark] #lights-connect{color:#ffcc9d}
+:root[data-theme=dark] #lights-connect{color:#afdfff}
 .player-disc .player-label{
-  color:#ffe2aa;border:2px solid transparent;
-  background:radial-gradient(ellipse at 34% 28%,#a2453d,#631d27) padding-box,
-    conic-gradient(#ab783b,#ffe7a9,#915625,#ffedbb,#ab783b) border-box;
-  box-shadow:0 0 0 1px #3b1718,inset 0 0 0 2px #651f21,inset 0 0 0 3px #eec58d88
+  color:#fae7bc;border:clamp(1px,.13vw,2px) solid transparent;
+  background:radial-gradient(ellipse at 34% 28%,#873e41,#702f34 49%,#391a25) padding-box,
+    conic-gradient(#94724e,#edd7ad,#87633c,#ebd9be,#94724e) border-box;
+  box-shadow:0 0 0 1px #100e18,inset 0 0 0 2px #37141bc4,inset 0 0 0 2.7px #eec68b9c
 }
 .player-disc .player-label span{letter-spacing:.16em;font-weight:600}
 #note-dialog[open]:not(.note-closing)::backdrop{

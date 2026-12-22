@@ -1,3 +1,4 @@
+import { syncHearts } from './hearts.js';
 import { root, reduced, connect, pair } from './elements.js';
 import { enterEgg, exitEgg } from './eggs.js';
 import { storyState } from '../state.js';
@@ -22,21 +23,27 @@ export function bindWarmLights() {
     path.parentNode.append(trace);
   }
   connect.onclick = () => {
-    if (storyState.act !== 1) return;
+    if (storyState.act !== 1 || connect.disabled) return;
     if (storyState.egg) {
       exitEgg();
       return;
     }
+    pair.dataset.side = '';
     enterEgg('pulse');
     root.classList.add('lights-joined');
     connect.setAttribute('aria-pressed', 'true');
+    document.getElementById('story-cue').textContent = '轻点菱形，断开心跳';
     connect.title = '断开心跳';
     connect.setAttribute('aria-label', connect.title);
   };
   for (const button of pair.querySelectorAll('.lights-heart-tap')) {
     button.onclick = () => {
       if (storyState.act !== 1 || storyState.egg) return;
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      button.setAttribute('aria-pressed','true');
+      storyState.elapsedAct = 0;
       pair.dataset.side = button.dataset.heart;
+      syncHearts();
       const heart = button.dataset.heart === 'left' ? pair.firstElementChild : pair.lastElementChild;
       if (!reduced.matches)
         heart.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1.19)' }, { transform: 'scale(1.05)' }], {

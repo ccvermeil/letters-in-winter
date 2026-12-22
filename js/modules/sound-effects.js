@@ -17,16 +17,24 @@ function createBells(music) {
   }
   function note(j) {
     if (!music.audible() || ac?.state !== 'running' || document.hidden) return;
+    // Cristales 的 D、F♯、A 骨架。保留原来的七个时间点和许愿回音。
     const at = ac.currentTime,
-      base = [1318.51, 523.25, 659.26, 783.99, 987.77, 1174.66, 1046.5, 1567.98][j];
-    [1, 2.003, 3.012].forEach((k, i) => {
+      base = [440, 293.66, 369.99, 440, 493.88, 554.37, 587.33, 440][j],
+      peak = [0.008, 0.009, 0.008, 0.0075, 0.007, 0.008, 0.014, 0.009][j] * music.level(),
+      // 泛音稍先显露，随后让基音托住余韵。
+      rise = j === 6 ? 0.082 : 0.060;
+    [1, 2.002, 3.006].forEach((k, i) => {
       const o = ac.createOscillator(),
         g = ac.createGain(),
-        tail = (j === 6 ? 3.6 : 1.65) / (1 + i * 0.55);
+        attack = rise * [1, 0.72, 0.62][i],
+        tail = (j === 6 ? 3.8 : 2.15) * [1, 0.76, 0.42][i],
+        amplitude = peak * [0.98, 0.214, 0.063][i];
       o.frequency.value = base * k;
       g.gain.setValueAtTime(0, at);
-      g.gain.linearRampToValueAtTime(((j === 6 ? 0.035 : 0.015) * music.level()) / (1 + 3 * i), at + 0.018);
-      g.gain.exponentialRampToValueAtTime(0.00001, at + tail);
+      g.gain.linearRampToValueAtTime(amplitude * 0.12, at + attack * 0.25);
+      g.gain.linearRampToValueAtTime(amplitude, at + attack);
+      g.gain.exponentialRampToValueAtTime(Math.max(1e-8, amplitude * 0.001), at + tail - 0.04);
+      g.gain.linearRampToValueAtTime(0, at + tail);
       o.connect(g).connect(ac.destination);
       active.add(o);
       o.onended = () => {

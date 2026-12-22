@@ -1,3 +1,4 @@
+import { syncHearts } from './hearts.js';
 import {
   root,
   canvas,
@@ -30,6 +31,7 @@ function enterEgg(kind) {
 }
 function exitEgg() {
   if (!storyState.egg) return;
+  const returnToHeart = storyState.egg === 'pulse' && document.activeElement === connect;
   delete root.dataset.egg;
   if (storyState.egg === 'frost') {
     photoHit.setAttribute('aria-pressed', 'false');
@@ -43,9 +45,10 @@ function exitEgg() {
     if (storyState.coverFlip) storyState.coverFlip.cancel();
     storyState.flip = storyState.coverFlip = null;
     letter.classList.remove('note-closing');
-    letter.close();
     gallery.style.visibility = '';
     gallery.setAttribute('aria-expanded', 'false');
+    letter.close();
+    gallery.focus({preventScroll:true});
   }
   if (storyState.tree) {
     resetGesture();
@@ -67,11 +70,12 @@ function exitEgg() {
   }
   root.classList.remove('lights-joined');
   connect.setAttribute('aria-pressed', 'false');
-  connect.title = '接通心跳';
-  connect.setAttribute('aria-label', connect.title);
+
   storyState.lastStory = performance.now();
   storyState.elapsedAct = 0;
   storyState.egg = '';
+  if (storyState.act === 1) syncHearts(true);
+  if (returnToHeart) document.querySelector('.lights-heart-tap').focus({preventScroll:true});
 }
 
 export { enterEgg, exitEgg };

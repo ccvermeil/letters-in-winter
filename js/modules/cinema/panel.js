@@ -1,3 +1,4 @@
+import { dismissOutside } from '../dialogs.js';
 import { cinema, quality } from '../../state.js';
 import { reduced, instructions } from '../elements.js';
 import { showHelp } from '../help.js';
@@ -11,6 +12,7 @@ export function bindCinema() {
   const el = (name) => document.querySelector('#cinema-' + name);
   const panel = el('panel'),
     status = el('status');
+  dismissOutside(panel);
   let current;
   const supported = prepareCapture();
   const supportText = supported
@@ -32,7 +34,10 @@ export function bindCinema() {
   };
   panel.onkeydown = (e) => e.stopPropagation();
   panel.onclose = () => {
-    if (!panel.open && cinema.phase === 'panel') cinema.phase = 'idle';
+    if (!panel.open && cinema.phase === 'panel') {
+      cinema.phase = 'idle';
+      el('open').focus({preventScroll:true});
+    }
   };
   el('close').onclick = () => panel.close();
   window.addEventListener('resize', () => {

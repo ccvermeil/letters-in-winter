@@ -1,4 +1,4 @@
-import { storyState, quality, resonance } from '../state.js';
+import { storyState, quality, resonance, viewState } from '../state.js';
 import { reduced } from './elements.js';
 import { soundWaves } from './sound-waves.js';
 import { aurora } from './aurora.js';
@@ -10,6 +10,7 @@ const lake = document.querySelector('.note-inlet');
 const draw = [null, soundWaves, aurora, winterWind];
 const cursor = { x: 0, y: 0, time: -Infinity };
 const trail = [];
+let clearedAlbum = null;
 let active = 0,
   last = -Infinity,
   start = 0;
@@ -35,6 +36,7 @@ for (const name of ['pointerdown', 'pointermove']) {
 export function updateAmbience(now, energy) {
   const act = reduced.matches || !ctx ? 0 : storyState.act;
   if (act !== active) {
+    clearedAlbum = null;
     resonance.fill(0);
     trail.length = 0;
     lake.classList.remove('ambience-lake');
@@ -60,7 +62,13 @@ export function updateAmbience(now, energy) {
   }
   layer.classList.toggle('ambience-reading', reading);
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  ctx.clearRect(0, 0, width / scale, height / scale);
+  // 唱片最大光弧半径为 1.28r。进出心跳、切幕或重排时完整清屏。
+  const album = act === 1 && storyState.egg !== 'pulse' ? viewState.albumBox : null;
+  if (album && album === clearedAlbum) {
+    const pad = album.width * .17 + 8;
+    ctx.clearRect(album.left - pad, album.top - pad, album.width + pad * 2, album.width + pad * 2);
+  } else ctx.clearRect(0, 0, width / scale, height / scale);
+  clearedAlbum = album;
   const dark = document.documentElement.dataset.theme === 'dark';
   const age = (now - cursor.time) / 1000;
   ctx.save();

@@ -42,6 +42,7 @@ export const renderState = {
   sp: 0,
   silkWeight: 0,
   pointScale: 1,
+  blueAct: 0,
   amber: 0.03,
   readingLight: 0,
   breath: 0,

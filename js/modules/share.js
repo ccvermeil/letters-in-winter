@@ -1,3 +1,4 @@
+import { dismissOutside } from './dialogs.js';
 import { CONFIG, params } from '../config.js';
 import { letterQR } from './qr.js';
 function setupLetter({ root, dedication, signatureName, paper, onClose }) {
@@ -38,6 +39,7 @@ function setupLetter({ root, dedication, signatureName, paper, onClose }) {
   };
   fields.oninput = freshLink;
   post.addEventListener('keydown', (e) => e.stopPropagation());
+  dismissOutside(post);
   post.onclose = onClose;
   document.getElementById('share-preview').onclick = () => window.open(makeLink(), '_blank', 'noopener,noreferrer');
   fields.querySelector('.share-copy').onclick = async () => {
@@ -76,12 +78,15 @@ function setupLetter({ root, dedication, signatureName, paper, onClose }) {
   const dateInput = fields.elements.namedItem('date'),
     soundInput = fields.elements.namedItem('music');
   dateInput.value = params.get('date') || '';
-  const letterDate = dateInput.value;
+  const letterDate = /^\d{4}-\d{2}-\d{2}$/.test(dateInput.value) ? dateInput.value : '';
   if (letterDate) {
     const stamp = new Date(letterDate + 'T00:00:00Z')
       .toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: '2-digit', year: 'numeric' })
       .toUpperCase();
     document.querySelector('header .story-small').textContent = stamp;
+    const roman = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+    document.querySelector('#note-paper .note-cancel').textContent =
+      letterDate.slice(-2) + ' ' + roman[Number(letterDate.slice(5,7)) - 1];
     const [month, day] = stamp.replace(',', '').split(' ');
     document.querySelector('textPath[href="#snow-seal"]').textContent =
       'WINTER POST  ·  ' + day + ' ' + month + '  ·  ';

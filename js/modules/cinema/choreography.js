@@ -1,8 +1,9 @@
+import { performHeartbeat } from '../hearts.js';
 import { go } from '../story.js';
 import { exitEgg } from '../eggs.js';
 import { winterEgg } from '../first-snow.js';
 import { choose } from '../physics.js';
-import { connect, gallery, lightTree, wishStar, letter } from '../elements.js';
+import { gallery, lightTree, wishStar, letter } from '../elements.js';
 import { renderState, storyState } from '../../state.js';
 import { progress } from './easing.js';
 
@@ -33,7 +34,7 @@ export function perform(cue, eggs) {
       if (eggs) winterEgg();
       break;
     case 'heartbeat':
-      if (eggs) connect.click();
+      if (eggs) performHeartbeat();
       break;
     case 'read':
       if (eggs) gallery.click();

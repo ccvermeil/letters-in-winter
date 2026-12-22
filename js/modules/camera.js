@@ -1,6 +1,7 @@
+import { performHeartbeat } from './hearts.js';
 import { createGestureEffects } from './gesture-effects.js';
 import { loadHands } from './hand-model.js';
-import { root, instructions, connect, gallery, letter, lightTree, airButton } from './elements.js';
+import { root, instructions, gallery, letter, lightTree, airButton } from './elements.js';
 import { gl } from './gpu.js';
 import { choose } from './physics.js';
 import { pointers } from './buffers.js';
@@ -316,7 +317,8 @@ function startAir() {
       else if (storyState.act === 3) {
         if (storyState.tree) exitEgg();
         else lightTree.onclick();
-      } else (storyState.act === 1 ? connect : gallery).click();
+      } else if (storyState.act === 1) performHeartbeat();
+      else gallery.click();
     } else if (!storyState.tree && !letter.open && pose === 'one')
       choose(motion.target < 3 ? (motion.target + 1) % 3 : 3 + ((motion.target - 2) % 4));
     else if (!storyState.tree && !letter.open && pose === 'two')

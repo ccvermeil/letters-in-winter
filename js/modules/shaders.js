@@ -7,6 +7,7 @@ const vs = `
   uniform vec4 uFir;
   uniform vec4 uNoel;
   uniform bool uLateAct;
+  uniform float uBlueAct;
   uniform vec4 uResonance;
   uniform vec4 uMood;
   uniform vec3 uTurn;
@@ -158,6 +159,9 @@ const vs = `
       else alpha*=smoothstep(0.,.21,uOpening);
     }
     if(kind<2.5)alpha*=1.-.15*uMood.y;
+    // 第二幕将暖色星尘和丝带渐变为冰蓝，保留亮度起伏和原有点数。
+    float warmth=max(0.,color.r-color.b);
+    color+=uBlueAct*warmth*vec3(-.8,.02,.88);
     xy+=aKick;
     if(uFir.x>=0.){
       float category=floor(aFir.w),f=fract(aFir.w);

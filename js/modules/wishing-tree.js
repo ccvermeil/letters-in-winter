@@ -98,9 +98,9 @@ function treeFrame(now) {
     ground.style.opacity = String(smooth(star));
     storyState.tree.grounded = lift >= 1;
   }
-  if (storyState.tree.final && lift >= 1) {
-    wishStar.hidden = false;
-    const pos = viewState.lastFirMid - 0.872 * unit + 'px';
+  if (storyState.tree.final) {
+    if (wishStar.hidden) wishStar.hidden = false;
+    const pos = mid - 0.872 * unit + 'px';
     if (wishStar.style.top !== pos) wishStar.style.top = pos;
   }
   gl.uniform4f(uniforms.Fir, gather, spiral * 1.026, smooth(star), unit);

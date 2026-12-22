@@ -124,6 +124,7 @@ function setup() {
     'Turn',
     'FirCenter',
     'Noel',
+    'BlueAct',
     'Mood',
     'LateAct',
     'Resonance',
@@ -183,6 +184,7 @@ function paint() {
     renderState.breath,
     openingMs === CONFIG.openingMs ? 1 : 0
   );
+  gl.uniform1f(uniforms.BlueAct, renderState.blueAct);
   gl.uniform1i(uniforms.LateAct, storyState.act >= 2 ? 1 : 0);
   gl.uniform4fv(uniforms.Resonance, resonance);
   gl.uniform1f(uniforms.Opening, storyState.opening);
@@ -241,6 +243,7 @@ function tick(now) {
     if (!storyState.tree) motion.phaseTime += elapsed * 0.69 * storyState.letterPace;
   }
   const blend = reduced.matches ? 1 : 1 - Math.exp(-elapsed * 3.1);
+  renderState.blueAct += ((storyState.act === 1 ? 1 : 0) - renderState.blueAct) * blend;
   renderState.amber += (CONFIG.amber[storyState.act] - renderState.amber) * blend;
   renderState.readingLight += ((storyState.act === 2 ? 1 : 0) - renderState.readingLight) * blend;
   renderState.breath +=

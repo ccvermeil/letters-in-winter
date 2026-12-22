@@ -1,5 +1,5 @@
 import { root, dedication, paper, signatureName } from './elements.js';
-import { showHelp } from './help.js';
+
 import { setupLetter } from './share.js';
 import { storyState } from '../state.js';
 
@@ -10,7 +10,7 @@ const post = setupLetter({
   paper,
   onClose() {
     storyState.lastStory = performance.now();
-    showHelp(false);
+    document.getElementById('share-compose').focus({preventScroll:true});
   }
 });
 

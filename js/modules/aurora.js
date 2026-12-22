@@ -27,6 +27,20 @@ function beam(rgb) {
   return sheet;
 }
 
+// 只保存两个档位的静态束位置及边缘衰减。
+const profiles = new Map();
+function profile(steps) {
+  if (!profiles.has(steps)) {
+    const data = new Float64Array(steps * 2);
+    for (let i = 0; i < steps; i++) {
+      const u = (i + .5) / steps;
+      data[i] = u;
+      data[i + steps] = Math.sin(Math.PI * u) ** 2;
+    }
+    profiles.set(steps, data);
+  }
+  return profiles.get(steps);
+}
 let sky;
 function curtain(c, w, h, t, low, cursor, fade) {
   sky ??= [beam('53,229,204'), beam('71,151,245')];
@@ -35,16 +49,19 @@ function curtain(c, w, h, t, low, cursor, fade) {
   const level = h * (portrait ? 0.5 : 0.39);
   const steps = low ? 72 : 180;
   const pitch = w / steps;
+  const data = profile(steps);
+  const width = Math.max(6 * pitch, depth * 0.075);
+  const bend = 0.026 + 0.009 * Math.cos(t * 0.34);
   const opacity = c.globalAlpha;
   const drift = 0.044 * Math.sin(t * 0.19);
   c.save();
   // 斜向纤维共用同一个投影方向，沿折叠处自然叠亮。
   c.transform(1, 0, -0.18, 1, 0, 0);
   for (let i = 0; i < steps; i++) {
-    const u = (i + 0.5) / steps;
+    const u = data[i];
     const v = u - drift;
     const fold = Math.exp(-(((v - 0.62) / 0.15) ** 2));
-    const x = w * (u - fold * (0.026 + 0.009 * Math.cos(t * 0.34)));
+    const x = w * (u - fold * bend);
     const y =
       level +
       depth *
@@ -53,12 +70,11 @@ function curtain(c, w, h, t, low, cursor, fade) {
           0.126 * fold +
           0.047 * Math.sin(v * 17 + t * 0.29) +
           0.035 * Math.cos(v * 9 - t * 0.41));
-    const touch = fade * Math.exp(-(((x - cursor.x) / (w * 0.13)) ** 2 + ((y - cursor.y) / depth) ** 2));
+    const touch = fade < 1e-6 ? 0 : fade * Math.exp(-(((x - cursor.x) / (w * 0.13)) ** 2 + ((y - cursor.y) / depth) ** 2));
     const height = depth * (0.84 + 0.2 * Math.sin(v * 15 - t * 0.4) + 0.09 * Math.cos(u * 51 + t * 0.32));
-    const edge = Math.sin(Math.PI * u) ** 2;
+    const edge = data[i + steps];
     const shimmer = 0.85 + 0.15 * Math.sin(u * 106 + t * 0.63);
     const base = y - depth * 0.065 * touch;
-    const width = Math.max(6 * pitch, depth * 0.075);
     const clearType = portrait ? 1 : 1 - .38 * Math.max(0, (u - .65) / .35);
     const gain = (clearType * opacity * edge * shimmer * (1 + 0.5 * touch) * pitch) / width;
     c.globalAlpha = gain * 0.32;
@@ -72,10 +88,9 @@ function curtain(c, w, h, t, low, cursor, fade) {
 }
 
 export function aurora(c, { w, h, t, dark, low, cursor, age, lake, reading, halo, trail, now }) {
-  const b = lake.getBoundingClientRect();
+  const b = age < 2 && !reading ? lake.getBoundingClientRect() : null;
   const near =
-    age < 2 &&
-    !reading &&
+    !!b &&
     cursor.x > b.left - 22 &&
     cursor.x < b.right + 22 &&
     cursor.y > b.top - 22 &&

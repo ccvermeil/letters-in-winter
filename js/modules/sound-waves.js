@@ -1,4 +1,4 @@
-import { resonance, storyState } from '../state.js';
+import { resonance, storyState, viewState } from '../state.js';
 import { TAU } from '../utils.js';
 
 const disc = document.querySelector('.player-album');
@@ -16,6 +16,9 @@ let baseline = 0;
 let lastTime = 0;
 let onset = -Infinity;
 let accent = 0;
+let cycle = 0;
+let presence = 0;
+let crest = 0;
 
 function sample(t, energy) {
   if (t === 0 || t < lastTime || t - lastTime > 1) {
@@ -49,7 +52,7 @@ function glimmer(c, x, y, radius, angle, span, color, strength, width) {
 }
 
 export function soundWaves(c, { w, h, t, energy, dark, cursor, age, low }) {
-  const box = disc.getBoundingClientRect();
+  const box = viewState.albumBox || disc.getBoundingClientRect();
   const radius = box.width / 2;
   if (!radius) {
     resonance.fill(0);
@@ -58,36 +61,61 @@ export function soundWaves(c, { w, h, t, energy, dark, cursor, age, low }) {
   const x = box.left + radius,
     y = box.top + radius;
   const space = Math.min(w, h) * 0.28;
-  const warm = dark ? '255,211,148' : '145,65,28';
+  const silver = dark ? '202,235,255' : '48,109,151';
   const tint = dark ? '194,222,250' : '64,98,136';
-  const level = Math.min(1, energy);
+  const compact = w <= 600 || h <= 490 || low;
+  const playing = document.documentElement.classList.contains('player-playing');
+  const level = playing ? Math.min(1, energy) : 0;
+  const reset = t === 0 || t < lastTime || t - lastTime > 1;
+  const dt = reset ? 0 : t - lastTime;
+  if (reset) { cycle = .12; presence = 0; crest = 0; accent = 0; }
   const phase = sample(t, level);
-  const swell = phase < 1 ? accent * Math.sin(Math.PI * phase) ** 2 : 0;
-  const breath = 0.5 - 0.5 * Math.cos(t * 1.16);
-  const rim = radius * (1.045 + 0.022 * breath + 0.036 * level);
-  const front = radius * (1.055 + 0.34 * (1 - (1 - phase) ** 2));
-  const strength = 0.085 * swell;
-  resonance.set([x, y, front, strength]);
-
-  // 常驻的冷光贴近外缘，随音乐增强的暖光沿左上缘缓慢移动。
-  const angle = 3.86 + 0.27 * Math.sin(t * 0.53);
-  const width = Math.max(1.4, radius * 0.013);
-  glimmer(c, x, y, rim, angle, 1.19, tint, 0.14 + 0.07 * breath + 0.15 * level, width);
-  glimmer(c, x, y, rim, angle + 0.18, 0.65, warm, 0.08 + 0.26 * level, width * 1.25);
-  if (!low) {
-    glimmer(c, x, y, rim, angle, 1.3, tint, 0.04 + 0.04 * level, radius * 0.095);
+  const swell = playing && phase < 1 ? accent * Math.sin(Math.PI * phase) ** 2 : 0;
+  // 平滑显示和隐去各层，避免响度越过阈值时跳变。
+  presence += ((playing ? 1 : 0) - presence) * (1 - Math.exp(-dt * 4));
+  crest += (Math.min(1, Math.max(0, (level - .62) * 4 + .48 * swell)) - crest) * (1 - Math.exp(-dt * 5));
+  cycle = (cycle + dt * (.29 + .14 * level + .07 * swell)) % 1;
+  const breath = .5 - .5 * Math.cos(t * 1.16);
+  const angle = 3.91 + .22 * Math.sin(t * .53);
+  const rim = radius * (1.026 + presence * (.014 * breath + .016 * level));
+  const width = Math.max(1.4, radius * .012, low ? Math.max(w,h) / 540 : 0);
+  const gain = presence * (compact ? .80 : 1);
+  const range = .15 + .13 * Math.min(1, level + .24 * swell);
+  const front = radius * (1.03 + (range - .03) * phase * (2 - phase));
+  resonance[0] = x; resonance[1] = y; resonance[2] = front; resonance[3] = .085 * swell;
+  glimmer(c,x,y,rim,angle,1.09,'245,222,170',.17 + gain * (.32 + .12 * breath + .2 * level),width);
+  if (gain > .01) {
+    glimmer(c,x,y,rim,angle+.17,.56,'255,241,208',gain * (.19 + .55 * swell),width * 1.22);
+    if (!compact) glimmer(c,x,y,rim,angle,1.19,'189,136,72',gain * (.08 + .08 * level),radius * .073);
+    // 两道相错的弧线。高潮时第三道光从上缘掠过，避开下方曲名。
+    const count = compact ? 2 : 3;
+    for (let i = 0; i < count; i++) {
+      const mix = i === 0 ? 1 : i === count - 1 ? crest : Math.min(1,Math.max(0,(level-.14)*4 + .42*swell));
+      if (mix < .015) continue;
+      const u = (cycle + (i === 1 ? .5 : i === 2 ? .24 : 0)) % 1;
+      const r = radius * (1.035 + (range - .035) * u * (2 - u));
+      const power = gain * mix * Math.sin(Math.PI * u) * (1 - .42*u);
+      const a = angle + (i === 1 ? -.26 : i === 2 ? .43 : 0) + .12*u;
+      const span = 1.08 - .25*u - .10*i;
+      glimmer(c,x,y,r,a,span,'221,183,115',power * (.68 + .30*swell),width * .96);
+      if (!compact) glimmer(c,x,y,r,a,span,'189,136,72',power * .105,radius*.049);
+      if (i === 2) {
+        for (let j=0; j<4; j++) {
+          const theta = a + (j-1.5)*.32;
+          const size = (.95 + .65*Math.sin(12*u+j*4)) * power;
+          c.fillStyle = '#fff1d0';
+          c.beginPath();
+          c.arc(x + r*Math.cos(theta),y + r*Math.sin(theta),size,0,TAU);
+          c.fill();
+        }
+      }
+    }
   }
-  if (strength > 0) {
-    glimmer(c, x, y, front, angle, 1.25, warm, strength * 1.65, width);
-    glimmer(c, x, y, front, angle, 1.25, tint, strength * 0.68, radius * 0.12);
-  }
-
-  // 指尖扫过时只照亮相应方向的纹路，不在指针下画整圈。
-  const distance = Math.hypot(cursor.x - x, cursor.y - y);
-  if (age < 1.4 && distance < radius * 1.42) {
+  // 指针只点亮靠近它的一小段盘沿。
+  if (age < 1.4 && Math.hypot(cursor.x - x, cursor.y - y) < radius * 1.42) {
     const direction = Math.atan2(cursor.y - y, cursor.x - x);
     const fade = (1 - age / 1.4) ** 2;
-    glimmer(c, x, y, rim + radius * 0.1 * age, direction, 0.35 + age * 0.45, warm, 0.5 * fade, width * 1.6);
+    glimmer(c,x,y,rim+radius*.01,direction,.34+.35*age,'255,241,208',.68*fade,width*1.55);
   }
   if (storyState.egg === 'pulse') {
     const b = hearts.getBoundingClientRect();
@@ -95,7 +123,7 @@ export function soundWaves(c, { w, h, t, energy, dark, cursor, age, low }) {
     c.save();
     c.translate(b.left + b.width / 2, b.top + b.height / 2);
     c.scale(1, 0.23);
-    ring(c, 0, 0, space * 0.94 * pulse, warm, 0.32 * (1 - pulse), 4);
+    ring(c, 0, 0, space * 0.94 * pulse, silver, 0.32 * (1 - pulse), 4);
     c.restore();
   }
 }

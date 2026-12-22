@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0.21.0">
+<meta name="version" content="0.21.9">
 <meta name="description" content="一封会下雪的圣诞来信。翻开照片，听一首暖歌，在树顶许个愿。">
 <meta property="og:title" content="冬夜来信 · Letters in Winter">
 <meta property="og:description" content="雪落无声，思念有形。送你一封会下雪的圣诞来信。">
@@ -54,10 +54,19 @@
       <svg class="lights-divide" viewBox="0 0 1000 800" preserveAspectRatio="none">
         <defs>
           <linearGradient id="lights-polar"><stop stop-color="#142838"/><stop offset=".56" stop-color="#071423"/><stop offset="1" stop-color="#020a13"/></linearGradient>
+          <linearGradient id="lights-foil" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#bd8848" stop-opacity=".38"/><stop offset=".24" stop-color="#ddbb80"/>
+            <stop offset=".48" stop-color="#f5deaa"/><stop offset=".68" stop-color="#debb7d"/>
+            <stop offset="1" stop-color="#bd8848" stop-opacity=".4"/>
+          </linearGradient>
           <clipPath id="lights-poem-cut" clipPathUnits="objectBoundingBox"><path d="M0 0H.8C.4 .39 .96 .59 .58 1H0Z"/></clipPath>
       </defs>
         <path fill="url(#lights-polar)" stroke="none" d="M800 0C400 312 960 472 580 800H1000V0Z"/>
-        <path fill="none" stroke="#ffe5ac" opacity=".86" stroke-width="1.1" d="M809 0C409 312 969 472 589 800"/>
+        <g fill="none" stroke="url(#lights-foil)">
+          <path vector-effect="non-scaling-stroke" opacity=".43" stroke-width=".7" d="M803 0C403 312 963 472 583 800"/>
+          <path vector-effect="non-scaling-stroke" stroke-width="1.2" d="M809 0C409 312 969 472 589 800"/>
+          <path class="foil-sweep" stroke="#fff1d0" pathLength="1" stroke-width="1.55" d="M809 0C409 312 969 472 589 800"/>
+        </g>
       </svg>
       <div class="lights-poem-clip"><div class="lights-poem">
         <div class="story-folio">02　/　04</div><h2>暖歌</h2>
@@ -74,7 +83,7 @@
           <path d="M91 10L88 51Q88 55 85 58L74 69" stroke="#090e17" stroke-width="2.2"/>
           <path d="M91 10L88 51Q88 55 85 58L74 69" stroke="url(#player-steel)" stroke-width="1.35"/>
           <path d="M91 7L91 15" stroke="#d4dbe1" stroke-width="2.1"/>
-          <g transform="translate(76 67) rotate(45)" stroke="#323943" stroke-width=".45"><rect x="-2.3" y="-4" width="4.6" height="9" fill="url(#player-steel)"/><path d="M-2 4H2V6H-2Z" fill="#a86a49"/></g>
+          <g transform="translate(76 67) rotate(45)" stroke="#323943" stroke-width=".45"><rect x="-2.3" y="-4" width="4.6" height="9" fill="url(#player-steel)"/><path d="M-2 4H2V6H-2Z" fill="#c39b60"/></g>
         </svg>
         <div class="player-track">Side A・Warm Lights</div>
       </div>
@@ -97,7 +106,7 @@
   </div>
   <div id="snow-rime" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div>
   <div class="story-page story-overlay lights-hearts" inert>
-      <div class="lights-pair"><i></i><button type="button" class="lights-heart-tap" data-heart="left" aria-label="点亮左心"></button><button type="button" class="lights-heart-tap" data-heart="right" aria-label="点亮右心"></button><button type="button" id="lights-connect" aria-label="接通心跳" title="接通心跳" aria-pressed="false"><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
+      <div class="lights-pair"><i></i><button type="button" class="lights-heart-tap" data-heart="left" aria-label="点亮左心"></button><button type="button" class="lights-heart-tap" data-heart="right" aria-label="点亮右心"></button><button type="button" id="lights-connect" disabled aria-label="接通心跳" title="接通心跳" aria-pressed="false"><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
           <path pathLength="1" d="M0 15H22L28 10 33 15H42L48 2 54 27 60 12 66 15H100"/>
           <path pathLength="1" d="M0 21H28L35 17 41 21H48L54 8 61 32 68 18 74 21H100"/>
         </svg><svg viewBox="0 0 100 34" aria-hidden="true" preserveAspectRatio="none">
@@ -183,7 +192,7 @@
   <div class="story-controls">
     <nav id="particle-styles" aria-label="选择雪晶或丝带"></nav>
     <p id="tree-guide" role="status" class="help-hint"></p>
-    <p id="story-cue"></p><p id="interaction-guide" class="help-hint"><span class="story-mouse"><span class="story-cycle">单击雪心换晶型</span><span class="story-return">单击中央回到雪晶</span>　双击换丝带　拖动旋转　滚轮缩放</span><span class="story-touch"><span class="story-cycle">轻点换雪晶</span><span class="story-return">轻点中央回到雪晶</span>　双击换丝带　拖动旋转　双指缩放</span></p>
+    <p id="story-cue" aria-live="polite"></p><p id="interaction-guide" class="help-hint"><span class="story-mouse"><span class="story-cycle">单击雪心换晶型</span><span class="story-return">单击中央回到雪晶</span>　双击换丝带　拖动旋转　滚轮缩放</span><span class="story-touch"><span class="story-cycle">轻点换雪晶</span><span class="story-return">轻点中央回到雪晶</span>　双击换丝带　拖动旋转　双指缩放</span></p>
     <section id="help-panel" aria-label="操作提示" aria-live="polite" hidden>
       <p><span class="story-cycle"><span class="story-mouse">单击</span><span class="story-touch">轻点</span>雪心换晶型</span><span class="story-return"><span class="story-mouse">单击</span><span class="story-touch">轻点</span>画面中央回到雪晶</span><i></i><span class="story-mouse">双击</span><span class="story-touch">连点两下</span>切换丝带</p>
       <p><span class="story-mouse"><span class="help-brush">鼠标划过拨雪<i></i></span>按住拖动旋转<i></i>滚轮缩放</span><span class="story-touch">单指拖动旋转<i></i>双指缩放<i></i>滑动圆点切幕</span></p>
@@ -204,7 +213,7 @@
      <label>背景音乐<select name="music"><option value="">自动播放</option><option value="off">安静进入</option></select></label>
      <label>初始光线<select name="theme"><option value="dark">夜幕</option><option value="light">晨光</option></select></label>
      <div class="share-actions"><button type="submit">收起</button><button type="button" id="share-preview">预览</button><button type="button" id="share-qr">二维码</button><button type="button" class="share-copy">复制链接</button></div>
-     <small id="share-status"></small>
+     <small id="share-status" role="status"></small>
      <canvas id="share-code" hidden aria-label="专属来信二维码"></canvas><input id="share-result" readonly hidden aria-label="来信链接">
     </form>
   </dialog>
@@ -224,7 +233,7 @@
       <p class="note-sign"><span class="note-autograph"><span id="note-signed" class="note-name"></span><svg aria-hidden="true" viewBox="0 0 105 18" preserveAspectRatio="none"><path pathLength="1" d="M3 14 Q41 3 94 6 Q104 7 95 8 Q77 10 61 14"/></svg></span></p>
       <svg class="note-press" viewBox="-32 -32 64 64" aria-hidden="true"><g id="note-crystal"><path d="M0 0V-29M-8-22L0-14 8-22M-5-26L0-21 5-26M0-11L9-5 0 0"/></g><use href="#note-crystal" transform="rotate(60)"/><use href="#note-crystal" transform="rotate(120)"/><use href="#note-crystal" transform="rotate(180)"/><use href="#note-crystal" transform="rotate(240)"/><use href="#note-crystal" transform="rotate(300)"/></svg>
       <div class="note-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <small>轻点任意处收起</small>
+      <small><button type="button" id="note-close" autofocus>轻点任意处收起</button></small>
       <div id="note-cover" aria-hidden="true"><div class="note-lake"></div><div class="note-credit"><span>FIG. 03</span><em>Wishing You Well</em></div></div>
     </article>
   </dialog>

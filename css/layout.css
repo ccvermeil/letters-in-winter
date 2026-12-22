@@ -575,7 +575,7 @@ main:where(#winter-stage):before{background:radial-gradient(ellipse 54% 68% at 7
   :where(#winter-stage) header{top:4vh}
   :where(#winter-stage) header h1{font-size:clamp(29px,5.3vh,54px);margin:6px 0}
   :where(#winter-stage) header .story-english{font-size:clamp(14px,2.4vh,25px)}
-  .snow-winter .snow-clipping{width:min(15vw,14vh);left:12vw}
+  .snow-winter .snow-clipping{top:var(--shelf);width:min(15vw,14vh);left:12vw}
   .snow-winter .snow-upright{font-size:clamp(10px,1.35vh,15px);letter-spacing:.08em}
   .snow-winter .story-chapter,.lights-poem,.tree-titles .tree-cinema{width:42vw;max-width:45vw}
   .snow-winter .story-chapter{right:7vw}
@@ -915,22 +915,37 @@ main:where(#winter-stage):before{background:radial-gradient(ellipse 54% 68% at 7
 .snow-winter .snow-print:after{
  background:linear-gradient(103deg,transparent 36%,#fff8de69 38%,#82653a4d 39%,transparent 42%),repeating-linear-gradient(93deg,#ebd6ae9c 0 1px,#dbc9a685 1px 3px)
 }
-.lights-leftbehind{background:radial-gradient(ellipse 46% 73% at 4% 67%,#ffd2885c,transparent)}
+.lights-leftbehind{background:radial-gradient(ellipse 46% 73% at 4% 67%,#e9f7ff61,transparent)}
 :root[data-theme=dark] .lights-leftbehind{
- background:radial-gradient(ellipse 41% 62% at 0 66%,#a559325c,transparent),linear-gradient(118deg,#241d29a1,#08203885 64%)
+ background:radial-gradient(ellipse 41% 62% at 0 66%,#497da448,transparent),linear-gradient(118deg,#102c44a1,#08203885 64%)
 }
 .player-album:before{
  position:absolute;content:'';inset:-24%;pointer-events:none;
- background:radial-gradient(ellipse at 44% 55%,#e5a3574d 18%,#ed933d1f 45%,transparent 67%)
+ background:radial-gradient(ellipse 64% 65% at 44% 55%,#90cbee38 21%,#75aeda18 49%,transparent 67%)
 }
+/* 随唱片本身转动，反光仅限黑胶沟槽。 */
+.player-disc{--foil:#d5b47c;--wine:#64262e;--wine-edge:#31141f;--wine-lit:#914346;--glint:.92}
+:root[data-theme=light] .player-disc{--wine:#53212c;--wine-lit:#793138;--foil:#be955f;--glint:.69}
 .player-disc:after{
- background:repeating-radial-gradient(circle,transparent 0 2px,#fff6cb1a 2.3px,transparent 3px),conic-gradient(from 17deg,transparent 6%,#ffdf9a24 13%,transparent 20% 59%,#ffd99a17 63%,transparent 72%)
+ inset:2%;border:0;opacity:var(--glint);pointer-events:none;
+ mask:radial-gradient(circle,transparent 28%,#000 30% 67%,transparent 71%);
+ background:repeating-radial-gradient(circle,transparent 0 2.1px,#ecd9b31a 2.5px,transparent 3.2px),
+ conic-gradient(from 288deg,transparent 0deg,#d7b7781a 18deg,#ffe2a566 27deg,#ebc78b29 31deg,transparent 46deg 184deg,#b2d6f738 207deg,transparent 231deg)
 }
 .player-disc .player-label{
- background:repeating-radial-gradient(circle,#2c110e15 0 .6px,transparent .8px 2.2px) padding-box,radial-gradient(ellipse at 34% 28%,#a04938,#5a1825) padding-box,conic-gradient(#ab783b,#ffe7a9,#915625,#ffedbb,#ab783b) border-box
+ background:repeating-radial-gradient(circle,#1b060c1c 0 .5px,transparent .8px 2.3px) padding-box,
+ radial-gradient(ellipse at 31% 26%,var(--wine-lit),var(--wine) 49%,var(--wine-edge)) padding-box,
+ conic-gradient(from 15deg,#88663f,var(--foil),#fff2ce,#956c40,var(--foil),#f8dfb3,#88663f) border-box
 }
+.player-disc .player-label:before{
+ content:"";position:absolute;inset:3%;border-radius:50%;pointer-events:none;opacity:.33;
+ background:repeating-linear-gradient(73deg,#ffdbab25 0 .55px,transparent .7px 3.1px),
+ repeating-linear-gradient(137deg,#20061150 0 .55px,transparent .7px 2.7px)
+}
+.player-disc .player-label span{font-family:var(--roman);text-shadow:0 1px 1px #290e1b99}
+.story-on .player-album b:nth-of-type(2){color:#fff5dcf0}
 .player-arm{filter:drop-shadow(1px 2px 1px #0506109c)}
-.lights-pair i{filter:hue-rotate(-9deg) saturate(.81) brightness(.94)}
+.lights-pair i{filter:var(--heart-ink)}
 :root[data-theme=dark] .note-glacier{
  background:radial-gradient(ellipse 76% 61% at 54% 20%,#479e9b4a,transparent),linear-gradient(148deg,#08293655,#041328ae)
 }
@@ -1007,3 +1022,86 @@ main:where(#winter-stage):before{background:radial-gradient(ellipse 54% 68% at 7
 @media(prefers-reduced-motion:no-preference){
   :root:not(.tree-fir) .story-on #tree-light:enabled .tree-spark{animation:winter-warm-cue 3s ease-in-out infinite;color:#ffe3a4}
 }
+
+/* 暖歌 · 暖色限于唱片纸标、水彩心与脉冲。 */
+.lights-pair{
+ --beat:1.55s;--heart-ink:saturate(.69) sepia(.13) brightness(.87);--heart-lit:saturate(.86) sepia(.1) brightness(.99);
+ --pulse-light:#ae702e;--pulse-ink:#85333f;--pulse-return:#fff9eb;--diamond:#895528
+}
+:root[data-theme=dark] .lights-pair{
+ --heart-ink:saturate(.74) sepia(.1) brightness(1.03);--heart-lit:saturate(.94) sepia(.08) brightness(1.17);
+ --pulse-light:#ffdf9c;--pulse-ink:#c3676d;--pulse-return:#fff2db;--diamond:#edc987
+}
+:root[data-act=B]{--champagne:#c4e5fa;--winter-gold:#cae6f8;--ambience-amber:#abd4f2}
+:root[data-act=B][data-theme=dark]{--accent:#b8daef}
+:root[data-act=B][data-theme=dark] #player-toggle{color:#e1f3ff}
+.player-track{color:#cee2f0}
+:root[data-act=B] #winter-stage .story-mark{color:#d6e9f6;transition:none}
+.lights-hearts .lights-pair #lights-connect{color:var(--pulse-ink);transition:color .55s}
+.lights-pair #lights-connect:after{color:var(--diamond)}
+.lights-pair #lights-connect path:nth-of-type(2),.lights-pair #lights-connect path:nth-of-type(6){stroke:var(--pulse-return)}
+.lights-pair #lights-connect path:nth-of-type(4){stroke:var(--pulse-ink)}
+.lights-pair #lights-connect path.lights-spark,.lights-pair #lights-connect path.lights-trace{opacity:0}
+.lights-joined .lights-pair #lights-connect path.lights-trace{opacity:.34}
+.lights-joined .lights-pair i{filter:var(--heart-lit)}
+.lights-hearts .lights-pair{transition:filter .65s}
+.lights-joined .lights-hearts .lights-pair{filter:drop-shadow(0 1px 5px #e784593b)}
+@media(prefers-reduced-motion:no-preference){
+ :root:not(.lights-joined) .lights-hearts.story-on .lights-pair i{animation:heart-rest 4.2s ease-in-out infinite}
+ @keyframes heart-rest{0%,100%{scale:1}50%{scale:1.036}}
+}
+@media(max-width:600px),(max-height:490px){
+ .player-album .player-disc:after{opacity:.61}
+ .player-disc .player-label{box-shadow:0 0 0 1px #24161e,inset 0 0 0 1px #37141bd9,inset 0 0 0 1.65px #eec68ba8}
+ .lights-joined .lights-hearts .lights-pair{filter:drop-shadow(0 1px 2px #e784592d)}
+ .lights-joined #lights-connect path.lights-spark{stroke-width:2.55}
+ #lights-connect:hover:after,.lights-joined #lights-connect:after{box-shadow:0 0 5px #ebc28b99}
+}
+@media(prefers-reduced-motion:reduce){
+ .lights-joined #lights-connect path.lights-spark{display:none}
+}
+
+/* 烫金分界仅在第二幕显示，进度弧继续使用原音轨时间。 */
+.lights-divide .foil-sweep{opacity:0;stroke-dasharray:.064 1.12}
+@media(prefers-reduced-motion:no-preference){
+ .story-on .lights-divide .foil-sweep{animation:foil-pass 10s linear infinite}
+ @keyframes foil-pass{
+   0%,56%{opacity:0;stroke-dashoffset:.07}
+   66%{opacity:.58}76%{opacity:.93}85%{opacity:.55}
+   95%,100%{opacity:0;stroke-dashoffset:-1.01}
+ }
+}
+:root:not(.player-playing) .player-grooves{opacity:.48}
+@media(max-width:600px),(max-height:490px){
+ .player-grooves{stroke-width:.85}
+ .lights-divide g{opacity:.83}
+}
+
+/* 竖屏唱片顶部为最大音浪及工具栏留白 */
+@media (any-pointer:coarse) and (min-width:601px) and (min-height:601px) and (max-aspect-ratio:799/1000){
+  #winter-stage .lights-leftbehind .player-album{
+    transform:none;
+    top:max(calc(var(--toolsBottom,10dvh) + 12px + min(3.22vw,2.45dvh)),calc(var(--tabletShelf,18dvh) - 4dvh));
+  }
+}
+
+/* 双心与信纸的键盘、触控入口 */
+.lights-pair .lights-heart-tap{display:block;position:absolute;top:50%;transform:translateY(-50%);width:max(44px,min(4.45vw,7vh));height:max(44px,min(4.45vw,7vh));touch-action:manipulation}
+.lights-heart-tap[data-heart=left]{left:0}
+.lights-heart-tap[data-heart=right]{right:0}
+.lights-pair.left-on i:first-child,.lights-pair.right-on i:last-child{opacity:1;filter:var(--heart-lit)}
+.lights-pair #lights-connect:disabled:before{animation:none;opacity:0}
+.lights-pair #lights-connect:disabled:after{opacity:.5;background:transparent;box-shadow:none}
+:root[data-act=B]:not(.help-guiding):not(.cinema-playing) #story-cue{display:block;white-space:nowrap;line-height:1.35}
+#note-close{color:inherit;font:inherit;letter-spacing:inherit;min-height:24px}
+#note-paper .note-long-name{max-width:100%}
+#note-paper .note-autograph:has(.note-long-name){transform:rotate(-2deg)}
+#note-paper .note-autograph:has(.note-long-name) svg{left:1%;width:98%}
+#note-paper .note-cancel{white-space:nowrap}
+:is(dialog,.lights-pair) button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:650px),(pointer:coarse) and (max-height:600px){
+ #winter-stage .story-controls :is(#interaction-guide,#story-cue){font-size:12px;letter-spacing:0}
+ #note-paper small{font-size:12px}
+}
+/* 锁定时也拦住点击，避免碰到下面的粒子画布。 */
+.lights-hearts.story-on #lights-connect:disabled{pointer-events:auto;cursor:default}

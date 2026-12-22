@@ -1,3 +1,4 @@
+import { syncHearts } from './hearts.js';
 import { updateAmbience } from './ambience.js';
 import { cinema } from '../state.js';
 import {
@@ -10,7 +11,6 @@ import {
   overlays,
   lightTree,
   pages,
-  pair,
   meter,
   volumePanelClosed
 } from './elements.js';
@@ -53,7 +53,7 @@ function go(i) {
   const cue = document.querySelector('#story-cue');
   cue.textContent = [
     '轻触照片，翻到背面',
-    '轻点菱形，接通心跳',
+    '点亮两颗心，再轻点菱形',
     '轻触照片，展开来信',
     '轻触星芒，点亮圣诞树'
   ][storyState.act];
@@ -79,7 +79,7 @@ function go(i) {
   root.dataset.theme = storyState.act === 3 ? storyState.nightChoice : storyState.dayChoice;
   if (storyState.act === 0) resetFrost();
   if (storyState.act === 1) {
-    pair.dataset.side = '';
+    syncHearts(true);
     storyState.verseTime = 0;
     verses(0);
   }
@@ -153,6 +153,7 @@ export function bindStory() {
     'keydown',
     (e) => {
       if (e.key === 'Escape' && storyState.egg) {
+        if (post.open || document.querySelector('#cinema-panel').open || !instructions.hidden) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         if (storyState.egg === 'letter') fold();
